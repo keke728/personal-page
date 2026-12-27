@@ -1,0 +1,75 @@
+---
+import artwork from '../assets/keke.webp?url';
+---
+
+<svg viewBox="-20 15 900 1065" role="img" aria-label="Keke Wu beside a line graph that becomes neighborhood rooftops and winds down to a pencil">
+  <defs>
+    <linearGradient id="left-edge">
+      <stop stop-color="white" stop-opacity="0" />
+      <stop offset="0.19" stop-color="white" />
+    </linearGradient>
+    <linearGradient id="lower-edge" x2="0" y2="1">
+      <stop offset="0.78" stop-color="white" />
+      <stop offset="1" stop-color="white" stop-opacity="0" />
+    </linearGradient>
+    <mask id="soft-left"><rect width="648" height="1076" fill="url(#left-edge)" /></mask>
+    <mask id="soft-base"><rect width="648" height="1076" fill="url(#lower-edge)" /></mask>
+  </defs>
+  <clipPath id="seated-portrait">
+    <path clip-rule="evenodd" d="M0 697 L164 724 Q198 723 231 698 L300 678
+      Q317 618 373 589 L433 517 Q385 555 341 535
+      L350 265 H648 V549 L582 575 Q581 620 538 645
+      L495 790 L486 1076 H0Z
+      M349 921 L403 871 L391 926Z M444 932 L460 858 L457 930Z" />
+  </clipPath>
+  <g mask="url(#soft-left)">
+    <image href={artwork} width="1107" height="1076" clip-path="url(#seated-portrait)" mask="url(#soft-base)" />
+  </g>
+
+  <g stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- The peaks of the plot become rooftops. -->
+    <path d="M46 473 L111 329 186 373 268 202 346 239 429 151 498 208 585 112 685 207"/>
+    <g fill="white">
+      <circle cx="46" cy="473" r="13"/>
+      <circle cx="111" cy="329" r="15" fill="var(--accent)"/>
+      <circle cx="186" cy="373" r="13"/>
+      <circle cx="268" cy="202" r="15" fill="#ffb356"/>
+      <circle cx="346" cy="239" r="12"/>
+    </g>
+    <path d="M379 205 L381 247 480 245 479 195 M512 196 L510 245 657 248 655 180"/>
+    <path d="M412 245 L411 211 440 210 440 244 M538 245 L539 196 570 196 571 245"/>
+    <path d="M597 185 L631 186 630 219 596 218Z" fill="#ffcf76"/>
+    <path d="M613 186V218 M597 201H630" stroke-width="4"/>
+    <path d="M717 249 Q720 213 717 185 M717 217l-16-16"/>
+    <path d="M697 228 C646 197 701 119 727 137 C759 154 774 216 733 228"
+      fill="#e5ebf8" />
+    <path d="M717 249 L718 184 M718 214l-17-16"/>
+    <!-- A winding street continues into a freehand pencil stroke. -->
+    <path d="M657 248 C834 233 836 352 733 434 S640 663 756 615
+      C845 577 770 477 696 589 S784 762 599 854"/>
+    <g transform="translate(599 854) rotate(35)" stroke="#243450">
+      <path d="M0 0 L-25 -61 -24 -234 Q-24 -248 -11 -248 H12 Q26 -248 25 -232 L25 -60Z" fill="#ffca72"/>
+      <path d="M-24 -60 L-10 -68 0 -59 12 -68 25 -60 0 0Z" fill="#fff4dc"/>
+      <path d="M-8 -21 L8 -21 0 0Z" fill="#243450"/>
+      <path d="M-24 -211 H25 V-234 Q26 -248 12 -248 H-11 Q-24 -248 -24 -234Z" fill="#ff9176"/>
+      <path d="M-24 -191 H25 V-211 H-24Z" fill="#e5ebf8"/>
+      <path d="M-8 -190 L-10 -68 M11 -190 L12 -68" stroke-width="4"/>
+    </g>
+  </g>
+</svg>
+
+<style>
+  svg {
+    grid-area: 1 / 2 / 3 / 3;
+    place-self: end center;
+    width: min(100%, 340px);
+  }
+
+  @media (max-width: 900px) {
+    svg { grid-row: 2; align-self: center; }
+  }
+
+  @media (max-width: 680px) {
+    svg { grid-area: auto; max-width: 265px; }
+  }
+</style>
