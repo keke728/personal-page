@@ -1,0 +1,177 @@
+---
+import artwork from '../assets/keke.webp?url';
+---
+
+<div class="portrait" data-portrait>
+  <svg class="photo" viewBox="0 240 660 840" role="img" aria-label="Keke Wu seated in a wooden chair">
+    <defs>
+      <linearGradient id="left-edge">
+        <stop stop-color="white" stop-opacity="0" />
+        <stop offset="0.19" stop-color="white" />
+      </linearGradient>
+      <linearGradient id="lower-edge" x2="0" y2="1">
+        <stop offset="0.78" stop-color="white" />
+        <stop offset="1" stop-color="white" stop-opacity="0" />
+      </linearGradient>
+      <mask id="soft-left"><rect width="648" height="1076" fill="url(#left-edge)" /></mask>
+      <mask id="soft-base"><rect width="648" height="1076" fill="url(#lower-edge)" /></mask>
+    </defs>
+    <clipPath id="seated-portrait">
+      <path clip-rule="evenodd" d="M0 697 L164 724 Q198 723 231 698 L300 678
+        Q317 618 373 589 L433 517 Q385 555 341 535
+        L350 265 H648 V549 L582 575 Q581 620 538 645
+        L495 790 L486 1076 H0Z
+        M349 921 L403 871 L391 926Z M444 932 L460 858 L457 930Z" />
+    </clipPath>
+    <g mask="url(#soft-left)">
+      <image href={artwork} width="1107" height="1076" clip-path="url(#seated-portrait)" mask="url(#soft-base)" />
+    </g>
+  </svg>
+
+  <button class="camera" type="button" aria-controls="portrait-note"
+    aria-pressed="false" data-note="With a camera, I get to choose which small detail tells the story.">
+    <svg viewBox="0 0 96 88" aria-hidden="true">
+      <path fill="#ffe180" d="M18 31v-9h13v9"/>
+      <path fill="white" d="M9 33Q9 29 15 29L34 29 39 21 57 21 62 29 81 30Q87 30 86 36L85 71Q85 76 80 76L14 75Q8 75 9 69Z"/>
+      <path fill="#95bafa" d="M9 42L86 43 85 71Q85 76 80 76L14 75Q8 75 9 69Z"/>
+      <path d="M68 36h9"/>
+      <circle cx="47" cy="53" r="19" fill="white"/>
+      <circle cx="47" cy="53" r="13" fill="#3159c6"/>
+      <path d="M40 52q1-5 6-6" stroke="white"/>
+      <path d="M65 18l4-10m4 13 8-6m-3 12 10-1"/>
+    </svg>
+    <span>Lived experience</span>
+  </button>
+  <button class="palette" type="button" aria-controls="portrait-note"
+    aria-pressed="false" data-note="I like how a single change of color can shift the mood of a picture.">
+    <svg viewBox="0 0 96 92" aria-hidden="true">
+      <path fill="#fff0cf" d="M64 75C34 96 1 73 11 43S56 4 75 25C95 47 74 65 61 55Q53 48 51 57C49 67 76 65 64 75Z"/>
+      <g stroke="none">
+        <circle cx="26" cy="51" r="7" fill="#ff755b"/>
+        <circle cx="37" cy="34" r="7" fill="#ffc02f"/>
+        <circle cx="55" cy="29" r="6" fill="#50af85"/>
+        <circle cx="69" cy="41" r="6" fill="#4265d8"/>
+      </g>
+      <path fill="#fff" d="M33 69C23 64 32 57 39 62S41 73 33 69Z"/>
+      <path fill="#ffac72" d="M55 71Q84 11 88 9Q92 10 64 75Z"/>
+      <path fill="#4466c5" d="M64 74Q61 88 45 84Q51 81 54 70Z"/>
+    </svg>
+    <span>Aesthetics</span>
+  </button>
+  <button class="chart" type="button" aria-controls="portrait-note"
+    aria-pressed="false" data-note="When I draw a chart, I ask whose experience it captures and whose it leaves out.">
+    <svg viewBox="0 0 96 88" aria-hidden="true">
+      <path fill="#ff8b74" d="M16 75L15 47 29 46 30 75Z"/>
+      <path fill="#ffda68" d="M39 75L39 33 53 34 54 75Z"/>
+      <path fill="#6793ef" d="M64 75L63 23 78 22 79 75Z"/>
+      <path d="M8 76Q48 74 87 76M19 31Q37 12 61 11M53 6l10 5-8 8"/>
+    </svg>
+    <span>Visualization</span>
+  </button>
+  <p id="portrait-note" aria-live="polite"></p>
+</div>
+
+<script>
+  document.querySelectorAll('[data-portrait]').forEach(portrait => {
+    const note = portrait.querySelector('p')!;
+    const buttons = portrait.querySelectorAll('button');
+    let pinned: HTMLButtonElement | null = null;
+
+    function show(button: HTMLButtonElement | null) {
+      note.textContent = button?.dataset.note ?? '';
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === pinned)));
+    }
+
+    buttons.forEach(button => {
+      button.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') show(button);
+      });
+      button.addEventListener('pointerleave', () => show(pinned));
+      button.addEventListener('focus', () => show(button));
+      button.addEventListener('blur', () => show(pinned));
+      button.addEventListener('click', () => {
+        pinned = pinned === button ? null : button;
+        show(pinned);
+      });
+    });
+
+    document.addEventListener('pointerdown', event => {
+      if (!portrait.contains(event.target as Node)) show(pinned = null);
+    });
+    portrait.addEventListener('keydown', event => {
+      if (event.key === 'Escape') show(pinned = null);
+    });
+  });
+</script>
+
+<style>
+  .portrait {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 400px);
+    aspect-ratio: 1;
+  }
+
+  .photo {
+    display: block;
+    width: 72%;
+    margin-left: 5%;
+  }
+
+  button {
+    position: absolute;
+    width: 34%;
+    display: grid;
+    justify-items: center;
+    gap: .3rem;
+    font: 650 clamp(.83rem, 1.15vw, .96rem)/1.12 'DM Sans Variable', sans-serif;
+    letter-spacing: -.02em;
+    color: var(--accent);
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    text-wrap: balance;
+  }
+
+  .camera { left: 0; top: 9%; --angle: -13deg; }
+  .palette { right: -5%; top: 4%; --angle: 9deg; }
+  .chart { right: -2%; top: 48%; --angle: 6deg; }
+
+  button svg {
+    display: block;
+    width: 54%;
+    transform: rotate(var(--angle));
+    fill: none;
+    stroke: #202331;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  button:focus-visible { outline: 2px dashed var(--accent); outline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    button svg { transition: transform 180ms ease-out; }
+    button:is(:hover, :focus-visible, [aria-pressed="true"]) svg {
+      transform: translateY(-3px) rotate(var(--angle)) scale(1.08);
+    }
+  }
+
+  p {
+    position: absolute;
+    top: 93%;
+    width: 100%;
+    margin: 0;
+    color: var(--accent);
+    text-align: center;
+    text-wrap: balance;
+    font-size: .95rem;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 680px) {
+    .portrait { max-width: 305px; margin-bottom: 3rem; }
+  }
+</style>

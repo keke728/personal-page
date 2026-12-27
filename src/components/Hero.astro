@@ -1,6 +1,4 @@
 ---
-import '@fontsource-variable/dm-sans';
-import '@fontsource-variable/fraunces/full-italic.css';
 import ResearchPortrait from './ResearchPortrait.astro';
 ---
 
@@ -21,10 +19,11 @@ import ResearchPortrait from './ResearchPortrait.astro';
           <path pathLength="1" style="--start: 1460ms; --duration: 50ms" d="M153 55l-.5 1" />
       </svg>
     </h1>
-    <p class="lead">I’m a researcher<br/>and <em>storyteller.</em></p>
+    <p class="lead">I’m a researcher<br/>and storyteller.</p>
     <p>
-      I’m an assistant professor in the College of Information at the University
-      of Maryland, College Park. I direct the <a href="https://www.lived-data.org/">Lived Data Collective</a>.
+      I’m an assistant professor in the <a href="https://info.umd.edu/directory/keke-wu/">College of Information (INFO)</a>{' '}
+      at the University of Maryland, College Park.<br/>
+      I direct the <a href="https://www.lived-data.org/">Lived Data Collective</a>.
     </p>
     <p>
       I study how people see their own experiences in data. My research in
@@ -32,8 +31,7 @@ import ResearchPortrait from './ResearchPortrait.astro';
       shapes what people notice, with a focus on <a href="https://www.kekewu.me/accessibility">cognitive accessibility</a>.
     </p>
     <p class="affiliations">
-      Affiliate Assistant Professor, <a href="https://www.cs.umd.edu/people/kekewu">Computer Science</a><br/>
-      Affiliated with HCIL, MIDA, and AIM
+      Affiliated with <a href="https://hcil.umd.edu/">HCIL</a>, <a href="https://aim.umd.edu/">AIM</a>, <a href="https://mida.umd.edu/">MIDA</a>, and <a href="https://www.cs.umd.edu/people/kekewu">Computer Science</a>
     </p>
   </div>
   <ResearchPortrait />
@@ -41,15 +39,13 @@ import ResearchPortrait from './ResearchPortrait.astro';
 
 <style>
   section {
-    font-family: 'DM Sans Variable', var(--font-primary);
-    max-width: 1050px;
+    max-width: 1320px;
     margin-inline: auto;
-    padding: clamp(40px, 9vh, 100px) clamp(24px, 6vw, 72px);
-    padding-bottom: 1rem;
+    padding: clamp(32px, 7vh, 80px) clamp(20px, 5vw, 72px) 1rem;
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     align-items: center;
-    gap: 8%;
+    gap: clamp(36px, 6vw, 88px);
   }
 
   h1 {
@@ -76,18 +72,11 @@ import ResearchPortrait from './ResearchPortrait.astro';
 
   .lead {
     margin: 0;
-    font-weight: 750;
-    font-size: clamp(2rem, 3.8vw, 3.1rem);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2rem, 3.95vw, 3.2rem);
     line-height: 1.06;
-    letter-spacing: -.055em;
-  }
-
-  em {
-    font-family: 'Fraunces Variable', Georgia, serif;
-    letter-spacing: -.035em;
-    font-weight: 550;
-    font-variation-settings: 'opsz' 80, 'SOFT' 70;
-    color: var(--accent);
+    letter-spacing: -.02em;
   }
 
   p {
@@ -105,10 +94,10 @@ import ResearchPortrait from './ResearchPortrait.astro';
   a { text-underline-offset: .18em; }
   a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
 
-  @media (max-width: 680px) {
+  @media (max-width: 860px) {
     section {
-      max-width: 515px;
-      grid-template-columns: 1fr;
+      max-width: 600px;
+      grid-template-columns: minmax(0, 1fr);
       gap: 1.75rem;
       padding-block: 2rem;
     }

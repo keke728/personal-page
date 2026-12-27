@@ -1,0 +1,55 @@
+---
+import Lettering from './Lettering.astro';
+import Portrait from './Portrait.astro';
+---
+
+<section aria-labelledby="intro">
+  <div class="words">
+    <h1 id="intro" aria-label="Hello! I’m Keke Wu.">
+      <span><Lettering text="Hello!" /></span>
+      <span><Lettering text="I’m Keke" /></span>
+    </h1>
+    <p class="lead">I’m a researcher and storyteller.</p>
+    <p>
+      I’m an assistant professor in the College of Information at the University
+      of Maryland, College Park. I direct the <a href="https://www.lived-data.org/">Lived Data Collective</a>.
+    </p>
+    <p>
+      I study how people see their own experiences in data. My research in
+      human–computer interaction (HCI) explores how the design of a chart
+      shapes what people notice, with a focus on <a href="https://www.kekewu.me/accessibility">cognitive accessibility</a>.
+    </p>
+    <p>
+      Affiliate Assistant Professor, <a href="https://www.cs.umd.edu/people/kekewu">Computer Science</a><br/>
+      Affiliated with HCIL, MIDA, and AIM
+    </p>
+  </div>
+  <Portrait />
+</section>
+
+<style>
+  section {
+    --letters: clamp(108px, 14.2vw, 194px);
+    max-width: 1360px;
+    margin-inline: auto;
+    padding: clamp(16px, 2.6vw, 36px) clamp(24px, 5.3vw, 72px) 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(40px, 6vw, 96px);
+    align-items: end;
+  }
+
+  h1 { margin: 0 0 clamp(28px, 4vw, 56px) -.6rem; }
+  span { display: block; height: var(--letters); }
+  /* Neither line has a descender, so close the space kept for one. */
+  span + span { margin-top: calc(var(--letters) * -.14); margin-bottom: calc(var(--letters) * -.22); }
+
+  p { max-width: 30em; margin: 0; }
+  p + p { margin-top: 1rem; }
+  .lead + p { margin-top: .6rem; }
+  .lead { font-size: 1.25rem; font-weight: 750; letter-spacing: -.02em; }
+
+  @media (max-width: 860px) {
+    section { --letters: min(27.5vw, 194px); grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
