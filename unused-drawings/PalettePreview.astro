@@ -1,0 +1,90 @@
+---
+// Local preview only: switches between color palettes. It is never part of the built site.
+---
+
+{import.meta.env.DEV && (
+  <script is:inline>
+    document.documentElement.dataset.palette = localStorage.getItem('palette') ?? '';
+  </script>
+  <fieldset>
+    <legend>Palettes</legend>
+    <button type="button" data-choice="">
+      <i style="background: #202020"></i><i style="background: #4466C5"></i><i style="background: #4466C5"></i>
+      Now<span class="name">Blue words, blue dot</span>
+    </button>
+    <button type="button" data-choice="1">
+      <i style="background: #202020"></i><i style="background: #202020"></i><i style="background: #4466C5"></i>
+      1<span class="name">Black words, blue dot</span>
+    </button>
+    <button type="button" data-choice="2">
+      <i style="background: #202020"></i><i style="background: #3D5CB8"></i><i style="background: #C48A1E"></i>
+      2<span class="name">Blue words, gold dot</span>
+    </button>
+    <button type="button" data-choice="3">
+      <i style="background: #202020"></i><i style="background: #2C6652"></i><i style="background: #DB6B4C"></i>
+      3<span class="name">Pine words, coral dot</span>
+    </button>
+    <button type="button" data-choice="4">
+      <i style="background: #202020"></i><i style="background: #6E3B5C"></i><i style="background: #6E93CC"></i>
+      4<span class="name">Plum words, sky dot</span>
+    </button>
+  </fieldset>
+  <script is:inline>
+    {
+      const root = document.documentElement;
+      const buttons = document.querySelectorAll('[data-choice]');
+      const mark = () => buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.choice === root.dataset.palette)));
+      buttons.forEach(button => button.addEventListener('click', () => {
+        localStorage.setItem('palette', root.dataset.palette = button.dataset.choice);
+        mark();
+      }));
+      mark();
+    }
+  </script>
+)}
+
+<style>
+  :global(html[data-palette='1']) { --accent: #202020; --dot: #4466C5; }
+  :global(html[data-palette='2']) { --accent: #3D5CB8; --dot: #C48A1E; }
+  :global(html[data-palette='3']) { --accent: #2C6652; --dot: #DB6B4C; }
+  :global(html[data-palette='4']) { --accent: #6E3B5C; --dot: #6E93CC; }
+
+  fieldset {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: .2rem;
+    margin: 0;
+    padding: .5rem;
+    border: 1px solid #d8d8d8;
+    border-radius: 12px;
+    background: white;
+    color: #202020;
+    font-size: .875rem;
+  }
+
+  legend { float: left; padding: 0 .5rem .25rem; font-weight: 700; }
+
+  button {
+    display: flex;
+    align-items: center;
+    padding: .4rem .5rem;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  i { width: 1rem; height: 1rem; border: 1px solid #0002; border-radius: 50%; margin-right: .2rem; }
+  i:last-of-type { margin-right: .5rem; }
+  .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  button:hover { background: #f3f3f3; }
+  button[aria-pressed='true'] { background: #202020; color: white; }
+  button:focus-visible { outline: 2px solid #202020; outline-offset: 2px; }
+  @media (max-width: 1100px) { fieldset { bottom: 4.5rem; } }
+</style>

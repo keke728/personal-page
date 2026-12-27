@@ -1,0 +1,65 @@
+---
+// Local preview only: compares four yellow shapes behind the photo and four fonts for the topics. It is never part of the built site.
+---
+
+{import.meta.env.DEV && (
+  <form>
+    <strong>Yellow shape</strong>
+    <label><input type="radio" name="shape" value="orbit" /> Moving dot</label>
+    <label><input type="radio" name="shape" value="brush" /> Brush stroke</label>
+    <label><input type="radio" name="shape" value="arcs" /> Three arcs</label>
+    <label><input type="radio" name="shape" value="circle" /> Full circle</label>
+    <strong>Words</strong>
+    <label><input type="radio" name="words" value="gabarito" /> Gabarito</label>
+    <label><input type="radio" name="words" value="londrina" /> Londrina Solid</label>
+    <label><input type="radio" name="words" value="dynapuff" /> DynaPuff</label>
+    <label><input type="radio" name="words" value="caprasimo" /> Caprasimo</label>
+  </form>
+  <script is:inline>
+    {
+      const form = document.currentScript.previousElementSibling;
+      const apply = () => {
+        document.documentElement.dataset.shape = form.shape.value;
+        document.documentElement.dataset.words = form.words.value;
+        localStorage.setItem('words', form.words.value);
+        localStorage.setItem('shape', form.shape.value);
+      };
+      form.shape.value = localStorage.getItem('shape') ?? 'orbit';
+      form.words.value = localStorage.getItem('words') ?? 'gabarito';
+      form.addEventListener('change', apply);
+      apply();
+    }
+  </script>
+)}
+
+<style>
+  @font-face { font-family: 'Londrina Solid'; src: url('../assets/fonts/preview/londrina-solid.woff2') format('woff2'); font-weight: 900; }
+  @font-face { font-family: 'DynaPuff'; src: url('../assets/fonts/preview/dynapuff.woff2') format('woff2'); font-weight: 400 700; }
+  @font-face { font-family: 'Caprasimo'; src: url('../assets/fonts/preview/caprasimo.woff2') format('woff2'); font-weight: 400; }
+  :global(html[data-words='londrina'] .topic strong) { font: 900 clamp(1.5rem, 2.15vw, 1.8rem)/1.1 'Londrina Solid' !important; letter-spacing: .01em; }
+  :global(html[data-words='dynapuff'] .topic strong) { font: 600 clamp(1.2rem, 1.7vw, 1.42rem)/1.15 'DynaPuff' !important; }
+  :global(html[data-words='caprasimo'] .topic strong) { font: 400 clamp(1.2rem, 1.7vw, 1.42rem)/1.15 'Caprasimo' !important; }
+  :global(html[data-shape='orbit'] .shape:not(.orbit)),
+  :global(html[data-shape='brush'] .shape:not(.brush)),
+  :global(html[data-shape='arcs'] .shape:not(.arcs)),
+  :global(html[data-shape='circle'] .shape:not(.circle)) { display: none; }
+
+  form {
+    position: fixed;
+    right: 1rem;
+    bottom: .75rem;
+    z-index: 10;
+    display: grid;
+    gap: .2rem;
+    padding: .55rem .75rem;
+    border: 1px solid #d8d8d8;
+    border-radius: 12px;
+    background: white;
+    font-size: .8rem;
+    line-height: 1.3;
+  }
+
+  label { display: flex; align-items: center; gap: .4rem; cursor: pointer; }
+  strong:not(:first-child) { margin-top: .3rem; }
+  input { margin: 0; accent-color: var(--text); }
+</style>

@@ -21,14 +21,12 @@ import ResearchPortrait from './ResearchPortrait.astro';
     </h1>
     <p class="lead">I’m a researcher<br/>and storyteller.</p>
     <p>
-      I’m an assistant professor in the <a href="https://info.umd.edu/directory/keke-wu/">College of Information (INFO)</a>{' '}
-      at the University of Maryland, College Park.<br/>
-      I direct the <a href="https://www.lived-data.org/">Lived Data Collective</a>.
+      I’m an assistant professor in the <a href="https://info.umd.edu/directory/keke-wu/">College of Information</a>{' '}
+      at the University of Maryland, College Park.
     </p>
     <p>
-      I study how people see their own experiences in data. My research in
-      human–computer interaction (HCI) explores how the design of a chart
-      shapes what people notice, with a focus on <a href="https://www.kekewu.me/accessibility">cognitive accessibility</a>.
+      I direct the <a href="https://www.lived-data.org/">Lived Data Collective</a>, where we study ways to
+      bridge data and lived experience through visualization.
     </p>
     <p class="affiliations">
       Affiliated with <a href="https://hcil.umd.edu/">HCIL</a>, <a href="https://aim.umd.edu/">AIM</a>, <a href="https://mida.umd.edu/">MIDA</a>, and <a href="https://www.cs.umd.edu/people/kekewu">Computer Science</a>
@@ -71,28 +69,28 @@ import ResearchPortrait from './ResearchPortrait.astro';
   }
 
   .lead {
+    color: var(--accent);
     margin: 0;
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(2rem, 3.95vw, 3.2rem);
+    font-size: clamp(2.1rem, 4.4vw, 3.6rem);
     line-height: 1.06;
     letter-spacing: -.02em;
   }
 
   p {
-    margin: 1.15rem 0 0;
-    font-size: clamp(1rem, 1.4vw, 1.1rem);
+    margin: 1.35rem 0 0;
+    font-size: clamp(1.05rem, 1.55vw, 1.25rem);
     line-height: 1.55;
     text-wrap: pretty;
   }
 
   .affiliations {
-    font-size: .925rem;
-    color: #525969;
+    font-size: 1rem;
+    color: var(--text);
   }
 
   a { text-underline-offset: .18em; }
-  a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
 
   @media (max-width: 860px) {
     section {

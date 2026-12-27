@@ -1,22 +1,22 @@
 <section aria-labelledby="news">
   <div class="updates">
-    <h2 id="news">News &amp; updates</h2>
+    <h2 id="news">News &amp; Updates</h2>
     <ol>
       <li>
         <time datetime="2026-12">Dec 2026</time>
-        <p><a href="https://keke728.github.io/INST760/">Data Visualization</a> and <a href="https://keke728.github.io/INST808/">Design Research Methods</a>, taught at Maryland this fall</p>
+        <p>Taught <a href="https://keke728.github.io/INST760/">Data Visualization</a> and <a href="https://keke728.github.io/INST808/">Design Research Methods</a> at Maryland this fall</p>
       </li>
       <li>
         <time datetime="2026-11">Nov 2026</time>
-        <p>Four lab projects presented at IEEE VIS in Boston</p>
+        <p>Presented 4 lab projects at IEEE VIS in Boston</p>
       </li>
       <li>
         <time datetime="2026-10">Oct 2026</time>
-        <p>Publicity Co-Chair for IEEE VIS 2027, by invitation</p>
+        <p>Invited to serve as Publicity Co-Chair for IEEE VIS 2027</p>
       </li>
       <li>
         <time datetime="2026-09">Sep 2026</time>
-        <p>Best Short Paper Award at IEEE VIS 2026 for <a href="https://mp1.ieeevis.org/year/2026/program/paper/7173c8c7-17e3-40fb-83b5-77a46c7ea452/">Made to Feel</a></p>
+        <p>Won a Best Short Paper Award at IEEE VIS 2026 for <a href="https://mp1.ieeevis.org/year/2026/program/paper/7173c8c7-17e3-40fb-83b5-77a46c7ea452/">Made to Feel</a></p>
       </li>
     </ol>
   </div>
@@ -29,40 +29,46 @@
     padding: 0 clamp(20px, 5vw, 72px) 5rem;
   }
 
-  .updates {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    gap: clamp(36px, 6vw, 88px);
-    padding-top: 4.5rem;
-  }
+  .updates { padding-top: 4.5rem; }
 
   h2 {
-    margin: 0;
+    color: var(--accent);
+    margin: 0 0 1.75rem;
     font-family: var(--font-display);
-    font-size: 1.45rem;
+    font-size: 1.6rem;
     line-height: 1.2;
     font-weight: 700;
-    letter-spacing: -.025em;
+    letter-spacing: -.02em;
   }
 
   ol, p { margin: 0; padding: 0; }
-  ol { list-style: none; }
+
+  ol {
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+    max-width: 52rem;
+  }
+
   li {
     display: grid;
-    grid-template-columns: 6rem 1fr;
-    padding-bottom: 1.25rem;
+    grid-template-columns: 5.5rem 1fr;
+    column-gap: 1.5rem;
+    font-size: 1.0625rem;
     line-height: 1.5;
   }
 
-  time { color: #525969; }
   a { text-underline-offset: .18em; }
 
-  @media(max-width: 900px) {
-    li { grid-template-columns: 1fr; gap: .25rem; }
+  @media (max-width: 860px) {
+    section { max-width: 600px; }
+    .updates { padding-top: 1rem; }
+    h2 { margin-bottom: 1.5rem; }
   }
 
-  @media(max-width: 860px) {
-    section { max-width: 600px; }
-    .updates { grid-template-columns: 1fr; padding-top: 1rem; gap: 1.5rem; }
+  @media (max-width: 600px) {
+    ol { gap: 1.25rem; }
+    li { grid-template-columns: 1fr; row-gap: .15rem; }
+    time { font-weight: 700; }
   }
 </style>

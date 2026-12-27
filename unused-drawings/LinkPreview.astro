@@ -1,0 +1,57 @@
+---
+// Local preview only: compares red and yellow links. It is never part of the built site.
+---
+
+{import.meta.env.DEV && (
+  <form>
+    <strong>Links</strong>
+    <label><input type="radio" name="links" value="red" checked /> Red</label>
+    <label><input type="radio" name="links" value="yellow" /> Yellow</label>
+    <label><input type="checkbox" name="all" /> Keywords and CV too</label>
+  </form>
+  <script is:inline>
+    {
+      const form = document.currentScript.previousElementSibling;
+      const root = document.documentElement;
+      const saved = JSON.parse(localStorage.getItem('links') ?? '{}');
+      form.links.value = saved.links ?? 'red';
+      form.all.checked = saved.all ?? false;
+      const apply = () => {
+        root.dataset.links = form.links.value;
+        root.toggleAttribute('data-links-all', form.all.checked);
+        localStorage.setItem('links', JSON.stringify({ links: form.links.value, all: form.all.checked }));
+      };
+      form.addEventListener('change', apply);
+      apply();
+    }
+  </script>
+)}
+
+<style>
+  :global(html[data-links='yellow']) { --link: var(--text); --link-mark: #FFD65C; }
+  :global(html[data-links-all] .topic strong) {
+    color: var(--link) !important;
+    width: fit-content;
+    background: linear-gradient(var(--link-mark), var(--link-mark)) 0 88% / 100% .5em no-repeat;
+  }
+  :global(html[data-links-all] .cv) { color: var(--link) !important; background: var(--link-mark) !important; }
+
+  form {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 10;
+    display: grid;
+    gap: .35rem;
+    padding: .7rem .9rem;
+    border: 1px solid #d8d8d8;
+    border-radius: 12px;
+    background: white;
+    font-size: .875rem;
+    line-height: 1.3;
+  }
+
+  label { cursor: pointer; }
+  input { margin: 0 .35rem 0 0; accent-color: var(--text); }
+  @media (max-width: 1100px) { form { bottom: 4.5rem; } }
+</style>

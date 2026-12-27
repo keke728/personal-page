@@ -14,7 +14,7 @@ const projects = [
 <header class="site-header">
   <div class="header-inner">
     <a class="wordmark" href={home} aria-label="Keke Wu — Home">
-      Keke Wu<span class="wordmark-dot" aria-hidden="true">.</span>
+      Keke Wu<span class="wordmark-dot" aria-hidden="true"></span>
     </a>
 
     <nav aria-label="Main navigation">
@@ -58,12 +58,18 @@ const projects = [
     letter-spacing: -0.025em;
     line-height: 1.2;
     text-decoration: none;
-    color: var(--text, #202020);
+    color: var(--accent);
     white-space: nowrap;
   }
 
+  /* The dot that travels through the page. */
   .wordmark-dot {
-    color: var(--accent, #4466c5);
+    display: inline-block;
+    width: .3em;
+    height: .3em;
+    margin-left: .1em;
+    border-radius: 50%;
+    background: var(--lead);
   }
 
   nav {
@@ -80,12 +86,12 @@ const projects = [
     text-decoration: none;
   }
 
-  nav a:hover, summary:hover {
-    color: var(--accent, #4466c5);
+  nav > a:hover, summary:hover {
+    background: var(--marker);
   }
 
   a:focus-visible, summary:focus-visible {
-    outline: 2px solid var(--accent, #4466c5);
+    outline: 2px solid var(--accent);
     outline-offset: 5px;
   }
 
@@ -140,7 +146,7 @@ const projects = [
   }
 
   li a:hover, li a:focus-visible {
-    background: var(--accent-light, #e5ebf8);
+    background: var(--accent-light);
   }
 
   @media (max-width: 600px) {
