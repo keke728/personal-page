@@ -36,19 +36,23 @@ import ResearchPortrait from './ResearchPortrait.astro';
 </section>
 
 <style>
+  /* Fills the window below the header, so the news starts after scrolling. */
   section {
-    max-width: 1320px;
+    --header: 5.5rem;
+    min-height: calc(100vh - var(--header));
+    min-height: calc(100svh - var(--header));
     margin-inline: auto;
-    padding: clamp(32px, 7vh, 80px) clamp(20px, 5vw, 72px) 1rem;
+    padding: clamp(20px, 3vh, 32px) var(--gutter) clamp(32px, 14vh - 40px, 120px);
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-columns: minmax(0, 1fr) calc(max(42%, 24rem) + 1.4rem);
+    align-content: center;
     align-items: center;
     gap: clamp(36px, 6vw, 88px);
   }
 
   h1 {
     margin: 0 0 clamp(20px, 2.4vw, 32px);
-    width: clamp(128px, 14vw, 170px);
+    width: clamp(8rem, 14vw, 10.6rem);
     color: var(--accent);
     transform: rotate(-5deg);
   }
@@ -82,6 +86,7 @@ import ResearchPortrait from './ResearchPortrait.astro';
     margin: 1.35rem 0 0;
     font-size: clamp(1.05rem, 1.55vw, 1.25rem);
     line-height: 1.55;
+    max-width: 34em;
     text-wrap: pretty;
   }
 

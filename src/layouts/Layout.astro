@@ -1,5 +1,7 @@
 ---
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const summary = "Bridging data and lived experience";
+const title = `Keke Wu | ${summary}`;
 ---
 
 <!doctype html>
@@ -7,10 +9,17 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
-		<link rel="icon" href={`${base}favicon.ico`} />
+		<link rel="icon" type="image/svg+xml" href={`${base}favicon.svg?v=2`} />
+		<link rel="icon" sizes="48x48" href={`${base}favicon.ico?v=2`} />
+		<link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
 		<meta name="generator" content={Astro.generator} />
-		<title>Keke Wu | Data Visualization &amp; Human–Computer Interaction</title>
+		<title>{title}</title>
+		<meta name="description" content={summary} />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="Keke Wu" />
+		<meta property="og:description" content={summary} />
+		<meta property="og:url" content={new URL(base, Astro.site)} />
+		<meta name="twitter:card" content="summary" />
 	</head>
 	<body>
 		<slot />

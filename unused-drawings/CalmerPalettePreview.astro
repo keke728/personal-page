@@ -1,0 +1,54 @@
+---
+// Local preview only: compares color palettes. It is never part of the built site.
+---
+
+{import.meta.env.DEV && (
+  <form>
+    <strong>Palette</strong>
+    <label><input type="radio" name="palette" value="butter" /> Butter <i><b style="background:#FAE6A0"></b><b style="background:#CDB4F0"></b><b style="background:#FFB2A1"></b><b style="background:#A6D6F7"></b><b style="background:#A9E2CA"></b></i></label>
+    <label><input type="radio" name="palette" value="lilac" /> Lilac <i><b style="background:#CFBBF7"></b><b style="background:#FFD67A"></b><b style="background:#FF9C88"></b><b style="background:#8CCBF5"></b><b style="background:#92DDBF"></b></i></label>
+    <label><input type="radio" name="palette" value="earthy" /> Denim and clay <i><b style="background:#EBBFA4"></b><b style="background:#E2BF72"></b><b style="background:#CF8468"></b><b style="background:#8FB1CF"></b><b style="background:#AEC09A"></b></i></label>
+    <label><input type="radio" name="palette" value="peach" /> Peach and sky <i><b style="background:#FFC2AC"></b><b style="background:#A3D2F3"></b></i></label>
+    <label><input type="radio" name="palette" value="yellow" /> Yellow (before) <i><b style="background:#FFCB3D"></b><b style="background:#B77BEA"></b><b style="background:#FF7E6B"></b><b style="background:#6EC2F7"></b><b style="background:#72DAB2"></b></i></label>
+  </form>
+  <script is:inline>
+    {
+      const form = document.currentScript.previousElementSibling;
+      const apply = () => {
+        document.documentElement.dataset.palette = form.palette.value;
+        localStorage.setItem('calmer-palette', form.palette.value);
+      };
+      form.palette.value = localStorage.getItem('calmer-palette') ?? 'butter';
+      form.addEventListener('change', apply);
+      apply();
+    }
+  </script>
+)}
+
+<style>
+  :global(html[data-palette='butter']) { --lead: #FAE6A0; --cognition: #CDB4F0; --visualization: #FFB2A1; --hci: #A6D6F7; --accessibility: #A9E2CA; --marker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath fill='%23FAE6A0' d='M1.500 4C30 1.500 62 3.800 98 2.400C136 1 168 3.400 198.500 1.800C200 8 197.500 14 199 20.500C162 23.500 128 20.600 92 22.200C58 23.600 28 21 .8 22.600C2.500 16 0 10 1.500 4Z'/%3E%3C/svg%3E"); }
+  :global(html[data-palette='lilac']) { --lead: #CFBBF7; --cognition: #FFD67A; --visualization: #FF9C88; --hci: #8CCBF5; --accessibility: #92DDBF; --marker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath fill='%23CFBBF7' d='M1.500 4C30 1.500 62 3.800 98 2.400C136 1 168 3.400 198.500 1.800C200 8 197.500 14 199 20.500C162 23.500 128 20.600 92 22.200C58 23.600 28 21 .8 22.600C2.500 16 0 10 1.500 4Z'/%3E%3C/svg%3E"); }
+  :global(html[data-palette='earthy']) { --lead: #EBBFA4; --cognition: #E2BF72; --visualization: #CF8468; --hci: #8FB1CF; --accessibility: #AEC09A; --marker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath fill='%23EBBFA4' d='M1.500 4C30 1.500 62 3.800 98 2.400C136 1 168 3.400 198.500 1.800C200 8 197.500 14 199 20.500C162 23.500 128 20.600 92 22.200C58 23.600 28 21 .8 22.600C2.500 16 0 10 1.500 4Z'/%3E%3C/svg%3E"); }
+  :global(html[data-palette='peach']) { --lead: #FFC2AC; --cognition: #FFC2AC; --visualization: #A3D2F3; --hci: #A3D2F3; --accessibility: #FFC2AC; --marker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath fill='%23FFC2AC' d='M1.500 4C30 1.500 62 3.800 98 2.400C136 1 168 3.400 198.500 1.800C200 8 197.500 14 199 20.500C162 23.500 128 20.600 92 22.200C58 23.600 28 21 .8 22.600C2.500 16 0 10 1.500 4Z'/%3E%3C/svg%3E"); }
+  :global(html[data-palette='yellow']) { --lead: #FFCB3D; --cognition: #B77BEA; --visualization: #FF7E6B; --hci: #6EC2F7; --accessibility: #72DAB2; --marker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath fill='%23FFCB3D' d='M1.500 4C30 1.500 62 3.800 98 2.400C136 1 168 3.400 198.500 1.800C200 8 197.500 14 199 20.500C162 23.500 128 20.600 92 22.200C58 23.600 28 21 .8 22.600C2.500 16 0 10 1.500 4Z'/%3E%3C/svg%3E"); }
+
+  form {
+    position: fixed;
+    right: 1rem;
+    bottom: .75rem;
+    z-index: 10;
+    display: grid;
+    gap: .25rem;
+    padding: .55rem .75rem;
+    border: 1px solid #d8d8d8;
+    border-radius: 12px;
+    background: white;
+    font-size: .8rem;
+    line-height: 1.3;
+  }
+
+  label { display: flex; align-items: center; gap: .4rem; cursor: pointer; }
+  input { margin: 0; accent-color: var(--text); }
+  i { display: flex; gap: 2px; margin-left: auto; padding-left: .5rem; }
+  b { width: .7rem; height: .7rem; border-radius: 50%; }
+</style>

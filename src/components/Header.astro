@@ -41,10 +41,8 @@ const projects = [
   }
 
   .header-inner {
-    max-width: 1320px;
-    min-height: 88px;
-    margin-inline: auto;
-    padding: 18px clamp(20px, 5vw, 72px);
+    min-height: 5.5rem;
+    padding: 18px var(--gutter);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -76,9 +74,9 @@ const projects = [
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: clamp(16px, 3vw, 38px);
+    gap: clamp(16px, 3vw, 2.4rem);
     font-size: 0.9375rem;
-    font-weight: 500;
+    font-weight: 650;
   }
 
   nav a, summary {
@@ -86,8 +84,19 @@ const projects = [
     text-decoration: none;
   }
 
+  nav > a, summary {
+    padding-inline: .2em;
+    margin-inline: -.2em;
+    background: var(--marker) 0 55% / 0 1.35em no-repeat;
+    transition: background-size 160ms cubic-bezier(.2, .8, .4, 1);
+  }
+
   nav > a:hover, summary:hover {
-    background: var(--marker);
+    background-size: 100% 1.35em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    nav > a, summary { transition: none; }
   }
 
   a:focus-visible, summary:focus-visible {
@@ -159,7 +168,7 @@ const projects = [
 
     nav {
       position: relative;
-      gap: 10px 20px;
+      gap: 10px clamp(10px, 13vw - 31px, 20px);
     }
 
     .projects-menu {
