@@ -1,0 +1,163 @@
+---
+const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+// Temporary links to the existing website until these pages are migrated.
+const currentSite = 'https://www.kekewu.me';
+const projects = [
+  { label: 'Data Accessibility', href: '/accessibility' },
+  { label: 'Extended Reality', href: '/extended-reality' },
+  { label: 'Mental Health', href: '/health' },
+  { label: 'Artificial Intelligence', href: '/artificial-intelligence' },
+];
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="wordmark" href={home} aria-label="Keke Wu — Home">
+      Keke Wu<span class="wordmark-dot" aria-hidden="true">.</span>
+    </a>
+
+    <nav aria-label="Main navigation">
+      <a href={currentSite + '/research'}>Research</a>
+
+      <details class="projects-menu">
+        <summary>Projects</summary>
+        <ul>
+          {projects.map(project => (
+            <li><a href={currentSite + project.href}>{project.label}</a></li>
+          ))}
+        </ul>
+      </details>
+
+      <a href={currentSite + '/gallery'}>Gallery</a>
+      <a href={currentSite + '/contact'}>Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background: var(--background, #fff);
+    border-bottom: 1px solid #ebebeb;
+  }
+
+  .header-inner {
+    max-width: 1320px;
+    min-height: 88px;
+    margin-inline: auto;
+    padding: 18px clamp(20px, 5vw, 72px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .wordmark {
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -0.065em;
+    line-height: 1.2;
+    text-decoration: none;
+    color: var(--text, #202020);
+    white-space: nowrap;
+  }
+
+  .wordmark-dot {
+    color: var(--accent, #4466c5);
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: clamp(16px, 3vw, 38px);
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  nav a, summary {
+    color: var(--text, #202020);
+    text-decoration: none;
+  }
+
+  nav a:hover, summary:hover {
+    color: var(--accent, #4466c5);
+  }
+
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent, #4466c5);
+    outline-offset: 5px;
+  }
+
+  .projects-menu {
+    position: relative;
+  }
+
+  summary {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+  }
+
+  details[open] summary::after {
+    transform: translateY(2px) rotate(225deg);
+  }
+
+  ul {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 12px);
+    left: 0;
+    width: max-content;
+    min-width: 205px;
+    margin: 0;
+    padding: 8px;
+    list-style: none;
+    background: var(--background, #fff);
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 8px 24px #2020200c;
+  }
+
+  li a {
+    display: block;
+    padding: 8px 10px;
+    font-size: 0.875rem;
+  }
+
+  li a:hover, li a:focus-visible {
+    background: var(--accent-light, #e5ebf8);
+  }
+
+  @media (max-width: 600px) {
+    .header-inner {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 14px;
+      min-height: auto;
+    }
+
+    nav {
+      position: relative;
+      gap: 10px 20px;
+    }
+
+    .projects-menu {
+      position: static;
+    }
+  }
+</style>
