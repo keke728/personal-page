@@ -1,0 +1,116 @@
+---
+// The projects beneath a theme on the combined Research page: developed ones with a picture, the rest one line each.
+import { Image } from 'astro:assets';
+import { descriptions, type Project } from '../data/projects';
+
+type Entry = Omit<Project, 'picture' | 'alt'> & Partial<Pick<Project, 'picture' | 'alt'>>;
+interface Props { developed?: Project[]; lines?: Entry[] }
+const { developed = [], lines = [] } = Astro.props;
+
+const story = ({ name, text }: Entry) => descriptions[name] ?? [text];
+---
+
+<div class:list={['projects', `with-${developed.length}`]}>
+  {developed.map(project => (
+    <article>
+      <div class:list={['picture', { dark: project.dark }]}>
+        <Image src={project.picture} alt={project.alt} widths={[400, 800]} sizes="(max-width: 860px) 85vw, 22rem" />
+      </div>
+      <div>
+        <h3>{project.name}</h3>
+        {project.link && <p><span class="draft">{project.link}</span></p>}
+        <p class="facts">{[project.venue, project.award].filter(Boolean).join(', ')}</p>
+        <details>
+          <summary aria-label={`More about ${project.name}`}>More</summary>
+          {project.title && <p class="title">{project.name}{project.title.startsWith('for ') ? ' ' : ': '}{project.title}</p>}
+          {story(project).map(text => <p>{text}</p>)}
+          <p class="facts">{project.authors}</p>
+          <p class="links">{project.links.map(([label, href]) => <a href={href} aria-label={`${label}: ${project.name}`}>{label}</a>)}</p>
+        </details>
+      </div>
+    </article>
+  ))}
+  {lines.length > 0 && (
+    <ul>
+      {lines.map(project => (
+        <li>
+          <details>
+            <summary><span><b>{project.name}</b> <small>{project.venue}</small></span></summary>
+            <div class="inside">
+              {project.picture && <div class:list={['picture', { dark: project.dark }]}><Image src={project.picture} alt={project.alt ?? ''} widths={[400, 800]} sizes="(max-width: 860px) 80vw, 22rem" /></div>}
+              <div>
+                {project.title && <p class="title">{project.name}{project.title.startsWith('for ') ? ' ' : ': '}{project.title}</p>}
+                {story(project).map(text => <p><span class:list={{ draft: project.name.startsWith('Beyond') }}>{text}</span></p>)}
+                {project.authors && <p class="facts">{project.authors}</p>}
+                {project.links.length > 0 && <p class="links">{project.links.map(([label, href]) => <a href={href} aria-label={`${label}: ${project.name}`}>{label}</a>)}</p>}
+              </div>
+            </div>
+          </details>
+        </li>
+      ))}
+    </ul>
+  )}
+</div>
+
+<style>
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    align-items: start;
+    margin-top: clamp(28px, 3vw, 44px);
+    padding-top: clamp(28px, 3vw, 44px);
+    border-top: 1px solid #e8e8e8;
+  }
+
+  /* The one-line projects fill whatever the pictures leave free. */
+  ul { grid-column: 1 / -1; margin: 0; padding: 0; list-style: none; }
+  .with-2 ul { grid-column: 3; }
+
+  /* A single developed project runs across, picture beside text. */
+  .with-1 article { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem; align-items: center; }
+  .with-1 h3 { margin-top: 0; }
+
+  .picture { aspect-ratio: 3 / 2; padding: 6%; border: 1px solid #e8e8e8; border-radius: 10px; overflow: hidden; }
+  .picture.dark { padding: 0; border-color: black; background: black; }
+  .picture :global(img) { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+  h3 { margin: 1rem 0 0; font: 700 1.2rem/1.2 var(--font-display); letter-spacing: -.02em; }
+  p { margin: .5rem 0 0; font-size: max(16px, 1rem); line-height: 1.5; }
+  .facts, small { font-size: max(15px, .9rem); color: var(--quiet); }
+  .title { font-weight: 650; }
+  .links { display: flex; gap: 1.25rem; }
+
+  summary { cursor: pointer; list-style: none; width: fit-content; }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 2px dashed var(--accent); outline-offset: 3px; }
+  summary::after { content: '+'; margin-left: .35em; font-weight: 650; }
+  [open] > summary::after { content: '–'; }
+
+  article summary { margin-top: .5rem; font-size: max(16px, 1rem); text-decoration: underline 1px; text-underline-offset: .2em; }
+
+  li { border-bottom: 1px solid #e8e8e8; }
+  li:last-child { border-bottom: 0; }
+  li summary { display: flex; justify-content: space-between; gap: 1rem; width: 100%; padding: .7rem 0; font-size: max(16px, 1rem); line-height: 1.4; }
+  li:first-child summary { padding-top: 0; }
+  b { font-weight: 650; }
+  small { margin-left: .4em; }
+  .with-2 small { display: block; margin-left: 0; }
+
+  .inside { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-bottom: 1.25rem; }
+  .with-0 .inside:has(.picture), .with-1 .inside:has(.picture), .with-3 .inside:has(.picture) { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem; }
+  .inside p:first-child { margin-top: 0; }
+
+  @media (max-width: 1100px) {
+    .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .with-1 article { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .with-2 ul { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 860px) {
+    .projects { grid-template-columns: minmax(0, 1fr); }
+    .projects ul { grid-column: 1; }
+    .with-1 article { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .projects .inside:has(.picture) { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  }
+</style>

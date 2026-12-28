@@ -6,22 +6,20 @@ import intelligence from '../assets/research/artificial-intelligence.webp';
 import reality from '../assets/research/extended-reality.webp';
 import health from '../assets/research/mental-health.webp';
 import Header from '../components/Header.astro';
+import Opening from '../components/Opening.astro';
 import Layout from '../layouts/Layout.astro';
 
-// Temporary links to the existing website until the project pages are migrated.
-const currentSite = 'https://www.kekewu.me';
+// The theme pages are a local preview for now. The published site links to the existing website.
+const themePages = import.meta.env.DEV ? import.meta.env.BASE_URL.replace(/\/$/, '') : 'https://www.kekewu.me';
 ---
 
 <Layout title="Research | Keke Wu" description="How visualization can make data more accessible, expressive, and meaningful">
   <Header />
   <main>
-    <div class="opening">
-      <h1>Research</h1>
-      <p>
-        My research explores how visualization can make data more accessible, expressive, and meaningful, transforming
-        how people understand themselves, connect with others, and experience the world around them.
-      </p>
-    </div>
+    <Opening title="Research">
+      My research explores how visualization can make data more accessible, expressive, and meaningful, transforming
+      how people understand themselves, connect with others, and experience the world around them.
+    </Opening>
 
     <section aria-labelledby="accessibility">
       <div class="picture">
@@ -39,7 +37,7 @@ const currentSite = 'https://www.kekewu.me';
           establish the subfield of <strong>Cognitively Accessible Visualization</strong>, and continues to reimagine
           how data can be made cognitively inclusive, meaningful, and just for all.
         </p>
-        <p class="more"><a href={currentSite + '/accessibility'} aria-label="Learn more about data accessibility">Learn more</a></p>
+        <p class="more"><a href={themePages + '/accessibility'} aria-label="Learn more about data accessibility">Learn more</a></p>
       </div>
     </section>
 
@@ -57,7 +55,7 @@ const currentSite = 'https://www.kekewu.me';
           data, whether in the field, in everyday life, or in deeply reflective contexts. By reimagining how data is
           felt, explored, and understood, we aim to expand what visualization can be in multi-modal, multi-sensory ways.
         </p>
-        <p class="more"><a href={currentSite + '/extended-reality'} aria-label="Learn more about extended reality">Learn more</a></p>
+        <p class="more"><a href={themePages + '/extended-reality'} aria-label="Learn more about extended reality">Learn more</a></p>
       </div>
     </section>
 
@@ -76,7 +74,7 @@ const currentSite = 'https://www.kekewu.me';
           meaning-making. Through collaborations with practitioners and individuals, we reimagine visualization as a
           more emotionally attuned and human-centered practice.
         </p>
-        <p class="more"><a href={currentSite + '/health'} aria-label="Learn more about mental health">Learn more</a></p>
+        <p class="more"><a href={themePages + '/health'} aria-label="Learn more about mental health">Learn more</a></p>
       </div>
     </section>
 
@@ -95,7 +93,7 @@ const currentSite = 'https://www.kekewu.me';
           practices. Through human-centered visual design, we aim to advance more inclusive, responsible, and
           value-driven uses of AI.
         </p>
-        <p class="more"><a href={currentSite + '/artificial-intelligence'} aria-label="Learn more about artificial intelligence">Learn more</a></p>
+        <p class="more"><a href={themePages + '/artificial-intelligence'} aria-label="Learn more about artificial intelligence">Learn more</a></p>
       </div>
     </section>
   </main>
@@ -105,24 +103,9 @@ const currentSite = 'https://www.kekewu.me';
   main {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 3.25rem;
-    padding: clamp(2rem, 6vh, 4rem) var(--gutter) 8rem;
-  }
-
-  .opening { margin-bottom: 1.25rem; text-align: center; }
-
-  h1 {
-    margin: 0;
-    font: 700 clamp(2.1rem, min(4.4vw, 7.2vh), 3.6rem)/1.06 var(--font-display);
-    letter-spacing: -.02em;
-  }
-
-  .opening p {
-    margin: 1.35rem auto 0;
-    max-width: 36em;
-    text-wrap: balance;
-    font-size: max(16px, 1.2rem);
-    line-height: 1.55;
+    --gap: 3.25rem;
+    gap: var(--gap);
+    padding: clamp(1.5rem, 4vh, 2.5rem) var(--gutter) 8rem;
   }
 
   /* Each theme is a sheet of its own, lifted a little off the page. */
@@ -167,10 +150,8 @@ const currentSite = 'https://www.kekewu.me';
   strong { font-weight: 650; }
 
   @media (max-width: 860px) {
-    main { gap: 2rem; padding-bottom: 5rem; }
-    .opening, section { width: 100%; max-width: 600px; margin-inline: auto; }
+    main { --gap: 2rem; padding-bottom: 5rem; }
+    section { width: 100%; max-width: 600px; margin-inline: auto; }
     section { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding: 20px 20px 28px; }
-    h1 { font-size: clamp(1.9rem, 8.5vw, 2.6rem); }
-    .opening p { font-size: 1.05rem; }
   }
 </style>

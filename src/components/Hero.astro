@@ -1,4 +1,5 @@
 ---
+import Recruiting from './Recruiting.astro';
 import ResearchPortrait from './ResearchPortrait.astro';
 ---
 
@@ -19,25 +20,21 @@ import ResearchPortrait from './ResearchPortrait.astro';
           <path pathLength="1" style="--start: 1460ms; --duration: 50ms" d="M153 55l-.5 1" />
       </svg>
     </h1>
-    <p class="lead">I’m a researcher<br/>and storyteller.</p>
+    <p class="lead">I’m a researcher<br/>and storyteller,</p>
     <p>
-      I’m an assistant professor in the <a href="https://info.umd.edu/directory/keke-wu/">College of Information</a> at the University of
-      Maryland, College Park, where I direct the <a href="https://www.lived-data.org/">Lived Data Collective</a>.
-    </p>
-    <p>
-      My research explores how visualization can <mark>augment human capabilities</mark> and <mark>enrich human experiences</mark> by
-      expanding how people think, reflect, create, and express themselves through data. I develop visual representations
-      and interactive systems that support diverse cognitive and affective needs, making data more accessible,
-      expressive, and meaningful.
+      and an assistant professor in the <a href="https://info.umd.edu/directory/keke-wu/">College of Information</a> at the University of
+      Maryland, College Park, affiliated with <a href="https://hcil.umd.edu/">HCIL</a>, <a href="https://aim.umd.edu/">AIM</a>, <a href="https://mida.umd.edu/">MIDA</a>, and <a href="https://www.cs.umd.edu/people/kekewu">Computer Science</a>.
     </p>
     <p>
-      With a background in computer science, cinematic arts, and creative technology &amp; design, I approach visualization
-      as both a technical and creative practice, bringing together computing, storytelling, and aesthetics
-      to <mark>bridge data and lived experience</mark>.
+      I direct the <a class="lab" href="https://www.lived-data.org/">Lived Data Collective</a>, where my research explores how visualization can <mark>augment human capabilities</mark> and <mark>enrich human experiences</mark>.
+      I develop visual representations and interactive systems that expand how people think, reflect, create, and
+      express themselves through data while supporting diverse cognitive and affective needs.
     </p>
-    <p class="affiliations">
-      Affiliated with <a href="https://hcil.umd.edu/">HCIL</a>, <a href="https://aim.umd.edu/">AIM</a>, <a href="https://mida.umd.edu/">MIDA</a>, and <a href="https://www.cs.umd.edu/people/kekewu">Computer Science</a>.
+    <p>
+      With a background in computer science, cinematic arts, and creative technology &amp; design, I bring together
+      computing, storytelling, and aesthetics to <mark>bridge data and lived experience</mark>.
     </p>
+    <Recruiting />
   </div>
   <ResearchPortrait />
 </section>
@@ -93,12 +90,15 @@ import ResearchPortrait from './ResearchPortrait.astro';
 
   p {
     margin: clamp(.75rem, 2.3vh, 1.35rem) 0 0;
-    font-size: max(16px, 2.95cqi);  /* about 34em to a line, where the justified lines break evenly without hyphens */
-    line-height: 1.55;
+    font-size: max(16px, 2.84cqi);  /* about 35em to a line, where the justified lines break evenly without hyphens */
+    line-height: 1.5;
     letter-spacing: -.012em;  /* imperceptible; lets the justified lines break evenly at this size */
     text-align: justify;
     text-wrap: wrap;
   }
+
+  /* Continues the headline's sentence, so it sits a little closer */
+  .lead + p { margin-top: clamp(.6rem, 1.7vh, 1rem); }
 
   /* A stroke low behind the letters, so they stay clear. No underline, so it never looks like a link. */
   mark {
@@ -109,16 +109,21 @@ import ResearchPortrait from './ResearchPortrait.astro';
     box-decoration-break: clone;
   }
 
-  .affiliations {
-    letter-spacing: normal;
-    text-align: left;
-    font-size: max(16px, .94rem);
-    color: var(--quiet);
-  }
+  .lab { color: var(--link-blue); font-weight: 650; }
 
   /* Narrow column: justified lines would open wide gaps */
   @media (max-width: 1100px) {
     p { text-align: left; letter-spacing: normal; }
+  }
+
+  /* Short laptop windows: tighter, so the buttons stay on the first screen */
+  @media (min-width: 861px) and (max-height: 790px) {
+    section { padding-block: 14px 20px; }
+    h1 { width: clamp(6.5rem, 17vh, 9rem); margin-bottom: .75rem; }
+    .lead { font-size: clamp(2.1rem, min(4.4vw, 6.4vh), 3.6rem); }
+    p { margin-top: .7rem; }
+    .lead { margin-top: 0; }
+    .lead + p { margin-top: .55rem; }
   }
 
   @media (max-width: 860px) {
@@ -132,6 +137,5 @@ import ResearchPortrait from './ResearchPortrait.astro';
     h1 { width: 115px; margin-bottom: 1.25rem; }
     .lead { font-size: clamp(1.9rem, 8.5vw, 2.6rem); }
     p { font-size: 1.05rem; text-align: left; }
-    .affiliations { font-size: 1rem; }
   }
 </style>
