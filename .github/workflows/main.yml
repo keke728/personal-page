@@ -21,6 +21,7 @@ jobs:
       - uses: withastro/action@v6
         env:
           GITHUB_PAGES_URL: ${{ steps.pages.outputs.base_url }}
+          CLOUDFLARE_WEB_ANALYTICS_TOKEN: ${{ vars.CLOUDFLARE_WEB_ANALYTICS_TOKEN }}
 
   deploy:
     needs: build

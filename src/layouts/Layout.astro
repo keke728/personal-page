@@ -5,6 +5,7 @@ interface Props {
 }
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const analyticsToken = import.meta.env.PROD && process.env.CLOUDFLARE_WEB_ANALYTICS_TOKEN;
 const summary = "Bridging data and lived experience";
 const { title = `Keke Wu | ${summary}`, description = summary } = Astro.props;
 ---
@@ -28,6 +29,14 @@ const { title = `Keke Wu | ${summary}`, description = summary } = Astro.props;
 	</head>
 	<body>
 		<slot />
+		{analyticsToken && (
+			<script
+				is:inline
+				defer
+				src="https://static.cloudflareinsights.com/beacon.min.js"
+				data-cf-beacon={JSON.stringify({ token: analyticsToken })}
+			></script>
+		)}
 	</body>
 </html>
 
