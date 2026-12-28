@@ -1,7 +1,16 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
+// GitHub Pages supplies the deployment URL, including the repository path when needed.
+const pagesUrl = new URL(process.env.GITHUB_PAGES_URL || 'https://keke728.github.io/personal-page/');
+const base = pagesUrl.pathname.replace(/\/$/, '');
+
 export default defineConfig({
-  site: 'https://keke728.github.io',
-  base: '/personal-page',
+  site: pagesUrl.origin,
+  base: pagesUrl.pathname,
+  redirects: {
+    '/extended-reality': `${base}/xr/`,
+    '/health': `${base}/affect/`,
+    '/artificial-intelligence': `${base}/ai/`,
+  },
 });

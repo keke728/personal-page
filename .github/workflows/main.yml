@@ -15,7 +15,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Read GitHub Pages URL
+        id: pages
+        uses: actions/configure-pages@v5
       - uses: withastro/action@v6
+        env:
+          GITHUB_PAGES_URL: ${{ steps.pages.outputs.base_url }}
 
   deploy:
     needs: build
