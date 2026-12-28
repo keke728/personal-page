@@ -21,7 +21,7 @@ import ResearchPortrait from './ResearchPortrait.astro';
       </svg>
     </h1>
     <p class="lead">I’m a researcher and storyteller.</p>
-    <p>
+    <p class="appointment">
       I’m an assistant professor in the <a href="https://info.umd.edu/directory/keke-wu/">College of Information</a> at the University of
       Maryland, College Park, affiliated with <a href="https://hcil.umd.edu/">HCIL</a>, <a href="https://aim.umd.edu/">AIM</a>, <a href="https://mida.umd.edu/">MIDA</a>, and <a href="https://www.cs.umd.edu/people/kekewu">Computer Science</a>.
     </p>
@@ -32,7 +32,8 @@ import ResearchPortrait from './ResearchPortrait.astro';
     </p>
     <p>
       With a background in computer science, cinematic arts, and creative technology &amp; design, I bring together
-      computing, storytelling, and aesthetics to <mark>bridge data and lived experience</mark>.
+      computing, storytelling, and<br/>
+      aesthetics to <mark>bridge data and lived experience</mark>.
     </p>
     <Recruiting />
   </div>
@@ -101,17 +102,20 @@ import ResearchPortrait from './ResearchPortrait.astro';
   /* Keep the appointment close to the opening headline. */
   .lead + p { margin-top: clamp(.7rem, 2vh, 1.15rem); }
 
-  /* A stroke low behind the letters, so they stay clear. No underline, so it never looks like a link. */
-  mark, .vision { font-weight: 750; }
-
+  /* Apply the same light highlight to both phrases, including wrapped lines. */
   mark, .vision {
     color: inherit;
-    background: var(--marker) 0 100% / 100% .42em no-repeat;
+    font-weight: 750;
+    padding: .025em .09em;
+    --highlight: color-mix(in srgb, var(--accent-light) 48%, var(--background));
+    background: linear-gradient(var(--highlight), var(--highlight)) center / 100% 75% no-repeat;
+    border-radius: .12em;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
 
   .lab { color: var(--link-blue); font-weight: 650; }
+  .appointment a { color: inherit; }
 
   /* Short laptop windows: tighter, so the buttons stay on the first screen */
   @media (min-width: 861px) and (max-height: 790px) {

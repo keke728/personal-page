@@ -21,10 +21,11 @@
   --quiet: #536276;         /* news dates and small notes */
   --accent-light: #C9D9EA;  /* menu highlight */
   --lead: #C9D9EA;          /* recruiting bubble and gallery controls */
-  --periwinkle: #C9D9EA;    /* portrait backdrop and name dot */
-  --link-blue: #20334B;     /* lab and recruiting links */
-  /* A marker stroke with uneven edges, for the key phrases and the menu. */
-  --marker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath fill='%23C9D9EA' d='M1.500 4C30 1.500 62 3.800 98 2.400C136 1 168 3.400 198.500 1.800C200 8 197.500 14 199 20.500C162 23.500 128 20.600 92 22.200C58 23.600 28 21 .8 22.600C2.500 16 0 10 1.500 4Z'/%3E%3C/svg%3E");
+  --identity-blue: #7DA6D1; /* name dot */
+  --portrait-blue: #B7CDE4;
+  --link-blue: #005EB8;     /* text links */
+  /* A marker stroke with uneven edges, for the key phrases. */
+  --marker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath fill='%23BFD4EC' d='M1.500 4C30 1.500 62 3.800 98 2.400C136 1 168 3.400 198.500 1.800C200 8 197.500 14 199 20.500C162 23.500 128 20.600 92 22.200C58 23.600 28 21 .8 22.600C2.500 16 0 10 1.500 4Z'/%3E%3C/svg%3E");
 
   /* Shared pale blue fills for the research icons. */
   --cognition: var(--lead);
@@ -58,9 +59,9 @@ a {
   color: var(--accent);
 }
 
-/* Links in running text: always underlined, and nothing changes when they are pointed at. */
+/* Links in running text use the shared blue and an underline. */
 main p a {
-  color: inherit;
+  color: var(--link-blue);
   text-decoration: underline 1px;
   text-underline-offset: .2em;
 }
