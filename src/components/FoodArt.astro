@@ -99,19 +99,22 @@ import GalleryPicture from './GalleryPicture.astro';
   li :global(.picture) { height: 100%; }
 
   /* The outline sits inside, because the carousel's edge would cut it off. */
-  li :global(.picture:focus-visible)::after { content: ''; position: absolute; inset: 6px; border: 2px dashed var(--accent); outline: 6px solid var(--background); }
+  li :global(.picture:focus-visible)::after { content: ''; position: absolute; inset: 6px; border: 2px dashed var(--accent); outline: 6px solid var(--background); z-index: 1; }
 
   .frame { position: relative; }
 
-  /* The name and arrows lie on the picture, each on a little white so they read on any dish. */
-  p, button { position: absolute; background: rgb(255 255 255 / .88); color: var(--accent); }
+  /* The name and arrows are white on the picture. The site's navy shades the photo behind them. */
+  p, button { --navy: 24 40 65; position: absolute; color: #fff; }
 
+  /* The shade fades up from the foot of the picture. Behind the name it stays dark enough to read on a white plate. */
   p {
-    left: .9rem;
-    bottom: .9rem;
+    inset: auto 0 0;
     margin: 0;
-    padding: .2rem .7rem;
-    border-radius: 2px;
+    padding: 4.25rem 1.1rem .75rem;
+    background: linear-gradient(to top,
+      rgb(var(--navy) / .75), rgb(var(--navy) / .69) 20%, rgb(var(--navy) / .61) 37%, rgb(var(--navy) / .38) 55%,
+      rgb(var(--navy) / .17) 74%, rgb(var(--navy) / .05) 89%, rgb(var(--navy) / 0));
+    border-radius: 0 0 2px 2px;
     font-size: max(16px, .94rem);
     line-height: 1.5;
     pointer-events: none;
@@ -129,12 +132,13 @@ import GalleryPicture from './GalleryPicture.astro';
     padding: 0;
     border: 0;
     border-radius: 50%;
+    background: rgb(var(--navy) / .56);
     cursor: pointer;
   }
 
   .previous { left: .9rem; }
   .next { right: .9rem; }
-  @media (hover: hover) { button:hover { background: var(--lead); } }
+  @media (hover: hover) { button:hover { background: rgb(var(--navy) / .88); } }
   button:focus-visible { outline: 2px dashed var(--accent); outline-offset: 3px; box-shadow: 0 0 0 6px var(--background); }
 
   svg { width: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
