@@ -10,7 +10,7 @@ export interface Dish {
 export interface Photo {
   file: string;
   alt: string;
-  /** Shown under the enlarged photo. Leave out when unsure. */
+  /** Not shown on the page at the moment. */
   place?: string;
   /** A portrait photo, as tall as three landscape ones. */
   tall?: boolean;

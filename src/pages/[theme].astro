@@ -22,12 +22,12 @@ const icons: Record<string, string> = {
 
 <Layout title={`${theme.name} | Keke Wu`} description={theme.intro}>
   <Header />
-  <main>
+  <main class="page">
     <Opening title={theme.name}>{theme.intro}</Opening>
 
     <ul class="projects">
       {theme.projects.map(({ name, title, short, picture, alt, dark, zoom, venue, award, links }) => (
-        <li>
+        <li class="paper-card">
           <div class:list={['picture', { dark }]}>
             <Image src={picture} alt={alt} widths={[320, 640, 960]} sizes="(max-width: 560px) 90vw, 17rem" style={zoom && `transform: ${zoom}`} />
           </div>
@@ -62,11 +62,6 @@ const icons: Record<string, string> = {
 </Layout>
 
 <style>
-  main {
-    padding: clamp(1.5rem, 4vh, 2.5rem) var(--gutter) 5rem;
-    --gap: 1.75rem;
-  }
-
   /* One card per project, read from top to bottom, newest work first. */
   .projects {
     display: grid;
@@ -84,10 +79,6 @@ const icons: Record<string, string> = {
     align-items: center;
     gap: 2rem;
     padding: 1.35rem 1.75rem 1.35rem 1.35rem;
-    border: 1px solid var(--paper-border);
-    border-radius: .4rem;
-    background: var(--paper-surface);
-    box-shadow: 0 1px 3px #332b200d;
   }
 
   /* One frame for every picture. The whole picture fits inside. */
@@ -96,7 +87,6 @@ const icons: Record<string, string> = {
   .picture :global(img) { display: block; width: 100%; height: 100%; object-fit: contain; }
 
   h2 {
-    margin: 0;
     font-family: inherit;  /* the text font: Gabarito feels dense in long titles at this size */
     color: var(--paper-title);
     font-size: 1.12rem;

@@ -5,7 +5,7 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const projects = Object.entries(themeNames).map(([slug, label]) => ({ label, href: themeLink(slug as ThemeSlug) }));
 ---
 
-<header class="site-header">
+<header>
   <div class="header-inner">
     <a class="wordmark" href={home} aria-label="Keke Wu — Home">
       Keke Wu<span class="wordmark-dot" aria-hidden="true"></span>
@@ -64,7 +64,7 @@ const projects = Object.entries(themeNames).map(([slug, label]) => ({ label, hre
     white-space: nowrap;
   }
 
-  /* The dot that travels through the page. */
+  /* The dot after the name. */
   .wordmark-dot {
     display: inline-block;
     width: .3em;

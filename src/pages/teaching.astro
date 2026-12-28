@@ -63,7 +63,7 @@ const groups: { name: string; courses: Course[] }[] = [
 
 <Layout title="Teaching | Keke Wu" description="Courses taught by Keke Wu at the University of Maryland">
   <Header />
-  <main>
+  <main class="page">
     <Opening title="Teaching">
       Across data visualization, design, and design research, my courses invite students to ask questions,
       share unfinished ideas, and take creative risks.
@@ -73,7 +73,7 @@ const groups: { name: string; courses: Course[] }[] = [
         <h2>{name}</h2>
         <ul class="courses">
           {courses.map(({ code, title, url, icon, text }) => (
-            <li class:list={{ upcoming: !url }}>
+            <li class="paper-card">
               <CourseIcon name={icon} />
               <span class="code">{code}</span>
               <h3>{url ? <a href={url}>{title}</a> : title}</h3>
@@ -87,19 +87,9 @@ const groups: { name: string; courses: Course[] }[] = [
 </Layout>
 
 <style>
-  main {
-    padding: clamp(1.5rem, 4vh, 2.5rem) var(--gutter) 5rem;
-    --gap: 1.75rem;
-  }
-
   section + section { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
 
-  h2 {
-    margin: 0;
-    text-align: center;
-    font: 700 1.5rem/1.2 var(--font-display);
-    letter-spacing: -.02em;
-  }
+  h2 { text-align: center; }
 
   /* One card per course, all the same width, each group centered under its heading. */
   .courses {
@@ -114,12 +104,7 @@ const groups: { name: string; courses: Course[] }[] = [
 
   li {
     flex: 0 0 calc((100% - 3rem) / 3);
-    position: relative;
     padding: 1.75rem 2rem;
-    border: 1px solid var(--paper-border);
-    border-radius: .4rem;
-    background: var(--paper-surface);
-    box-shadow: 0 1px 3px #332b200d;
   }
 
   .code {
@@ -141,13 +126,6 @@ const groups: { name: string; courses: Course[] }[] = [
     line-height: 1.58;
     text-wrap: pretty;
   }
-
-  /* The whole card leads to the course website, like the theme cards on Research. */
-  h3 a { color: var(--accent); text-decoration: underline 1px; text-underline-offset: .2em; }
-  h3 a::after { content: ''; position: absolute; inset: 0; border-radius: .4rem; }
-  h3 a:focus-visible { outline: 0; }
-  h3 a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
-  li:not(.upcoming):hover { border-color: var(--lead); background: color-mix(in srgb, var(--lead) 16%, var(--paper-surface)); }
 
   @media (max-width: 1000px) {
     li { flex-basis: calc((100% - 1.5rem) / 2); }

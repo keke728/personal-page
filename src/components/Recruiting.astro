@@ -7,11 +7,11 @@ const form = 'https://forms.gle/tWovUj6MRvvCNfUXA';
   <h2>Work with me</h2>
   <div class="cards">
     <a class="card" href={phd}>
-      <svg aria-hidden="true" class="ic" viewBox="0 0 64 64"><path class="t" transform="translate(4 4)" d="M32 12L59 24.500L48 30V44C42 52 22 52 16 44V30L5 24.500Z"/><path d="M27 14.500L5 24.500L32 37L59 24.500L36 13.800"/><path d="M16 35V44C22 52 42 52 48 44V35"/><path d="M59 25V41"/></svg>
+      <svg aria-hidden="true" class="drawn-icon" viewBox="0 0 64 64"><path class="shape" transform="translate(4 4)" d="M32 12L59 24.500L48 30V44C42 52 22 52 16 44V30L5 24.500Z"/><path d="M27 14.500L5 24.500L32 37L59 24.500L36 13.800"/><path d="M16 35V44C22 52 42 52 48 44V35"/><path d="M59 25V41"/></svg>
       <span class="words"><strong>PhD students</strong> <span>Recruiting 1–2 for Fall 2027</span></span>
     </a>
     <a class="card" href={form}>
-      <svg aria-hidden="true" class="ic" viewBox="0 0 64 64"><path class="t" transform="translate(4 4)" d="M14 7H41C44 7 46 9 46 12V51C46 54 44 56 41 56H14C11 56 9 54 9 51V12C9 9 11 7 14 7Z"/><path d="M38 7H14C11 7 9 9 9 12V51C9 54 11 56 14 56H41C44 56 46 54 46 51V46"/><path d="M18 19H33"/><path d="M18 29.500H26"/><path class="pencil" d="M52 13.500L59 20.500L37.500 42L28.500 44L30.500 35Z"/></svg>
+      <svg aria-hidden="true" class="drawn-icon" viewBox="0 0 64 64"><path class="shape" transform="translate(4 4)" d="M14 7H41C44 7 46 9 46 12V51C46 54 44 56 41 56H14C11 56 9 54 9 51V12C9 9 11 7 14 7Z"/><path d="M38 7H14C11 7 9 9 9 12V51C9 54 11 56 14 56H41C44 56 46 54 46 51V46"/><path d="M18 19H33"/><path d="M18 29.500H26"/><path class="pencil" d="M52 13.500L59 20.500L37.500 42L28.500 44L30.500 35Z"/></svg>
       <span class="words"><strong>Interns &amp;&nbsp;UMD students</strong> <span>Fill out the interest form</span></span>
     </a>
   </div>
@@ -51,19 +51,8 @@ const form = 'https://forms.gle/tWovUj6MRvvCNfUXA';
     background: color-mix(in srgb, var(--lead) 16%, var(--paper-surface));
   }
 
-  /* Drawn like the four theme icons: a bold line, with its shape in pale blue slipping out behind. */
-  .ic {
-    flex: none;
-    width: 2.6rem;
-    overflow: visible;
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 3.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .ic .t { fill: var(--lead); stroke: none; }
-  .ic .pencil { fill: var(--paper-surface); }
+  svg { flex: none; width: 2.6rem; }
+  .pencil { fill: var(--paper-surface); }
 
   strong {
     display: block;

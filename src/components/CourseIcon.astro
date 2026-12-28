@@ -35,7 +35,7 @@ const icons = {
 const icon = name === 'bloom' ? undefined : icons[name];
 ---
 
-<svg viewBox="0 0 64 64" aria-hidden="true">
+<svg class="drawn-icon" viewBox="0 0 64 64" aria-hidden="true">
   {icon ? (
     <Fragment>
       <path class="shape" transform="translate(4 3.5)" d={icon.shape} />
@@ -51,16 +51,5 @@ const icon = name === 'bloom' ? undefined : icons[name];
 </svg>
 
 <style>
-  svg {
-    display: block;
-    width: 3.4rem;
-    overflow: visible;
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 3.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .shape { fill: var(--lead); stroke: none; }
+  svg { width: 3.4rem; }
 </style>
