@@ -89,13 +89,10 @@ const groups: { name: string; courses: Course[] }[] = [
 <style>
   section + section { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
 
-  h2 { text-align: center; }
-
-  /* One card per course, all the same width, each group centered under its heading. */
+  /* Read across for a subject and down for a term: each column is one semester, in order. */
   .courses {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: 1.5rem;
     margin: 1.25rem 0 0;
     padding: 0;
