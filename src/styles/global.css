@@ -25,6 +25,10 @@
   --paper-title: #161616;   /* paper titles only, darker than the navy */
   --soft: #43536A;          /* sentences under a paper title */
   --quiet: #536276;         /* news dates, venues and small notes */
+  /* Landing page text size, shared by the intro and the news. It follows the intro column:
+     the section's width less the picture column and the gap (see Hero.astro). */
+  --pair-gap: clamp(32px, 4.6vw, 66px);
+  --body: max(16px, (100cqi - max(44cqi, 24rem) - 1.4rem - var(--pair-gap)) * .0284);
   --lead: #C9D9EA;          /* the one pale blue: icon shapes, the circle behind the photo, controls */
   --accent-light: var(--lead);
   --identity-blue: #7DA6D1; /* name dot */
@@ -75,4 +79,8 @@ main p a {
 :is(a, button, summary):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+@media (max-width: 860px) {
+  :root { --body: 1.05rem; }
 }

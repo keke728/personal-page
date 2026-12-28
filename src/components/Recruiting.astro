@@ -4,65 +4,78 @@ const form = 'https://forms.gle/tWovUj6MRvvCNfUXA';
 ---
 
 <div class="recruiting">
-  <svg class="join" viewBox="0 0 232 128" role="img" aria-label="Work with me!">
-    <g transform="translate(6 -4)">
-    <path d="M6 13C8 30 10 45 14 57C20 45 25 33 29 24C31 36 33 47 37 56C45 42 51 27 54 10" />
-    <path d="M73 30C62 25 51 51 63 55C77 60 89 28 71 31" />
-    <path d="M98 33C97 42 94 49 93 56C96 44 104 31 114 35" />
-    <path d="M126 9C124 26 120 42 118 56" /><path d="M140 31C134 37 128 41 122 43C128 46 133 51 139 56" />
-    </g>
-    <g transform="translate(-140 61)">
-    <path d="M146 33C145 43 146 53 151 55C157 54 161 44 163 36C162 46 163 54 168 55C175 53 180 43 181 32" />
-    <path d="M194 33C192 42 189 49 191 55" /><path d="M197 18l.4 -.9" />
-    <path d="M214 15C211 30 206 45 208 52C210 58 215 55 218 51" /><path d="M202 31Q211 28 221 28" />
-    <path d="M233 9C231 27 227 42 225 57C229 43 237 32 243 34C248 37 242 49 244 54C245 58 249 56 251 53" />
-    </g>
-    <g transform="translate(8 61)">
-    <path d="M133 33C132 42 130 49 129 56C132 44 139 32 144 33C149 35 144 47 143 56C146 44 153 32 159 33C164 35 158 49 160 54C161 57 164 56 166 53" />
-    <path d="M172 46C184 45 189 33 180 31C169 30 164 54 176 57C183 58 188 54 192 49" />
-    <path d="M208 12L200 40" /><path d="M197 55l-.5 1" />
-    </g>
-  </svg>
-  <svg class="arrow" viewBox="0 0 64 40" aria-hidden="true">
-    <path d="M4 15C16 4 37 5 38 18C38.500 28 25 28 26 19C27 10 46 10 58 25" /><path d="M46.500 26.500L58.500 25.500L57 13.500" />
-  </svg>
-  <div class="lines">
-    <p>I’m recruiting <a href={phd}>1–2 PhD students</a> for Fall 2027.</p>
-    <p>Interns and UMD students, here’s the <a href={form}>interest form</a>.</p>
+  <h2>Work with me</h2>
+  <div class="cards">
+    <a class="card" href={phd}>
+      <svg aria-hidden="true" class="ic" viewBox="0 0 64 64"><path class="t" transform="translate(4 4)" d="M32 12L59 24.500L48 30V44C42 52 22 52 16 44V30L5 24.500Z"/><path d="M27 14.500L5 24.500L32 37L59 24.500L36 13.800"/><path d="M16 35V44C22 52 42 52 48 44V35"/><path d="M59 25V41"/></svg>
+      <span class="words"><strong>PhD students</strong> <span>Recruiting 1–2 for Fall 2027</span></span>
+    </a>
+    <a class="card" href={form}>
+      <svg aria-hidden="true" class="ic" viewBox="0 0 64 64"><path class="t" transform="translate(4 4)" d="M14 7H41C44 7 46 9 46 12V51C46 54 44 56 41 56H14C11 56 9 54 9 51V12C9 9 11 7 14 7Z"/><path d="M38 7H14C11 7 9 9 9 12V51C9 54 11 56 14 56H41C44 56 46 54 46 51V46"/><path d="M18 19H33"/><path d="M18 29.500H26"/><path class="pencil" d="M52 13.500L59 20.500L37.500 42L28.500 44L30.500 35Z"/></svg>
+      <span class="words"><strong>Interns &amp; UMD students</strong> <span>Fill out the interest form</span></span>
+    </a>
   </div>
 </div>
 
 <style>
-  .recruiting {
+  .recruiting { margin-top: clamp(1.1rem, 3vh, 1.6rem); }
+
+  h2 {
+    margin: 0;
+    font: 700 1.3rem/1.2 var(--font-display);
+    letter-spacing: -.01em;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1.06fr;
+    gap: .8rem;
+    margin-top: .7rem;
+  }
+
+  /* Same paper as the theme cards on the Research page; the whole card is the link. */
+  .card {
     display: flex;
     align-items: center;
-    gap: .9rem;
-    margin-top: clamp(1.1rem, 3.2vh, 1.9rem);
-    color: var(--accent);
+    gap: .8rem;
+    padding: .85rem .9rem;
+    background: var(--paper-surface);
+    border: 1px solid var(--paper-border);
+    border-radius: .4rem;
+    box-shadow: var(--paper-shadow);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .card:hover {
+    border-color: var(--lead);
+    background: color-mix(in srgb, var(--lead) 16%, var(--paper-surface));
   }
 
-  svg { display: block; flex: none; overflow: visible; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
-
-  /* In the same pen as "Hello!" */
-  .join { width: clamp(5.9rem, 17cqi, 6.9rem); stroke-width: 7; rotate: -4deg; }
-  .arrow { width: 2.9rem; stroke-width: 3.6; }
-
-  .lines { font-size: max(16px, 2.6cqi); }
-  p { margin: 0; line-height: 1.5; }
-  .lines a { color: var(--link-blue); white-space: nowrap; }
-
-  @media (min-width: 861px) and (max-height: 790px) {
-    .recruiting { margin-top: 1.1rem; }
+  /* Drawn like the four theme icons: a bold line, with its shape in pale blue slipping out behind. */
+  .ic {
+    flex: none;
+    width: 2.6rem;
+    overflow: visible;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
+  .ic .t { fill: var(--lead); stroke: none; }
+  .ic .pencil { fill: var(--paper-surface); }
 
-  @media (max-width: 860px) {
-    .recruiting { margin-top: 1.9rem; }
-    .lines { font-size: 1.05rem; }
+  strong {
+    display: block;
+    font: 700 1.08rem/1.25 var(--font-display);
+    white-space: nowrap;
+    text-decoration: underline 1px;
+    text-underline-offset: .2em;
   }
+  .words span { display: block; margin-top: .2rem; font-size: max(15px, .95rem); line-height: 1.4; }
 
   @media (max-width: 600px) {
-    .recruiting { flex-wrap: wrap; gap: .8rem 1rem; }
-    .arrow { rotate: 35deg; }
-    .lines { display: grid; gap: .5rem; }
+    .cards { grid-template-columns: 1fr; }
+    .words span { font-size: 16px; }
   }
 </style>
