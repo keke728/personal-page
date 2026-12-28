@@ -70,7 +70,10 @@ const crop = `${paper}M-20 -20H120V62H-20Z`;
   </div>
   <div class="links">
     <a class="profile" href={cv} aria-label="CV, Curriculum Vitae">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.5H6.5C5.400 2.500 4.500 3.400 4.500 4.500V19.500C4.500 20.600 5.400 21.500 6.500 21.500H17.500C18.600 21.500 19.500 20.600 19.500 19.500V8.500Z" /><path d="M13.500 2.500V8.500H19.500" /><path d="M8.800 13H15.200" /><path d="M8.800 17.200H13" /></svg>
+      <span class="cv" aria-hidden="true">CV</span>
+    </a>
+    <a class="profile" href="mailto:kekewu@umd.edu" aria-label="Email">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 5H19.500C20.600 5 21.500 5.900 21.500 7V17C21.500 18.100 20.600 19 19.500 19H4.500C3.400 19 2.500 18.100 2.500 17V7C2.500 5.900 3.400 5 4.500 5Z" /><path d="M3.200 6.200L12 13L20.800 6.200" /></svg>
     </a>
     <a class="profile" href="https://scholar.google.com/citations?user=DhMthlMAAAAJ&hl=en" aria-label="Google Scholar">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L2.500 9.500L12 15.500L21.500 9.500Z" /><path d="M6.500 12.500V17.500C9.500 21 14.500 21 17.500 17.500V12.500" /><path d="M21.500 9.500V16" /></svg>
@@ -166,6 +169,7 @@ const crop = `${paper}M-20 -20H120V62H-20Z`;
     height: 2.1rem;
     flex: none;
     color: var(--accent);
+    text-decoration: none;
     border: 2px solid currentColor;
     border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
   }
@@ -174,6 +178,7 @@ const crop = `${paper}M-20 -20H120V62H-20Z`;
   .profile::after { content: ''; position: absolute; inset: calc(-.325rem - 2px); }
 
   .profile svg { width: 1.15rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .cv { font: 600 .95rem/1 var(--font-display); }
   .profile:is(:hover, :focus-visible) { background: var(--accent); border-color: var(--accent); color: white; }
   .profile:focus-visible { outline: 2px dashed var(--accent); outline-offset: 3px; }
 
