@@ -1,7 +1,10 @@
 import type { ImageMetadata } from 'astro';
 import behavior from '../assets/projects/behavior-change.webp';
+import beyond from '../assets/projects/beyond-vision-dominates.webp';
 import characters from '../assets/projects/data-characters-faces.webp';
+import communicative from '../assets/projects/communicative.webp';
 import color from '../assets/research/artificial-intelligence.webp';
+import empowering from '../assets/projects/empowering.webp';
 import everywhere from '../assets/projects/data-everywhere.webp';
 import feel from '../assets/projects/made-to-feel.webp';
 import field from '../assets/projects/fieldview.webp';
@@ -10,6 +13,7 @@ import immersive from '../assets/projects/immersive-self.webp';
 import ivy from '../assets/projects/happy-ivy.webp';
 import reveals from '../assets/projects/reveals.webp';
 import stories from '../assets/projects/our-stories.webp';
+import universal from '../assets/projects/universal-tool.webp';
 import understanding from '../assets/projects/understanding.webp';
 import { themeNames } from './theme-names';
 
@@ -90,6 +94,17 @@ export const projects = {
     alt: 'Three people imagining their own data: a creative selfie, a daily schedule and a color challenge.',
     links: [['Paper', 'https://arxiv.org/pdf/2408.16072'], ['Talk', 'https://youtu.be/yV0PqEdqD1s']],
   },
+  beyond: {
+    name: 'Beyond Vision Impairments',
+    title: 'Redefining the Scope of Accessible Data Representations',
+    authors: 'B. Wimer, L. South, K. Wu, D. A. Szafir, M. Borkin, R. Metoyer',
+    venue: 'IEEE VIS 2024, Survey',
+    short: 'A survey of 152 papers that looks beyond vision impairments to people with other disabilities.',
+    text: 'A systematic review of 152 papers finds that roughly 78% center on vision impairments, and looks closely at the rest.',  // from the paper's abstract
+    picture: beyond,
+    alt: 'One very large circle with an eye, for the 119 of 152 papers about people who are blind or have low vision, beside ten small circles for all other groups. The largest of those, motor and physical disabilities, has 12 papers.',  // Table I of the paper; each circle’s area matches its number of papers
+    links: [['Paper', 'https://par.nsf.gov/servlets/purl/10630407']],
+  },
   everywhere: {
     name: 'Data, Data, Everywhere',
     title: 'Uncovering Everyday Data Experiences for People with Intellectual and Developmental Disabilities',
@@ -116,6 +131,37 @@ export const projects = {
       ['Talk', 'https://www.youtube.com/watch?v=LZncJYXRY8U'],
       ['Project page', 'https://keke728.github.io/project-page-idd/'],
     ],
+  },
+  empowering: {
+    name: 'Empowering People with Intellectual and Developmental Disabilities through Cognitively Accessible Visualizations',
+    authors: 'K. Wu, D. A. Szafir',
+    venue: 'Vis4Good 2023, Position Paper',
+    short: 'Why visualizations should support personal storytelling and self-expression.',
+    text: 'A position paper on designing visualizations with people with IDD that support personal storytelling and balance novelty with familiarity.',
+    picture: empowering,
+    alt: 'The letters VIS with light bulbs and a brain, between the words empathetic, therapeutic, multi-sensory and culturally relevant.',
+    links: [['Paper', 'https://arxiv.org/pdf/2309.12194']],
+  },
+  universal: {
+    name: 'Towards A Universal Cognitive Tool',
+    title: 'Designing Accessible Visualization for People with Intellectual and Developmental Disabilities',
+    authors: 'K. Wu',
+    venue: 'SIGACCESS 2021, Invited Article',
+    short: 'Steps toward turning visualization into a tool for people with varying cognitive abilities.',
+    text: 'An invited article that lays out steps towards turning data visualization into a universal cognitive tool for people with varying cognitive abilities.',
+    picture: universal,
+    alt: 'Two charts of the same data: a simple treemap, marked accessible, and a dense grid of dots.',
+    links: [['Paper', 'https://www.sigaccess.org/newsletter/2021-10/keke_october.html']],
+  },
+  communicative: {
+    name: 'Designing Communicative Visualization for People with Intellectual Developmental Disabilities',
+    authors: 'K. Wu, E.S. Tanis, D. A. Szafir',
+    venue: 'VisComm 2019, Position Paper',
+    short: 'How chart design choices may help people with IDD communicate with data.',
+    text: 'A position paper on three elements of visualization design that may improve how people with IDD communicate with data.',
+    picture: communicative,
+    alt: 'Four charts with pictures in them: dollar signs along a line, a ring of dots around people, bars with a banknote, and a row of human figures.',
+    links: [['Paper', 'https://osf.io/preprints/osf/zbjhr_v1']],
   },
   hap: {
     name: 'Hap App',
@@ -182,8 +228,8 @@ export const themes: Theme[] = [
   {
     slug: 'accessibility',
     name: themeNames.accessibility,
-    intro: 'We work with individuals with intellectual and developmental disabilities—such as Down syndrome, autism, and cerebral palsy—to design more inclusive visualizations. What began with making charts easier to understand now asks how data can hold people’s own stories.',
-    projects: [projects.reveals, projects.stories, projects.everywhere, projects.understanding],
+    intro: 'From testing charts, to listening to people’s everyday experiences with data, to designing together: each project here changed how we think about visualization.',
+    projects: [projects.reveals, projects.stories, projects.beyond, projects.everywhere, projects.understanding],
   },
   {
     slug: 'extended-reality',
