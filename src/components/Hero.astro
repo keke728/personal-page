@@ -27,11 +27,9 @@ import ResearchPortrait from './ResearchPortrait.astro';
     </p>
     <p>
       I direct the <a class="lab" href="https://www.lived-data.org/">Lived Data Collective</a>, where we explore how visualization can <strong class="vision">augment human capabilities and enrich human experiences</strong>.
-      I use mixed methods to explore how people with diverse cognitive and emotional needs think, create, and express themselves through data.
     </p>
     <p>
-      With a background in computer science, cinematic arts, and creative technology &amp; design, I bring together
-      computing, storytelling, and <br class="wide"/>aesthetics to <mark>bridge data and lived experience</mark>.
+      With a background in computer science, cinematic arts, and creative technology &amp;&nbsp;design, I bring together computing, storytelling, and <span class="closing">aesthetics to <mark>bridge data and lived experience</mark>.</span>
     </p>
     <Recruiting />
   </div>
@@ -89,7 +87,7 @@ import ResearchPortrait from './ResearchPortrait.astro';
   }
 
   p {
-    margin: clamp(.75rem, 2.6vh, 1.5rem) 0 0;
+    margin: clamp(1rem, 3vh, 1.6rem) 0 0;
     font-size: var(--body);
     line-height: 1.55;
     text-align: left;
@@ -97,7 +95,7 @@ import ResearchPortrait from './ResearchPortrait.astro';
   }
 
   /* Keep the appointment close to the opening headline. */
-  .lead + p { margin-top: clamp(.7rem, 2vh, 1.15rem); }
+  .lead + p { margin-top: clamp(.9rem, 2.6vh, 1.4rem); }
 
   /* A marker stroke in the pale blue of the circle, low at the foot of the letters in both phrases, including wrapped lines. */
   mark, .vision {
@@ -110,22 +108,22 @@ import ResearchPortrait from './ResearchPortrait.astro';
     box-decoration-break: clone;
   }
 
+  /* Beside the photo, the closing words stay together. */
+  @media (min-width: 1101px) {
+    .closing { white-space: nowrap; }
+  }
+
   .lab { color: var(--link-blue); }
   .appointment a { color: inherit; }
-
-  /* That line break only suits the wide column. */
-  @media (max-width: 1100px) {
-    .wide { display: none; }
-  }
 
   /* Short laptop windows: tighter, so the buttons stay on the first screen */
   @media (min-width: 861px) and (max-height: 790px) {
     section { padding-block: 14px 20px; }
     h1 { width: clamp(6.5rem, 17vh, 9rem); margin-bottom: 1rem; }
     .lead { font-size: clamp(1.7rem, min(3.3vw, 4.9vh), 2.6rem); }
-    p { margin-top: .95rem; }
+    p { margin-top: 1.15rem; }
     .lead { margin-top: 0; }
-    .lead + p { margin-top: .7rem; }
+    .lead + p { margin-top: .95rem; }
   }
 
   @media (max-width: 860px) {
