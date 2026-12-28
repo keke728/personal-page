@@ -1,11 +1,8 @@
 ---
-import { themeNames } from '../data/theme-names';
+import { themeLink, themeNames, type ThemeSlug } from '../data/theme-names';
 const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
-// Temporary links to the existing website until these pages are migrated.
-// The theme pages are a local preview for now, at the same addresses.
-const themePages = import.meta.env.DEV ? home.slice(0, -1) : 'https://www.kekewu.me';
-const projects = Object.entries(themeNames).map(([slug, label]) => ({ label, href: `/${slug}` }));
+const projects = Object.entries(themeNames).map(([slug, label]) => ({ label, href: themeLink(slug as ThemeSlug) }));
 ---
 
 <header class="site-header">
@@ -22,7 +19,7 @@ const projects = Object.entries(themeNames).map(([slug, label]) => ({ label, hre
         <summary>Projects</summary>
         <ul>
           {projects.map(project => (
-            <li><a href={themePages + project.href} aria-current={Astro.url.pathname.startsWith(home.slice(0, -1) + project.href) ? 'page' : undefined}><span>{project.label}</span></a></li>
+            <li><a href={project.href} aria-current={Astro.url.pathname.replace(/\/?$/, '/') === project.href ? 'page' : undefined}><span>{project.label}</span></a></li>
           ))}
         </ul>
       </details>
@@ -87,7 +84,7 @@ const projects = Object.entries(themeNames).map(([slug, label]) => ({ label, hre
   }
 
   nav a, summary {
-    color: var(--text, #202020);
+    color: var(--text);
     text-decoration: none;
   }
 

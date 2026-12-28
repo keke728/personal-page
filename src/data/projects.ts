@@ -1,6 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import behavior from '../assets/projects/behavior-change.webp';
-import beyond from '../assets/projects/beyond-vision-dominates.webp';
+import beyond from '../assets/projects/beyond-vision-bars-navy.webp';
 import characters from '../assets/projects/data-characters-faces.webp';
 import communicative from '../assets/projects/communicative.webp';
 import color from '../assets/research/artificial-intelligence.webp';
@@ -15,10 +15,10 @@ import reveals from '../assets/projects/reveals.webp';
 import stories from '../assets/projects/our-stories.webp';
 import universal from '../assets/projects/universal-tool.webp';
 import understanding from '../assets/projects/understanding.webp';
-import { themeNames } from './theme-names';
+import { themeNames, type ThemeSlug } from './theme-names';
 
 export interface Project {
-  name: string;       // short name, used as the heading
+  name: string;       // the start of the full title
   title?: string;     // the rest of the full title
   authors?: string;
   venue?: string;
@@ -102,7 +102,7 @@ export const projects = {
     short: 'A survey of 152 papers that looks beyond vision impairments to people with other disabilities.',
     text: 'A systematic review of 152 papers finds that roughly 78% center on vision impairments, and looks closely at the rest.',  // from the paper's abstract
     picture: beyond,
-    alt: 'One very large circle with an eye, for the 119 of 152 papers about people who are blind or have low vision, beside ten small circles for all other groups. The largest of those, motor and physical disabilities, has 12 papers.',  // Table I of the paper; each circle’s area matches its number of papers
+    alt: 'A bar chart of the five groups studied most in 152 papers. Vision has 119 papers, far ahead of motor and physical disabilities with 12, older adults with 6, and hearing and general disability with 5 each.',  // Table I of the paper; a paper can count in several groups
     links: [['Paper', 'https://par.nsf.gov/servlets/purl/10630407']],
   },
   everywhere: {
@@ -177,7 +177,7 @@ export const projects = {
   ivy: {
     name: 'Happy Ivy',
     title: 'A Visual Self-Tracking App for Bipolar Disorder',
-    short: 'A self-tracking app for bipolar disorder, where a plant grows as tasks are completed.',
+    short: 'A plant grows as people complete their daily tasks.',
     text: 'Framed through a gentle plant-growing metaphor, the app uses visual feedback to encourage task completion and promote stability in everyday life.',
     picture: ivy,
     alt: 'Three phone screens in soft watercolor, where a plant grows as tasks are completed.',
@@ -218,7 +218,7 @@ export const projects = {
 } satisfies Record<string, Project>;
 
 export interface Theme {
-  slug: string;       // the same address as on kekewu.me
+  slug: ThemeSlug;    // the page's address
   name: string;
   intro: string;      // a sentence from the Research page
   projects: Project[]; // current work first
@@ -232,20 +232,20 @@ export const themes: Theme[] = [
     projects: [projects.reveals, projects.stories, projects.beyond, projects.everywhere, projects.understanding],
   },
   {
-    slug: 'extended-reality',
-    name: themeNames['extended-reality'],
+    slug: 'xr',
+    name: themeNames.xr,
     intro: 'Our work explores how immersive visualization can enrich personal and collective engagement with data, whether in the field, in everyday life, or in deeply reflective contexts.',
     projects: [projects.immersive, projects.field],
   },
   {
-    slug: 'health',
-    name: themeNames.health,
+    slug: 'affect',
+    name: themeNames.affect,
     intro: 'Our work explores expressive and playful ways to engage with data, from characters and companions that help people reflect on their feelings to how designers bring emotion into visualization.',
     projects: [projects.characters, projects.feel, projects.ivy, projects.hap],
   },
   {
-    slug: 'artificial-intelligence',
-    name: themeNames['artificial-intelligence'],
+    slug: 'ai',
+    name: themeNames.ai,
     intro: 'Through human-centered visual design, we aim to advance more inclusive, responsible, and value-driven uses of AI.',
     projects: [projects.behavior, projects.color],
   },

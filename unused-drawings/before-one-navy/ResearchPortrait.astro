@@ -1,0 +1,219 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/keke-jacket-tall.webp';
+
+const cv = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}CV_Wu.pdf`;
+
+// The loose circle that trims the photo, drawn on a 100 x 116 grid.
+const paper = 'M100.7 66.0C100.9 70.3 100.1 74.9 98.9 79.1C97.6 83.3 95.5 87.3 93.3 91.0C91.0 94.7 88.4 98.3 85.3 101.3C82.3 104.4 78.7 107.1 74.9 109.2C71.2 111.3 66.9 112.6 62.8 113.7C58.6 114.7 54.3 115.3 50.0 115.4C45.7 115.5 41.2 115.2 37.1 114.1C33.0 113.0 28.9 111.0 25.3 108.8C21.7 106.5 18.4 103.6 15.4 100.6C12.4 97.6 9.6 94.3 7.4 90.6C5.2 87.0 3.4 82.9 2.3 78.8C1.1 74.7 0.7 70.3 0.6 66.0C0.5 61.7 0.7 57.3 1.6 53.0C2.5 48.8 3.8 44.4 5.9 40.5C8.0 36.7 10.9 33.1 14.1 30.1C17.3 27.1 21.0 24.5 24.9 22.4C28.7 20.4 32.8 18.6 37.0 17.6C41.2 16.7 45.8 16.4 50.0 16.7C54.2 17.0 58.5 18.1 62.5 19.3C66.5 20.5 70.5 22.0 74.2 24.0C77.9 26.0 81.7 28.4 84.7 31.3C87.8 34.1 90.5 37.7 92.8 41.3C95.0 44.9 96.9 49.0 98.2 53.1C99.6 57.2 100.6 61.7 100.7 66.0Z';
+// The black circle, inked by hand: one line that swells and thins, with a small opening like the icons have.
+const ink = 'M7.9 36.0C8.6 35.2 10.6 32.5 12.1 30.9C13.7 29.3 15.3 27.9 17.1 26.5C18.8 25.1 20.6 23.9 22.5 22.7C24.4 21.6 26.3 20.6 28.3 19.7C30.3 18.8 32.3 18.0 34.4 17.3C36.5 16.7 38.7 16.3 40.8 16.0C43.0 15.7 45.2 15.6 47.3 15.7C49.5 15.7 51.6 15.9 53.7 16.3C55.8 16.6 57.9 17.1 60.0 17.7C62.0 18.2 64.0 18.9 66.0 19.6C68.0 20.3 69.9 21.0 71.8 21.8C73.8 22.7 75.7 23.7 77.5 24.8C79.3 25.8 81.0 27.1 82.7 28.4C84.4 29.7 85.9 31.2 87.4 32.8C88.8 34.3 90.2 36.0 91.4 37.8C92.7 39.5 93.8 41.3 94.8 43.2C95.8 45.1 96.7 47.1 97.6 49.1C98.4 51.1 99.1 53.1 99.7 55.2C100.4 57.3 100.9 59.4 101.2 61.6C101.5 63.8 101.7 66.0 101.6 68.2C101.6 70.4 101.4 72.7 101.0 74.8C100.5 77.0 99.9 79.1 99.2 81.2C98.4 83.2 97.4 85.2 96.4 87.2C95.4 89.1 94.2 91.0 93.0 92.8C91.8 94.6 90.5 96.3 89.1 98.0C87.8 99.6 86.3 101.2 84.7 102.7C83.1 104.2 81.5 105.6 79.7 106.9C78.0 108.1 76.1 109.2 74.1 110.2C72.2 111.1 70.2 111.9 68.2 112.6C66.1 113.3 64.1 113.9 62.0 114.3C59.9 114.8 57.8 115.1 55.7 115.4C53.6 115.7 51.4 115.9 49.3 115.9C47.1 116.0 45.0 115.9 42.8 115.7C40.7 115.4 38.6 115.0 36.5 114.4C34.4 113.9 32.4 113.1 30.4 112.2C28.5 111.3 26.6 110.2 24.8 109.1C23.0 107.9 21.3 106.6 19.7 105.3C18.0 103.9 16.5 102.5 15.0 101.0C13.5 99.5 12.0 97.9 10.7 96.2C9.3 94.6 8.0 92.9 6.9 91.1C5.8 89.3 4.8 87.3 3.9 85.4C3.1 83.4 2.3 81.4 1.8 79.3C1.2 77.3 0.9 75.1 0.6 73.0C0.3 70.9 0.2 68.7 0.1 66.6C0.1 64.5 0.1 62.3 0.3 60.2C0.4 58.0 0.6 55.9 1.0 53.8C1.4 51.6 1.8 49.5 2.5 47.4C3.1 45.3 4.5 42.3 4.9 41.2A0.58 0.58 0 0 1 5.9 41.8C5.5 42.8 4.1 45.7 3.4 47.8C2.8 49.8 2.3 51.9 1.9 54.0C1.5 56.1 1.3 58.2 1.2 60.3C1.1 62.4 1.1 64.5 1.2 66.6C1.3 68.7 1.4 70.8 1.7 72.8C2.0 74.9 2.4 77.0 3.0 79.0C3.5 81.0 4.2 83.0 5.0 84.9C5.9 86.8 6.9 88.7 8.0 90.4C9.1 92.2 10.3 93.9 11.6 95.5C12.9 97.1 14.3 98.7 15.8 100.2C17.2 101.6 18.7 103.1 20.3 104.4C21.9 105.8 23.6 107.0 25.3 108.2C27.1 109.3 28.9 110.4 30.8 111.3C32.7 112.2 34.7 112.9 36.8 113.5C38.8 114.0 40.9 114.4 43.0 114.7C45.1 114.9 47.2 115.0 49.3 114.9C51.4 114.9 53.5 114.7 55.6 114.5C57.6 114.2 59.7 113.9 61.8 113.4C63.8 113.0 65.8 112.4 67.8 111.8C69.8 111.1 71.8 110.3 73.7 109.3C75.6 108.4 77.4 107.3 79.1 106.0C80.8 104.8 82.4 103.3 83.9 101.9C85.4 100.4 86.8 98.8 88.1 97.1C89.4 95.5 90.6 93.7 91.7 92.0C92.9 90.2 93.9 88.4 94.9 86.5C95.8 84.6 96.6 82.6 97.3 80.6C98.1 78.6 98.7 76.6 99.2 74.5C99.6 72.4 99.8 70.3 99.9 68.1C99.9 66.0 99.8 63.9 99.5 61.8C99.2 59.7 98.7 57.6 98.2 55.5C97.6 53.5 96.9 51.5 96.1 49.6C95.3 47.7 94.4 45.7 93.4 43.9C92.4 42.1 91.3 40.3 90.1 38.7C88.9 37.0 87.5 35.4 86.1 33.9C84.7 32.4 83.2 30.9 81.6 29.7C80.0 28.4 78.2 27.3 76.5 26.2C74.7 25.2 72.9 24.3 71.0 23.5C69.2 22.6 67.3 22.0 65.4 21.3C63.5 20.6 61.6 19.9 59.6 19.4C57.6 18.8 55.6 18.4 53.6 18.1C51.6 17.7 49.5 17.5 47.4 17.5C45.3 17.4 43.2 17.5 41.2 17.8C39.1 18.1 37.0 18.6 35.0 19.1C33.0 19.7 31.0 20.5 29.1 21.4C27.2 22.2 25.3 23.2 23.5 24.3C21.7 25.4 19.9 26.5 18.2 27.8C16.5 29.1 14.8 30.5 13.3 32.0C11.8 33.5 9.7 36.0 9.0 36.8A0.67 0.67 0 0 1 7.9 36.0Z';
+// A small, uneven blue circle behind the shoulder, half inside the line.
+const spot = 'M104.0 91.0C103.5 92.4 102.8 93.8 102.1 95.1C101.3 96.4 100.5 97.7 99.6 98.9C98.6 100.1 97.6 101.2 96.5 102.3C95.4 103.3 94.3 104.3 93.0 105.2C91.8 106.1 90.5 106.9 89.1 107.6C87.8 108.3 86.4 108.9 84.9 109.5C83.5 110.0 82.0 110.5 80.5 110.8C78.9 111.2 77.4 111.5 75.8 111.6C74.2 111.8 72.5 111.9 70.9 111.8C69.3 111.8 67.6 111.6 65.9 111.3C64.3 111.0 62.6 110.5 61.1 109.9C59.5 109.3 57.9 108.5 56.5 107.6C55.1 106.7 53.7 105.6 52.5 104.4C51.4 103.2 50.3 101.8 49.4 100.4C48.5 99.0 47.8 97.5 47.2 96.0C46.6 94.5 46.2 92.9 45.9 91.3C45.6 89.8 45.5 88.2 45.4 86.6C45.3 85.1 45.3 83.6 45.4 82.1C45.5 80.6 45.7 79.1 45.9 77.6C46.2 76.2 46.4 74.7 46.8 73.3C47.2 71.8 47.6 70.4 48.2 69.0C48.7 67.6 49.4 66.2 50.1 64.9C50.9 63.6 51.8 62.3 52.8 61.1C53.8 59.9 55.0 58.8 56.2 57.8C57.4 56.9 58.8 56.0 60.2 55.3C61.6 54.5 63.2 54.0 64.7 53.5C66.2 53.1 67.8 52.7 69.4 52.5C71.0 52.3 72.6 52.3 74.2 52.3C75.8 52.3 77.4 52.5 79.0 52.7C80.6 52.9 82.2 53.2 83.8 53.7C85.3 54.1 86.9 54.6 88.4 55.2C89.9 55.9 91.4 56.6 92.8 57.4C94.2 58.3 95.5 59.2 96.8 60.3C98.0 61.4 99.2 62.6 100.2 63.9C101.3 65.1 102.2 66.5 102.9 68.0C103.7 69.4 104.3 70.9 104.8 72.5C105.3 74.0 105.6 75.6 105.8 77.2C106.0 78.8 106.0 80.4 105.9 81.9C105.8 83.5 105.6 85.0 105.3 86.5C105.0 88.1 104.5 89.5 104.0 91.0Z';
+// The photo is trimmed to the circle's lower edge; above y = 62 it is left whole.
+const crop = `${paper}M-20 -20H120V62H-20Z`;
+---
+
+<div class="portrait">
+  <div class="scene">
+    <div class="figure">
+      <svg class="paper" viewBox="0 0 100 116" aria-hidden="true">
+        <clipPath id="paper-edge" clipPathUnits="objectBoundingBox">
+          <path transform="scale(.01 .00862069)" d={crop} />
+        </clipPath>
+        <path class="accent" d={spot} />
+        <path class="line" d={ink} />
+      </svg>
+      <div class="cutout"><Image class="photo" src={portrait} widths={[480, 800, 1100]} sizes="(min-width: 1320px) 420px, 270px" quality={95} loading="eager"
+        alt="Keke smiling in round glasses, a denim jacket and a gold pendant" /></div>
+      <svg class="paper front" viewBox="0 0 100 116" aria-hidden="true"><path class="line" d={ink} /></svg>
+    </div>
+    <div class="topic cognition">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path class="dot" transform="translate(4 3.5)" d="M20 58V51C20 47 17.5 45 15 41.5C7 30 10 14 23 8.5C25 7.5 28 6.8 31 6.5C43 5.5 51 13 52.5 22C53 26 55.5 29.5 58.5 34C59.5 36 58 38 55.5 38H53V45C53 48.5 50.5 50.5 47 50.5H42V58Z" />
+        <path d="M20 58V51C20 47 17.5 45 15 41.5C7 30 10 14 23 8.5" />
+        <path d="M32 6.5C43 5.5 51 13 52.5 22C53 26 55.5 29.5 58.5 34C59.5 36 58 38 55.5 38H53V45C53 48.5 50.5 50.5 47 50.5H42V58" />
+        <path d="M29.4 23C27 18.5 20 18.8 20 25.2C20 30.5 26 34 30.8 37.8C35.5 34 41.5 30.5 41.5 25.2C41.5 20.9 38 18.9 35 19.9" />
+      </svg>
+      <strong>Cognition<br />&amp; Emotion</strong>
+    </div>
+    <div class="topic visualization">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path class="dot" transform="translate(4 3)" d="M24 57V44C24 38 27.5 35 32 35C36.5 35 40 38 40 44V57ZM25.5 20A6.5 6.5 0 0 0 38.5 20A6.5 6.5 0 0 0 25.5 20Z" />
+        <path d="M6 57V46.5C6 44.5 7 43.5 9 43.5H13.5C15.5 43.5 16.5 44.5 16.5 46.5V57" />
+        <path d="M24 57V44C24 38 27.5 35 32 35C36.5 35 40 38 40 44V57" />
+        <path d="M47.5 57V44" />
+        <path d="M47.5 35V32C47.5 30 48.5 29 50.5 29H55C57 29 58 30 58 32V57" />
+        <path d="M36.2 14.9A6.7 6.7 0 1 1 29.5 13.8" />
+      </svg>
+      <strong>Visualization</strong>
+    </div>
+    <div class="topic hci">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path class="dot" transform="translate(4 4)" d="M12 9H48C51 9 53 11 53 14V40C53 43 51 45 48 45H12C9 45 7 43 7 40V14C7 11 9 9 12 9Z" />
+        <path d="M18 45H12C9 45 7 43 7 40V14C7 11 9 9 12 9H28" />
+        <path d="M37 9H48C51 9 53 11 53 14V32" />
+        <path d="M32 60L24.5 51.5C22 48 25.5 44 29 46.5L32 49V29.5C32 24 40.5 24 40.5 29.5V41.5H48C53 41.5 56 44.5 56 49V60" />
+      </svg>
+      <strong>HCI</strong>
+    </div>
+    <div class="topic accessibility">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path class="dot" transform="translate(3.5 3.5)" d="M5 57V50C5 41 10 36.5 16 36.5C23 36.5 27.5 31 32 22C36.5 31 41 36.5 48 36.5C54 36.5 59 41 59 50V57ZM9 21A6 6 0 0 0 21 21A6 6 0 0 0 9 21ZM43 21A6 6 0 0 0 55 21A6 6 0 0 0 43 21Z" />
+        <path d="M5 57V50C5 41 10 36.5 16 36.5C22.5 36.5 27 31.5 31 24" />
+        <path d="M59 57V50C59 41 54 36.5 48 36.5C43 36.5 39.5 33.5 36.5 29.5" />
+        <path d="M19 16.5A6.2 6.2 0 1 1 12.5 15.3" />
+        <path d="M45 16.5A6.2 6.2 0 1 0 51.5 15.3" />
+      </svg>
+      <strong>Accessibility</strong>
+    </div>
+  </div>
+  <div class="links">
+    <a class="profile" href={cv} aria-label="CV, Curriculum Vitae">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.5H6.5C5.400 2.500 4.500 3.400 4.500 4.500V19.500C4.500 20.600 5.400 21.500 6.500 21.500H17.500C18.600 21.500 19.500 20.600 19.500 19.500V8.500Z" /><path d="M13.500 2.500V8.500H19.500" /><path d="M8.800 13H15.200" /><path d="M8.800 17.200H13" /></svg>
+    </a>
+    <a class="profile" href="https://scholar.google.com/citations?user=DhMthlMAAAAJ&hl=en" aria-label="Google Scholar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L2.500 9.500L12 15.500L21.500 9.500Z" /><path d="M6.500 12.500V17.500C9.500 21 14.500 21 17.500 17.500V12.500" /><path d="M21.500 9.500V16" /></svg>
+    </a>
+    <a class="profile" href="https://bsky.app/profile/kekewu.bsky.social" aria-label="Bluesky">
+      <svg viewBox="-1 -1 26 26" aria-hidden="true"><path d="M5.202 2.857C7.954 4.922 10.913 9.110 12 11.358C13.087 9.110 16.046 4.922 18.798 2.857C20.783 1.366 24 .213 24 3.883C24 4.615 23.580 10.040 23.333 10.920C22.477 13.980 19.355 14.762 16.578 14.290C21.432 15.116 22.667 17.852 20 20.589C14.935 25.785 12.720 19.285 12.153 17.619C12.049 17.314 12 17.170 12 17.292C12 17.170 11.951 17.314 11.847 17.619C11.279 19.285 9.065 25.785 4 20.589C1.333 17.852 2.568 15.116 7.422 14.289C4.645 14.762 1.523 13.981 .667 10.920C.420 10.040 0 4.615 0 3.883C0 .213 3.217 1.366 5.202 2.857Z" /></svg>
+    </a>
+    <a class="profile" href="https://www.linkedin.com/in/kekewu728/" aria-label="LinkedIn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10V20" /><path d="M5 4.6V4.7" stroke-width="3.2" /><path d="M11 20V10" /><path d="M11 14.500C11 11.500 13 9.800 15.500 9.800C18.500 9.800 20 11.600 20 14.500V20" /></svg>
+    </a>
+  </div>
+</div>
+
+<style>
+  .portrait {
+    --paper: 46.1%;
+    justify-self: end;
+    margin-right: 1.4rem;  /* keeps "Visualization" inside the page edge */
+    width: calc(100% - 1.4rem);
+    max-width: 34rem;
+    container-type: inline-size;
+  }
+
+  .scene { position: relative; aspect-ratio: 625 / 430; }
+
+  /* The head rises above the circle; its lower edge crops the jacket. */
+  .figure {
+    width: var(--paper);
+    aspect-ratio: 100 / 116;
+    position: absolute;
+    left: 26.9%;
+    top: 14%;
+  }
+
+  .paper {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    overflow: visible;
+    fill: var(--portrait-blue);
+  }
+
+
+  .figure .line { fill: var(--accent); fill-rule: evenodd; }
+
+  /* The line passes in front of the photo only where it finishes the jacket. */
+  .front { clip-path: inset(62% -5% -5%); }
+
+  .cutout {
+    position: absolute;
+    inset: 0;
+    clip-path: url(#paper-edge);
+  }
+
+  .photo {
+    position: absolute;
+    top: 0;
+    left: 5%;
+    width: 91%;
+    height: auto;
+  }
+
+  /* The topics gather loosely around the photo, each at its own size and angle. */
+  .topic {
+    position: absolute;
+    width: max-content;
+    color: var(--text);
+    text-decoration: none;
+    line-height: 1.3;
+    rotate: var(--tilt);
+  }
+
+  .cognition { left: 75.5cqw; top: -1.5cqw; --wide: 14.6cqw; --tilt: 7deg; --in: 2.5cqw; }
+  .visualization { left: 74.5cqw; top: 38cqw; --wide: 14.8cqw; --tilt: -7deg; --in: 7cqw; }
+  .accessibility { left: -2cqw; top: 40.5cqw; --wide: 15cqw; --tilt: 5deg; --in: 5cqw; }
+  .hci { left: 7.5cqw; top: 3cqw; --wide: 15.4cqw; --tilt: -9deg; --in: -1cqw; }
+
+  .topic svg {
+    display: block;
+    width: var(--wide);
+    margin: 0 0 .7rem var(--in, 0);
+    overflow: visible;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+
+  .topic strong {
+    display: block;
+    font: 700 clamp(1.3rem, 1.85vw, 1.55rem)/1.15 var(--font-display);
+    color: var(--accent);
+  }
+
+  .topic strong { width: fit-content; }
+  .topic .dot { fill: var(--tint); stroke: none; }
+  .cognition { --tint: var(--cognition); }
+  .visualization { --tint: var(--visualization); }
+  .hci { --tint: var(--hci); }
+  .accessibility { --tint: var(--accessibility); }
+
+  .links { display: flex; justify-content: center; align-items: center; gap: .65rem; margin-top: 1.25rem; }
+
+
+  .profile {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    flex: none;
+    color: var(--accent);
+    border: 2px solid currentColor;
+    border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
+  }
+
+  /* A larger, invisible area that is easy to tap. */
+  .profile::after { content: ''; position: absolute; inset: calc(-.325rem - 2px); }
+
+  .profile svg { width: 1.15rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .profile:is(:hover, :focus-visible) { background: var(--accent); border-color: var(--accent); color: white; }
+  .profile:focus-visible { outline: 2px dashed var(--accent); outline-offset: 3px; }
+
+  @media (max-width: 860px) {
+    .portrait { justify-self: center; width: 100%; max-width: 430px; margin: .75rem 0 0; }
+  }
+
+  /* On phones the topics sit under the photo, two by two. */
+  @media (max-width: 520px) {
+    .scene {
+      aspect-ratio: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem 1.25rem;
+      align-items: end;
+      justify-items: center;
+    }
+    .portrait { margin-top: 0; }
+    .figure { position: relative; inset: auto; grid-column: 1 / -1; width: 64%; justify-self: center; }
+    .topic { position: static; width: auto; }
+      .topic svg { width: calc(var(--wide) * 1.35); margin-left: 0; }
+    .links { margin-top: 2rem; }
+  }
+</style>

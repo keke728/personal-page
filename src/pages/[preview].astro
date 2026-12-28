@@ -11,7 +11,6 @@ export const getStaticPaths = () => (import.meta.env.DEV ? themes.map(theme => (
 
 interface Props { theme: Theme }
 const { theme } = Astro.props;
-const cv = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}CV_Wu.pdf`;
 
 // One icon per kind of link, in the line style of the profile icons on the landing page.
 const icons: Record<string, string> = {
@@ -27,13 +26,13 @@ const icons: Record<string, string> = {
     <Opening title={theme.name}>{theme.intro}</Opening>
 
     <ul class="projects">
-      {theme.projects.map(({ name, short, picture, alt, dark, zoom, venue, award, links }) => (
+      {theme.projects.map(({ name, title, short, picture, alt, dark, zoom, venue, award, links }) => (
         <li>
           <div class:list={['picture', { dark }]}>
             <Image src={picture} alt={alt} widths={[320, 640, 960]} sizes="(max-width: 560px) 90vw, 17rem" style={zoom && `transform: ${zoom}`} />
           </div>
           <div class="about">
-            <h2>{name}</h2>
+            <h2>{name}{title && (/^[a-z]/.test(title) ? ' ' : ': ') + title}</h2>
             <p>{short}</p>
             <div class="details">
               {venue && <span>{venue}</span>}
@@ -58,7 +57,7 @@ const icons: Record<string, string> = {
       ))}
     </ul>
 
-    <p class="more"><a href={cv}>See all publications in my CV</a></p>
+    <p class="more">See all publications on <a href="https://scholar.google.com/citations?user=DhMthlMAAAAJ&amp;hl=en">my Google Scholar</a> and <a href="https://www.lived-data.org/publications.html">my lab’s site</a>.</p>
   </main>
 </Layout>
 
@@ -98,18 +97,23 @@ const icons: Record<string, string> = {
 
   h2 {
     margin: 0;
-    font: 700 1.25rem/1.2 var(--font-display);
-    letter-spacing: -.02em;
+    font-family: inherit;  /* the text font: Gabarito feels dense in long titles at this size */
+    color: var(--paper-title);
+    font-size: 1.12rem;
+    font-weight: 650;
+    line-height: 1.38;
+    letter-spacing: 0;
     text-wrap: balance;
   }
 
-  .about p { margin: .45rem 0 0; line-height: 1.5; text-wrap: pretty; }
+  /* Three levels: dark title, softer sentence, small grey venue */
+  .about p { margin: .4rem 0 0; color: var(--soft); font-size: max(15px, .92rem); line-height: 1.5; text-wrap: pretty; }
 
-  .details { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem 1.1rem; margin-top: .55rem; font-size: max(14px, .9rem); line-height: 1.55; }
+  .details { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem 1.1rem; margin-top: .75rem; font-size: max(14px, .84rem); line-height: 1.55; }
   .details span { color: var(--quiet); }
   .details .award { display: flex; align-items: center; gap: .4rem; color: var(--text); }
   .award svg { flex: none; width: 1.65em; height: 1.65em; fill: none; stroke: var(--accent); stroke-width: 1.65; overflow: visible; stroke-linecap: round; stroke-linejoin: round; }
-  .award .shape { fill: #F6C84E; stroke: none; }  /* drawn like the theme icons, but gold so awards stand out */
+  .award .shape { fill: var(--award); stroke: none; }  /* drawn like the theme icons, but gold so awards stand out */
 
   .links { display: flex; gap: .6rem; }
   .links a {
@@ -146,8 +150,8 @@ const icons: Record<string, string> = {
   }
   .links a:is(:hover, :focus-visible) .word { visibility: visible; }
 
-  .more { margin: 1.75rem 0 0; text-align: center; }
-  .more a { color: var(--quiet); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .more { margin: 1.75rem 0 0; text-align: center; color: var(--quiet); }
+  .more a { color: var(--link-blue); text-decoration-thickness: 1px; text-underline-offset: .2em; }
 
   @media (max-width: 860px) {
     .projects li { grid-template-columns: 11rem minmax(0, 1fr); gap: .75rem 1.5rem; padding: 1.1rem; }

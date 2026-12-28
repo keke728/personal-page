@@ -1,15 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import '../styles/global.css';
-import accessibility from '../assets/research/accessibility-site-blue.webp';
+import accessibility from '../assets/research/accessibility-site-navy.webp';
 import Header from '../components/Header.astro';
 import Opening from '../components/Opening.astro';
 import ThemeIcon from '../components/ThemeIcon.astro';
 import Layout from '../layouts/Layout.astro';
-import { themeNames } from '../data/theme-names';
+import { themeLink, themeNames } from '../data/theme-names';
 
-// The theme pages are a local preview for now. The published site links to the existing website.
-const themePages = import.meta.env.DEV ? import.meta.env.BASE_URL.replace(/\/$/, '') : 'https://www.kekewu.me';
+// themeLink leads to the local theme pages, and in the published site to the existing website.
 ---
 
 <Layout title="Research | Keke Wu" description="How visualization can make data more accessible, expressive, and meaningful">
@@ -27,7 +26,7 @@ const themePages = import.meta.env.DEV ? import.meta.env.BASE_URL.replace(/\/$/,
           <h2 id="accessibility">Cognitively Accessible Visualizations</h2>
           <p>Data is everywhere, but not equally accessible to everyone. Visualizations often assume a standard set of cognitive abilities, overlooking the diversity of human cognition.</p>
           <p>Since 2018, starting with a collaboration with <a href="https://stateofthestates.ku.edu/">the State of the States in IDD</a>, we have worked alongside people with intellectual and developmental disabilities to design more inclusive ways of engaging with data.</p>
-          <p>Our work has helped establish <a href={themePages + '/accessibility'}>cognitive accessibility</a> as a growing area of inquiry in data visualization, and continues to reimagine what visualization can be when designed for cognitive diversity.</p>
+          <p>Our work has helped establish <a href={themeLink('accessibility')}>cognitive accessibility</a> as a growing area of inquiry in data visualization, and continues to reimagine what visualization can be when designed for cognitive diversity.</p>
         </div>
         <figure class="picture">
           <Image src={accessibility} widths={[400, 800, 1200]} sizes="(max-width: 820px) 85vw, 36rem"
@@ -42,29 +41,29 @@ const themePages = import.meta.env.DEV ? import.meta.env.BASE_URL.replace(/\/$/,
           <section class="theme" aria-labelledby="theme-accessibility">
             <ThemeIcon name="accessibility" />
             <div>
-              <h3 id="theme-accessibility"><a href={themePages + '/accessibility'}>{themeNames.accessibility}</a></h3>
+              <h3 id="theme-accessibility"><a href={themeLink('accessibility')}>{themeNames.accessibility}</a></h3>
               <p>Designing with people with diverse cognitive and affective needs, so more of us can find meaning in data.</p>
             </div>
           </section>
           <section class="theme" aria-labelledby="theme-xr">
             <ThemeIcon name="reality" />
             <div>
-              <h3 id="theme-xr"><a href={themePages + '/extended-reality'}>{themeNames['extended-reality']}</a></h3>
+              <h3 id="theme-xr"><a href={themeLink('xr')}>{themeNames.xr}</a></h3>
               <p>Bringing data into the places and moments that matter to us, through immersive experiences.</p>
             </div>
           </section>
           <section class="theme" aria-labelledby="theme-health">
             <ThemeIcon name="health" />
             <div>
-              <h3 id="theme-health"><a href={themePages + '/health'}>{themeNames.health}</a></h3>
+              <h3 id="theme-health"><a href={themeLink('affect')}>{themeNames.affect}</a></h3>
               <p>Helping people connect with their feelings and reflect on their experiences through expressive, playful data.</p>
             </div>
           </section>
           <section class="theme" aria-labelledby="theme-ai">
             <ThemeIcon name="intelligence" />
             <div>
-              <h3 id="theme-ai"><a href={themePages + '/artificial-intelligence'}>{themeNames['artificial-intelligence']}</a></h3>
-              <p>Exploring how AI can support design and creativity, and how people can build it more responsibly.</p>
+              <h3 id="theme-ai"><a href={themeLink('ai')}>{themeNames.ai}</a></h3>
+              <p>Exploring how AI can support design and expression, and how people can build it more responsibly.</p>
             </div>
           </section>
         </div>
