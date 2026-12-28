@@ -1,6 +1,6 @@
 ---
 // One small drawing per course, in the style of ThemeIcon: an even line with small gaps over a pale blue copy of the shape.
-interface Props { name: 'selfie' | 'sketch' | 'bloom' | 'question' }
+interface Props { name: 'selfie' | 'sketch' | 'bloom' | 'question' | 'sport' }
 const { name } = Astro.props;
 
 // A flower that is also a chart: each petal has its own length.
@@ -20,6 +20,11 @@ const icons = {
   sketch: {
     shape: 'M24 32L46 10C48.5 7.500 51.500 7.500 54 10C56.500 12.500 56.500 15.500 54 18L32 40L21 43Z',
     line: 'M29 27L46 10C48.500 7.500 51.500 7.500 54 10C56.500 12.500 56.500 15.500 54 18L32 40L21 43L24 32M41 15L49 23M12 41C3 46 7 53 15 51C23 49 27 50 25 54C23.500 58 31 58 36 54.500M43 53.500C47 51.500 51 51.500 55 53',
+  },
+  // A ball whose bounces rise like the points of a chart.
+  sport: {
+    shape: 'M39 16A9 9 0 0 0 57 16A9 9 0 0 0 39 16Z',
+    line: 'M51 7.400A9 9 0 1 1 44.500 8.300M6 44C8 36 13 36 15.500 45M20 45C22.500 28 30 27 33.500 45M38 45C38.500 39 40 34 42.500 30M6 56H36M44 56H58',
   },
   // A question under a magnifying glass.
   question: {

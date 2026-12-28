@@ -5,55 +5,84 @@ import Header from '../components/Header.astro';
 import Opening from '../components/Opening.astro';
 import Layout from '../layouts/Layout.astro';
 
-// `text` is a short teaching philosophy for each course.
-const courses = [
+interface Course {
+  code: string;  // the course number and the term
+  title: string;
+  url?: string;  // an upcoming course has no website yet
+  icon: 'selfie' | 'sketch' | 'bloom' | 'question' | 'sport';
+  text: string;  // a short recap of the course and the thinking behind it
+}
+
+const groups: { name: string; courses: Course[] }[] = [
   {
-    code: 'INST 462',
-    title: 'Introduction to Data Visualization',
-    url: 'https://keke728.github.io/INST462/',
-    icon: 'selfie',
-    text: 'I want data to feel personal before it becomes a chart. Students begin with a data selfie, then learn to tell stories that are clear, inclusive, and emotionally resonant.',
+    name: 'Data Visualization',
+    courses: [
+      {
+        code: 'INST 462, Spring 2026',
+        title: 'Introduction to Data Visualization',
+        url: 'https://keke728.github.io/INST462/',
+        icon: 'selfie',
+        text: 'Turning raw data into narratives that are accessible, impactful, and emotionally resonant.',
+      },
+      {
+        code: 'INST 760, Fall 2026',
+        title: 'Data Visualization',
+        url: 'https://keke728.github.io/INST760/',
+        icon: 'bloom',
+        text: 'Learning the foundations of visualization, then reimagining what it can be.',
+      },
+      {
+        code: 'INST 162, upcoming in Spring 2027',
+        title: 'Data Visualization in Sport',
+        icon: 'sport',
+        text: 'More details coming soon.',
+      },
+    ],
   },
   {
-    code: 'INST 711',
-    title: 'Interaction Design Studio',
-    url: 'https://keke728.github.io/INST711/',
-    icon: 'sketch',
-    text: 'I teach design as a way of asking how technology shapes our lives. We learn by doing: sketching, prototyping, and helping each other see our work with fresh eyes.',
+    name: 'Design and Design Research',
+    courses: [
+      {
+        code: 'INST 711, Spring 2026',
+        title: 'Interaction Design Studio',
+        url: 'https://keke728.github.io/INST711/',
+        icon: 'sketch',
+        text: 'Sketching, prototyping, and critiquing how technologies shape human experience.',
+      },
+      {
+        code: 'INST 798/808, Fall 2026',
+        title: 'Design Research Methods for Interactive Systems',
+        url: 'https://keke728.github.io/INST808/',
+        icon: 'question',
+        text: 'Using design as a form of inquiry, from first question to finished study.',
+      },
+    ],
   },
-  {
-    code: 'INST 760',
-    title: 'Data Visualization',
-    url: 'https://keke728.github.io/INST760/',
-    icon: 'bloom',
-    text: 'I invite students to learn the principles of visualization, and then to question them. We read, make, and experiment to find new ways for data to be seen and felt.',
-  },
-  {
-    code: 'INST 798 / 808',
-    title: 'Design Research Methods for Interactive Systems',
-    url: 'https://keke728.github.io/INST808/',
-    icon: 'question',
-    text: 'I want students to discover through designing. We start with what makes each of them curious, and shape it step by step into a question, a study, and new knowledge.',
-  },
-] as const;
+];
 ---
 
 <Layout title="Teaching | Keke Wu" description="Courses taught by Keke Wu at the University of Maryland">
   <Header />
   <main>
     <Opening title="Teaching">
-      Courses I’ve taught at the University of Maryland, College Park.
+      Across data visualization, design, and design research, my courses invite students to ask questions,
+      share unfinished ideas, and take creative risks.
     </Opening>
-    <ul class="courses">
-      {courses.map(({ code, title, url, icon, text }) => (
-        <li>
-          <CourseIcon name={icon} />
-          <span class="code">{code}</span>
-          <h2><a href={url}>{title}</a></h2>
-          <p>{text}</p>
-        </li>
-      ))}
-    </ul>
+    {groups.map(({ name, courses }) => (
+      <section>
+        <h2>{name}</h2>
+        <ul class="courses">
+          {courses.map(({ code, title, url, icon, text }) => (
+            <li class:list={{ upcoming: !url }}>
+              <CourseIcon name={icon} />
+              <span class="code">{code}</span>
+              <h3>{url ? <a href={url}>{title}</a> : title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
   </main>
 </Layout>
 
@@ -63,19 +92,28 @@ const courses = [
     --gap: 1.75rem;
   }
 
-  /* One card per course, two by two, all the same size. */
+  section + section { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+
+  h2 {
+    margin: 0;
+    text-align: center;
+    font: 700 1.5rem/1.2 var(--font-display);
+    letter-spacing: -.02em;
+  }
+
+  /* One card per course, all the same width, each group centered under its heading. */
   .courses {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: 1fr;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 1.5rem;
-    max-width: 58rem;
-    margin: 1rem auto 0;
+    margin: 1.25rem 0 0;
     padding: 0;
     list-style: none;
   }
 
   li {
+    flex: 0 0 calc((100% - 3rem) / 3);
     position: relative;
     padding: 1.75rem 2rem;
     border: 1px solid var(--paper-border);
@@ -91,7 +129,7 @@ const courses = [
     font-size: max(14px, .9rem);
   }
 
-  h2 {
+  h3 {
     margin: .15rem 0 0;
     font: 700 1.2rem/1.25 var(--font-display);
     letter-spacing: -.02em;
@@ -105,14 +143,18 @@ const courses = [
   }
 
   /* The whole card leads to the course website, like the theme cards on Research. */
-  h2 a { color: var(--accent); text-decoration: underline 1px; text-underline-offset: .2em; }
-  h2 a::after { content: ''; position: absolute; inset: 0; border-radius: .4rem; }
-  h2 a:focus-visible { outline: 0; }
-  h2 a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
-  li:hover { border-color: var(--lead); background: color-mix(in srgb, var(--lead) 16%, var(--paper-surface)); }
+  h3 a { color: var(--accent); text-decoration: underline 1px; text-underline-offset: .2em; }
+  h3 a::after { content: ''; position: absolute; inset: 0; border-radius: .4rem; }
+  h3 a:focus-visible { outline: 0; }
+  h3 a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
+  li:not(.upcoming):hover { border-color: var(--lead); background: color-mix(in srgb, var(--lead) 16%, var(--paper-surface)); }
+
+  @media (max-width: 1000px) {
+    li { flex-basis: calc((100% - 1.5rem) / 2); }
+  }
 
   @media (max-width: 720px) {
-    .courses { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 1rem; }
-    li { padding: 1.5rem 1.25rem; }
+    .courses { gap: 1rem; }
+    li { flex-basis: 100%; padding: 1.5rem 1.25rem; }
   }
 </style>
