@@ -29,8 +29,7 @@
      the section's width less the picture column and the gap (see Hero.astro). */
   --pair-gap: clamp(32px, 4.6vw, 66px);
   --body: max(16px, (100cqi - max(44cqi, 24rem) - 1.4rem - var(--pair-gap)) * .0284);
-  --lead: #C9D9EA;          /* the one pale blue: icon shapes, the circle behind the photo, controls */
-  --identity-blue: #7DA6D1; /* name dot */
+  --lead: #C9D9EA;          /* the one pale blue: icon shapes, the circle behind the photo, the circle behind the name, controls */
   --link-blue: #005EB8;     /* text links */
   --award: #F6C84E;         /* the trophy */
   --gutter: max(20px, 5vw, (100vw - 74rem) / 2);  /* shared left and right edges; spare width goes outside */
