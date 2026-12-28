@@ -9,6 +9,9 @@ export default defineConfig({
   site: pagesUrl.origin,
   base: pagesUrl.pathname,
   redirects: {
+    '/home': `${base}/`,
+    '/contact': `${base}/`,
+    '/project': `${base}/research/`,
     '/extended-reality': `${base}/xr/`,
     '/health': `${base}/affect/`,
     '/artificial-intelligence': `${base}/ai/`,
