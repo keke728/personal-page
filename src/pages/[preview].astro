@@ -1,0 +1,213 @@
+---
+// Local preview of two ways to group Projects, at /projects/. Not part of the built site.
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Project from '../components/Project.astro';
+import { collaborations, projects as p } from '../data/projects';
+import Layout from '../layouts/Layout.astro';
+
+const beyond = collaborations.find(({ title }) => title.startsWith('Beyond'))!;
+
+export const getStaticPaths = () => (import.meta.env.DEV ? [{ params: { preview: 'projects' } }] : []);
+---
+
+<Layout title="Projects | Keke Wu">
+  <Header />
+  <script is:inline>
+    document.documentElement.dataset.option = localStorage.getItem('projects-option') === 'themes' ? 'themes' : 'verbs';
+  </script>
+
+  <main data-view="verbs">
+    <div class="opening">
+      <h1>Projects</h1>
+      <p><span class="draft">What can data help people do?</span></p>
+    </div>
+    <section class="verb" style="--tint: var(--hci)">
+      <div><h2>Reflect</h2><p><span class="draft">See yourself in your data.</span></p></div>
+      <div class="two">
+        <Project project={p.immersive} size="small" />
+        <Project project={p.ivy} size="small" />
+        <Project project={p.hap} size="small" />
+      </div>
+    </section>
+    <section class="verb" style="--tint: var(--cognition)">
+      <div><h2>Express</h2><p><span class="draft">Give a feeling or a story a form others can see.</span></p></div>
+      <div class="two">
+        <Project project={p.characters} size="small" />
+        <Project project={p.stories} size="small" />
+        <Project project={p.feel} size="small" />
+      </div>
+    </section>
+    <section class="verb" style="--tint: var(--accessibility)">
+      <div><h2>Understand</h2><p><span class="draft">Make sense of data in your own way.</span></p></div>
+      <div class="two">
+        <Project project={p.understanding} size="small" />
+        <Project project={p.everywhere} size="small" />
+        <Project project={p.reveals} size="small" />
+      </div>
+    </section>
+  </main>
+
+  <main data-view="themes">
+    <div class="opening">
+      <h1>Projects</h1>
+      <p><span class="draft">Four themes, one question: how can data make room for the ways people think, feel and live?</span></p>
+    </div>
+    <section class="verb" style="--tint: var(--accessibility)">
+      <div><h2>Visualization x Data Accessibility</h2><p><span class="draft">Where the question began, and what still guides it.</span></p></div>
+      <div class="four">
+        <Project project={p.reveals} size="small" />
+        <Project project={p.stories} size="small" />
+        <Project project={p.everywhere} size="small" />
+        <Project project={p.understanding} size="small" />
+      </div>
+      <p class="also"><span class="draft">Also:</span> <a href={beyond.href}>{beyond.title}</a>, {beyond.venue}</p>
+    </section>
+    <section class="verb" style="--tint: var(--cognition)">
+      <div><h2>Visualization x Mental Health</h2><p><span class="draft">Giving feelings a place in data.</span></p></div>
+      <div class="four">
+        <Project project={p.characters} size="small" />
+        <Project project={p.feel} size="small" />
+        <Project project={p.ivy} size="small" />
+        <Project project={p.hap} size="small" />
+      </div>
+    </section>
+    <div class="halves">
+      <section class="verb" style="--tint: var(--hci)">
+        <div><h2>Visualization x Extended Reality</h2><p><span class="draft">Bringing data into the spaces we live in.</span></p></div>
+        <div class="two">
+          <Project project={p.immersive} size="small" />
+          <Project project={p.field} size="small" />
+        </div>
+      </section>
+      <section class="verb" style="--tint: var(--visualization)">
+        <div><h2>Visualization x Artificial Intelligence</h2><p><span class="draft">Keeping people at the center of what machines learn.</span></p></div>
+        <div class="two">
+          <Project project={p.behavior} size="small" />
+          <Project project={p.color} size="small" />
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <fieldset>
+    <legend>Projects</legend>
+    <button type="button" data-choice="verbs">1. Reflect, express, understand</button>
+    <button type="button" data-choice="themes">2. Your four Research themes</button>
+    <label><input type="checkbox" checked /> Dotted: Claude’s wording</label>
+  </fieldset>
+  <script is:inline>
+    {
+      const root = document.documentElement;
+      const buttons = document.querySelectorAll('[data-choice]');
+      const mark = () => buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.choice === root.dataset.option)));
+      buttons.forEach(button => button.addEventListener('click', () => {
+        localStorage.setItem('projects-option', root.dataset.option = button.dataset.choice);
+        mark();
+        scrollTo(0, 0);
+      }));
+      document.querySelector('fieldset input').addEventListener('change', event => root.toggleAttribute('data-clean', !event.target.checked));
+      mark();
+    }
+  </script>
+</Layout>
+
+<style>
+  :global(html:not([data-option='verbs']) [data-view='verbs']),
+  :global(html:not([data-option='themes']) [data-view='themes']) { display: none !important; }
+
+  :global(.draft) { text-decoration: underline dotted #b9b9b9 2px; text-underline-offset: .28em; }
+  :global([data-clean] .draft) { text-decoration: none; }
+
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7rem;
+    padding: clamp(2rem, 6vh, 4rem) var(--gutter) 10rem;
+  }
+
+  .opening { text-align: center; }
+
+  h1 {
+    margin: 0;
+    font: 700 clamp(2.1rem, min(4.4vw, 7.2vh), 3.6rem)/1.06 var(--font-display);
+    letter-spacing: -.02em;
+  }
+
+  .opening p {
+    margin: 1.35rem auto 0;
+    max-width: 36em;
+    text-wrap: balance;
+    font-size: max(16px, 1.2rem);
+    line-height: 1.55;
+  }
+
+  section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4rem; }
+
+  h2 {
+    margin: 0 0 -1.5rem;
+    font: 700 2rem/1.15 var(--font-display);
+    letter-spacing: -.02em;
+  }
+
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem clamp(36px, 6vw, 88px); }
+  .four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+
+  .verb { gap: 2.25rem; }
+  .verb > :first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.5rem; }
+  .verb h2 { margin: 0; font-size: 2.4rem; width: fit-content; background: linear-gradient(var(--tint), var(--tint)) 0 92% / 100% .3em no-repeat; }
+  .verb > div > p { margin: 0; font-size: max(16px, 1.05rem); line-height: 1.5; }
+  .verb .also { margin: 0; font-size: max(16px, 1rem); }
+  [data-view='themes'] h2 { font-size: 1.75rem; }
+  .halves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7rem 2rem; }
+  .halves .verb { grid-template-rows: auto 1fr; }
+  .halves .verb .two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+  [data-view='verbs'] .two { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem 2.5rem; }
+
+  fieldset {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: .2rem;
+    margin: 0;
+    padding: .5rem;
+    border: 1px solid #d8d8d8;
+    border-radius: 12px;
+    background: white;
+    font-size: .875rem;
+  }
+
+  legend { float: left; padding: 0 .5rem .25rem; font-weight: 700; }
+
+  button {
+    padding: .4rem .5rem;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  button:hover { background: var(--accent-light); }
+  button[aria-pressed='true'] { background: var(--accent); color: white; }
+  label { padding: .35rem .5rem 0; color: var(--quiet); }
+
+  @media (max-width: 1100px) { .halves { grid-template-columns: minmax(0, 1fr); } .four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 2rem; } }
+
+  @media (max-width: 860px) {
+    main { gap: 4.5rem; padding-bottom: 14rem; }
+    .opening, section { width: 100%; max-width: 600px; margin-inline: auto; }
+    .halves { gap: 4.5rem; }
+    .verb > :first-child { display: block; }
+    .verb h2 { display: inline; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .verb > div > p { margin-top: .6rem; }
+    .four, .halves .verb .two, [data-view='verbs'] .two { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+    h1 { font-size: clamp(1.9rem, 8.5vw, 2.6rem); }
+    .opening p { font-size: 1.05rem; }
+  }
+</style>

@@ -29,14 +29,14 @@ const crop = `${paper}M-20 -20H120V62H-20Z`;
         alt="Keke smiling in round glasses, a denim jacket and a gold pendant" /></div>
       <svg class="paper front" viewBox="0 0 100 116" aria-hidden="true"><path class="line" d={ink} /></svg>
     </div>
-    <a class="topic cognition" aria-label="Cognition: charts for self‑reflection" href={site + '/health'}>
+    <a class="topic cognition" aria-label="Cognition &amp; Emotion: charts for self‑reflection" href={site + '/health'}>
       <svg viewBox="0 0 64 64" aria-hidden="true">
         <path class="dot" transform="translate(4 3.5)" d="M20 58V51C20 47 17.5 45 15 41.5C7 30 10 14 23 8.5C25 7.5 28 6.8 31 6.5C43 5.5 51 13 52.5 22C53 26 55.5 29.5 58.5 34C59.5 36 58 38 55.5 38H53V45C53 48.5 50.5 50.5 47 50.5H42V58Z" />
         <path d="M20 58V51C20 47 17.5 45 15 41.5C7 30 10 14 23 8.5" />
         <path d="M32 6.5C43 5.5 51 13 52.5 22C53 26 55.5 29.5 58.5 34C59.5 36 58 38 55.5 38H53V45C53 48.5 50.5 50.5 47 50.5H42V58" />
-        <path d="M20 29.5C23 20 28 20.5 29 26.5C30 32.5 35 32 38 22" />
+        <path d="M29.4 23C27 18.5 20 18.8 20 25.2C20 30.5 26 34 30.8 37.8C35.5 34 41.5 30.5 41.5 25.2C41.5 20.9 38 18.9 35 19.9" />
       </svg>
-      <strong>Cognition</strong>
+      <strong>Cognition<br />&amp; Emotion</strong>
     </a>
     <a class="topic visualization" aria-label="Visualization: seeing yourself in data" href={site + '/research'}>
       <svg viewBox="0 0 64 64" aria-hidden="true">
@@ -144,8 +144,8 @@ const crop = `${paper}M-20 -20H120V62H-20Z`;
     rotate: var(--tilt);
   }
 
-  .cognition { left: 70.5cqw; top: -7.5cqw; --wide: 15.2cqw; --tilt: 9deg; --in: 1.5cqw; }
-  .visualization { left: 76cqw; top: 20.5cqw; --wide: 14cqw; --tilt: -7deg; --in: 6cqw; }
+  .cognition { left: 70.5cqw; top: -12.5cqw; --wide: 15.2cqw; --tilt: 9deg; --in: 1.5cqw; }
+  .visualization { left: 76cqw; top: 22.5cqw; --wide: 14cqw; --tilt: -7deg; --in: 6cqw; }
   .accessibility { left: -3.5cqw; top: 43cqw; --wide: 14.6cqw; --tilt: 6deg; --in: 5cqw; }
   .hci { left: 6.5cqw; top: 7.5cqw; --wide: 12.8cqw; --tilt: -11deg; --in: -2.5cqw; }
 
@@ -200,7 +200,7 @@ const crop = `${paper}M-20 -20H120V62H-20Z`;
   .profile:focus-visible { outline: 2px dashed var(--accent); outline-offset: 3px; }
 
   @media (max-width: 860px) {
-    .portrait { justify-self: center; width: 100%; max-width: 430px; margin: 2rem 0 0; }
+    .portrait { justify-self: center; width: 100%; max-width: 430px; margin: 3.75rem 0 0; }
   }
 
   /* On phones the topics sit under the photo, two by two. */

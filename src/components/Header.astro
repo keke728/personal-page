@@ -18,19 +18,21 @@ const projects = [
     </a>
 
     <nav aria-label="Main navigation">
-      <a href={currentSite + '/research'}>Research</a>
+      <a href={home} aria-current={Astro.url.pathname.replace(/\/?$/, '/') === home ? 'page' : undefined}>Home</a>
+      <a href={`${home}research/`} aria-current={Astro.url.pathname.startsWith(`${home}research`) ? 'page' : undefined}>Research</a>
 
-      <details class="projects-menu">
+      {/* Local preview: opens the three Projects options. The published site keeps the menu until one is chosen. */}
+      {import.meta.env.DEV ? <a href={`${home}projects/`} aria-current={Astro.url.pathname.startsWith(`${home}projects`) ? 'page' : undefined}>Projects</a> : <details class="projects-menu">
         <summary>Projects</summary>
         <ul>
           {projects.map(project => (
             <li><a href={currentSite + project.href}>{project.label}</a></li>
           ))}
         </ul>
-      </details>
+      </details>}
 
       <a href={`${home}gallery/`} aria-current={Astro.url.pathname.startsWith(`${home}gallery`) ? 'page' : undefined}>Gallery</a>
-      <a href={currentSite + '/contact'}>Contact</a>
+      <a href="https://www.lived-data.org/" aria-label="Lab: Lived Data Collective">Lab</a>
     </nav>
   </div>
 </header>
@@ -85,20 +87,16 @@ const projects = [
   }
 
   nav > a, summary {
+    white-space: nowrap;
     padding-inline: .2em;
     margin-inline: -.2em;
     background: var(--marker) 0 55% / 0 1.35em no-repeat;
     transition: background-size 160ms cubic-bezier(.2, .8, .4, 1);
   }
 
-  nav > a:hover, summary:hover {
+  /* Filled when pointed at or pressed, and it stays filled for the page you are on. */
+  nav > a:is(:hover, :active, [aria-current]), summary:is(:hover, :active) {
     background-size: 100% 1.35em;
-  }
-
-  /* The page you are on: a low stroke, as under the key phrases. */
-  nav > a[aria-current]:not(:hover) {
-    background-position: 0 100%;
-    background-size: 100% .42em;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -174,7 +172,7 @@ const projects = [
 
     nav {
       position: relative;
-      gap: 10px clamp(10px, 13vw - 31px, 20px);
+      gap: 10px clamp(8px, 13vw - 31px, 20px);
     }
 
     .projects-menu {
