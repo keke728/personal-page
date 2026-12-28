@@ -1,7 +1,12 @@
 ---
+interface Props {
+	title?: string;
+	description?: string;
+}
+
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const summary = "Bridging data and lived experience";
-const title = `Keke Wu | ${summary}`;
+const { title = `Keke Wu | ${summary}`, description = summary } = Astro.props;
 ---
 
 <!doctype html>
@@ -14,11 +19,11 @@ const title = `Keke Wu | ${summary}`;
 		<link rel="apple-touch-icon" href={`${base}apple-touch-icon.png?v=11`} />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
-		<meta name="description" content={summary} />
+		<meta name="description" content={description} />
 		<meta property="og:type" content="website" />
-		<meta property="og:title" content="Keke Wu" />
-		<meta property="og:description" content={summary} />
-		<meta property="og:url" content={new URL(base, Astro.site)} />
+		<meta property="og:title" content={Astro.props.title ?? "Keke Wu"} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
 		<meta name="twitter:card" content="summary" />
 	</head>
 	<body>

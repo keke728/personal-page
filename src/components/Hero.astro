@@ -25,10 +25,10 @@ import ResearchPortrait from './ResearchPortrait.astro';
       Maryland, College Park, where I direct the <a href="https://www.lived-data.org/">Lived Data Collective</a>.
     </p>
     <p>
-      My research explores how visualization can <mark>augment human capabilities</mark> by
-      expanding the ways people think, reflect, create, and express themselves through data. I develop
-      new visual representations and interactive systems that support diverse cognitive and affective needs, making
-      data more accessible, expressive, and meaningful.
+      My research explores how visualization can <mark>augment human capabilities</mark> and <mark>enrich human experiences</mark> by
+      expanding how people think, reflect, create, and express themselves through data. I develop visual representations
+      and interactive systems that support diverse cognitive and affective needs, making data more accessible,
+      expressive, and meaningful.
     </p>
     <p>
       With a background in computer science, cinematic arts, and creative technology &amp; design, I approach visualization
@@ -95,6 +95,7 @@ import ResearchPortrait from './ResearchPortrait.astro';
     margin: clamp(.75rem, 2.3vh, 1.35rem) 0 0;
     font-size: max(16px, 2.95cqi);  /* about 34em to a line, where the justified lines break evenly without hyphens */
     line-height: 1.55;
+    letter-spacing: -.012em;  /* imperceptible; lets the justified lines break evenly at this size */
     text-align: justify;
     text-wrap: wrap;
   }
@@ -109,6 +110,7 @@ import ResearchPortrait from './ResearchPortrait.astro';
   }
 
   .affiliations {
+    letter-spacing: normal;
     text-align: left;
     font-size: max(16px, .94rem);
     color: var(--quiet);
@@ -116,7 +118,7 @@ import ResearchPortrait from './ResearchPortrait.astro';
 
   /* Narrow column: justified lines would open wide gaps */
   @media (max-width: 1100px) {
-    p { text-align: left; }
+    p { text-align: left; letter-spacing: normal; }
   }
 
   @media (max-width: 860px) {

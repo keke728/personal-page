@@ -1,0 +1,47 @@
+---
+import { photos } from '../data/gallery';
+import GalleryPicture from './GalleryPicture.astro';
+---
+
+<section aria-labelledby="photography">
+  <h2 id="photography">Photography</h2>
+  <ul data-set>
+    {photos.map(photo => (
+      <li class:list={{ tall: photo.tall }}>
+        <GalleryPicture file={photo.file} alt={photo.alt} caption={photo.place}
+          widths={[360, 560, 840, 1200]} sizes="(max-width: 860px) 46vw, 30vw" />
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  section { padding: 0 var(--gutter); }
+
+  h2 {
+    margin: 0 0 1.35rem;
+    font: 700 1.5rem/1.2 var(--font-display);
+    letter-spacing: -.02em;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  li { aspect-ratio: 16 / 9; }
+  li :global(.picture) { height: 100%; }
+
+  /* A portrait photo is almost exactly as tall as three landscape ones. */
+  .tall { grid-row: span 3; aspect-ratio: auto; min-height: 0; position: relative; }
+  .tall :global(.picture) { position: absolute; inset: 0; }
+
+  @media (max-width: 860px) {
+    section { width: 100%; max-width: 600px; margin-inline: auto; }
+    ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+  }
+</style>

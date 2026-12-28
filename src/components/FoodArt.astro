@@ -1,0 +1,141 @@
+---
+import { dishes } from '../data/gallery';
+import GalleryPicture from './GalleryPicture.astro';
+---
+
+<section class="food" aria-labelledby="food-art" aria-roledescription="carousel">
+  <h2 id="food-art">Food Art</h2>
+  <div class="frame">
+    <ul data-set>
+      {dishes.map((dish, index) => (
+        <li data-title={dish.title}>
+          <GalleryPicture file={dish.file} alt={dish.alt} caption={dish.title}
+            widths={[480, 800, 1200]} sizes="(max-width: 860px) 92vw, 44vw" loading={index ? 'lazy' : 'eager'} />
+        </li>
+      ))}
+    </ul>
+    <p aria-live="polite">
+      <span class="title">{dishes[0].title}</span>
+      <span class="count">, 1 of {dishes.length}</span>
+    </p>
+    <button class="previous" type="button" aria-label="Previous dish">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.500L7.500 12L15 19.500" /></svg>
+    </button>
+    <button class="next" type="button" aria-label="Next dish">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500L16.500 12L9 19.500" /></svg>
+    </button>
+  </div>
+</section>
+
+<script>
+  const food = document.querySelector<HTMLElement>('.food')!;
+  const track = food.querySelector('ul')!;
+  const slides = [...track.children] as HTMLElement[];
+  const title = food.querySelector('.title')!;
+  const count = food.querySelector('.count')!;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = -1;
+  let target = 0;
+
+  function update(index: number) {
+    if (index === current) return;
+    const hadFocus = slides[current]?.contains(document.activeElement);
+    current = index;
+    slides.forEach((slide, i) => { slide.inert = i !== index; });  // only the dish in view can be reached
+    const picture = slides[index].querySelector<HTMLAnchorElement>('.picture')!;
+    if (hadFocus) picture.focus({ preventScroll: true });
+
+    title.textContent = slides[index].dataset.title!;
+    count.textContent = `, ${index + 1} of ${slides.length}`;
+  }
+
+  function go(index: number) {
+    target = (index + slides.length) % slides.length;
+    const wraps = target !== index;
+    track.scrollTo({ left: target * track.clientWidth, behavior: wraps || calm.matches ? 'instant' : 'smooth' });
+  }
+
+  track.addEventListener('scroll', () => update(Math.round(track.scrollLeft / track.clientWidth)), { passive: true });
+  track.addEventListener('scrollend', () => { target = current; });
+  new ResizeObserver(() => track.scrollTo({ left: current * track.clientWidth, behavior: 'instant' })).observe(track);
+  food.querySelector('.previous')!.addEventListener('click', () => go(target - 1));
+  food.querySelector('.next')!.addEventListener('click', () => go(target + 1));
+  food.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    go(target + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+  update(0);
+</script>
+
+<style>
+  h2 {
+    margin: 0 0 1.35rem;
+    font: 700 1.5rem/1.2 var(--font-display);
+    letter-spacing: -.02em;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    border-radius: 2px;
+  }
+
+  ul::-webkit-scrollbar { display: none; }
+
+  li {
+    flex: 0 0 100%;
+    aspect-ratio: 16 / 9;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  li :global(.picture) { height: 100%; }
+
+  /* The outline sits inside, because the carousel's edge would cut it off. */
+  li :global(.picture:focus-visible)::after { content: ''; position: absolute; inset: 6px; border: 2px dashed var(--accent); outline: 6px solid var(--background); }
+
+  .frame { position: relative; }
+
+  /* The name and arrows lie on the picture, each on a little white so they read on any dish. */
+  p, button { position: absolute; background: rgb(255 255 255 / .88); color: var(--accent); }
+
+  p {
+    left: .9rem;
+    bottom: .9rem;
+    margin: 0;
+    padding: .2rem .7rem;
+    border-radius: 2px;
+    font-size: max(16px, .94rem);
+    line-height: 1.5;
+    pointer-events: none;
+  }
+
+  /* The position is for screen readers only. */
+  .count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  button {
+    top: calc(50% - 1.375rem);
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .previous { left: .9rem; }
+  .next { right: .9rem; }
+  @media (hover: hover) { button:hover { background: var(--lead); } }
+  button:focus-visible { outline: 2px dashed var(--accent); outline-offset: 3px; box-shadow: 0 0 0 6px var(--background); }
+
+  svg { width: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+</style>
