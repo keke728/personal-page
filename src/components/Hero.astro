@@ -21,15 +21,19 @@ import ResearchPortrait from './ResearchPortrait.astro';
     </h1>
     <p class="lead">I’m a researcher<br/>and storyteller.</p>
     <p>
-      I’m an assistant professor in the <a href="https://info.umd.edu/directory/keke-wu/">College of Information</a>{' '}
-      at the University of Maryland, College Park.
+      I’m an assistant professor in the <a href="https://info.umd.edu/directory/keke-wu/">College of Information</a> at the University of
+      Maryland, College Park, where I direct the <a href="https://www.lived-data.org/">Lived Data Collective</a>.
     </p>
     <p>
-      I direct the <a href="https://www.lived-data.org/">Lived Data Collective</a>, where we study ways to
-      bridge data and lived experience through visualization.
+      With a background in computer science, cinematic arts, and creative technology and design, I bring together
+      computing, storytelling, and aesthetics to explore new ways of bridging data and lived experience.
+    </p>
+    <p>
+      I believe visualization can be more than a way to communicate data. It can expand our capacity to
+      understand, feel, reflect, and make meaning of the world and our own lives.
     </p>
     <p class="affiliations">
-      Affiliated with <a href="https://hcil.umd.edu/">HCIL</a>, <a href="https://aim.umd.edu/">AIM</a>, <a href="https://mida.umd.edu/">MIDA</a>, and <a href="https://www.cs.umd.edu/people/kekewu">Computer Science</a>
+      Affiliated with <a href="https://hcil.umd.edu/">HCIL</a>, <a href="https://aim.umd.edu/">AIM</a>, <a href="https://mida.umd.edu/">MIDA</a>, and <a href="https://www.cs.umd.edu/people/kekewu">Computer Science</a>.
     </p>
   </div>
   <ResearchPortrait />
@@ -42,7 +46,7 @@ import ResearchPortrait from './ResearchPortrait.astro';
     min-height: calc(100vh - var(--header));
     min-height: calc(100svh - var(--header));
     margin-inline: auto;
-    padding: clamp(20px, 3vh, 32px) var(--gutter) clamp(32px, 14vh - 40px, 120px);
+    padding: clamp(20px, 3vh, 32px) var(--gutter) clamp(24px, 14vh - 60px, 120px);
     display: grid;
     grid-template-columns: minmax(0, 1fr) calc(max(42%, 24rem) + 1.4rem);
     align-content: center;
@@ -51,8 +55,8 @@ import ResearchPortrait from './ResearchPortrait.astro';
   }
 
   h1 {
-    margin: 0 0 clamp(20px, 2.4vw, 32px);
-    width: clamp(8rem, 14vw, 10.6rem);
+    margin: 0 0 clamp(.9rem, min(2.4vw, 3vh), 32px);
+    width: clamp(7rem, min(14vw, 20vh), 10.6rem);
     color: var(--accent);
     transform: rotate(-5deg);
   }
@@ -77,25 +81,27 @@ import ResearchPortrait from './ResearchPortrait.astro';
     margin: 0;
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+    font-size: clamp(2.1rem, min(4.4vw, 7.2vh), 3.6rem);
     line-height: 1.06;
     letter-spacing: -.02em;
   }
 
   p {
-    margin: 1.35rem 0 0;
-    font-size: clamp(1.05rem, 1.55vw, 1.25rem);
+    margin: clamp(.75rem, 2.3vh, 1.35rem) 0 0;
+    font-size: var(--body);
     line-height: 1.55;
     max-width: 34em;
-    text-wrap: pretty;
+    text-align: justify;
+    text-wrap: wrap;
+    hyphens: auto;
+    hyphenate-limit-chars: 9 3 3;
   }
 
   .affiliations {
+    text-align: left;
     font-size: 1rem;
-    color: var(--text);
+    color: var(--quiet);
   }
-
-  a { text-underline-offset: .18em; }
 
   @media (max-width: 860px) {
     section {
@@ -107,5 +113,6 @@ import ResearchPortrait from './ResearchPortrait.astro';
 
     h1 { width: 115px; margin-bottom: 1.25rem; }
     .lead { font-size: clamp(1.9rem, 8.5vw, 2.6rem); }
+    p { text-align: left; hyphens: manual; }
   }
 </style>

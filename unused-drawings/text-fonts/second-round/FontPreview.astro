@@ -1,0 +1,40 @@
+---
+// Local preview only: compares fonts for the running text. It is never part of the built site.
+const fonts = [
+  { id: 'atkinson', name: 'Atkinson Hyperlegible (now)', family: 'Atkinson Hyperlegible Next' },
+  { id: 'lexend', name: 'E. Lexend', family: 'Lexend', file: 'lexend', size: '91%' },
+  { id: 'figtree', name: 'F. Figtree', family: 'Figtree', file: 'figtree', size: '98%' },
+  { id: 'plex', name: 'G. IBM Plex Sans', family: 'IBM Plex Sans', file: 'ibm-plex-sans', size: '95%' },
+  { id: 'karla', name: 'H. Karla', family: 'Karla', file: 'karla', size: '98%' },
+];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const css = fonts.filter((font) => font.file).map(({ id, family, file, size }) => `
+  @font-face { font-family: '${family}'; src: url('${base}/src/font-preview/${file}.woff2') format('woff2'); font-weight: 300 700; size-adjust: ${size}; }
+  html[data-font='${id}'] { --font-primary: '${family}', Arial, sans-serif; }`).join('');
+---
+
+{import.meta.env.DEV && (
+  <Fragment>
+    <style is:inline set:html={css}></style>
+    <form style="position:fixed;right:1rem;bottom:.75rem;z-index:10;display:grid;gap:.25rem;padding:.55rem .75rem;border:1px solid #d8d8d8;border-radius:12px;background:white;font-size:14px;line-height:1.3">
+      <strong>Text font</strong>
+      {fonts.map(({ id, name, family }) => (
+        <label style={`display:flex;align-items:center;gap:.4rem;cursor:pointer;font-family:'${family}'`}>
+          <input type="radio" name="font" value={id} style="margin:0;accent-color:#161616" /> {name}
+        </label>
+      ))}
+    </form>
+    <script is:inline>
+      {
+        const form = document.currentScript.previousElementSibling;
+        const apply = () => {
+          document.documentElement.dataset.font = form.font.value;
+          localStorage.setItem('text-font-2', form.font.value);
+        };
+        form.font.value = localStorage.getItem('text-font-2') ?? 'atkinson';
+        form.addEventListener('change', apply);
+        apply();
+      }
+    </script>
+  </Fragment>
+)}

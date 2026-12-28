@@ -1,4 +1,4 @@
-/* Gabarito and Nunito Sans. Open Font License: see the license files in assets/fonts. */
+/* Gabarito and Karla. Open Font License: see the license files in assets/fonts. */
 @font-face {
   font-family: 'Gabarito';
   src: url('../assets/fonts/gabarito.woff2') format('woff2');
@@ -7,9 +7,10 @@
 }
 
 @font-face {
-  font-family: 'Nunito Sans';
-  src: url('../assets/fonts/nunito-sans.woff2') format('woff2');
-  font-weight: 200 1000;
+  font-family: 'Karla';
+  src: url('../assets/fonts/karla.woff2') format('woff2');
+  font-weight: 200 800;
+  size-adjust: 98%;
   font-display: swap;
 }
 
@@ -17,6 +18,7 @@
   --background: #FFFFFF;
   --text: #161616;
   --accent: #161616;        /* all type, icon lines, the CV button */
+  --quiet: #5F5F5F;         /* dates and the affiliations line */
   --accent-light: #F3F3F1;  /* menu highlight */
   --lead: #F6C84E;          /* the shape behind the photo and the dot by the name; --marker keeps a softer yellow */
   /* A marker stroke in a softer yellow, with uneven edges. */
@@ -29,8 +31,9 @@
   --accessibility: #A9E2CA;
 
   --gutter: max(20px, 5vw, (100vw - 74rem) / 2);  /* shared left and right edges; spare width goes outside */
-  --font-primary: 'Nunito Sans', Arial, sans-serif;
-  --font-display: 'Gabarito', 'Nunito Sans', Arial, sans-serif;
+  --body: clamp(1.05rem, min(1.3vw, 2.4vh), 1.1rem);  /* the intro */
+  --font-primary: 'Karla', Arial, sans-serif;
+  --font-display: 'Gabarito', 'Karla', Arial, sans-serif;
 }
 
 /* Everything sized in rem grows a little with large windows. */
@@ -57,8 +60,7 @@ a {
 /* Links in running text: always underlined. A yellow marker sweeps across them when they are pointed at. */
 main p a {
   color: var(--accent);
-  font-weight: 700;
-  text-decoration: underline 2px;
+  text-decoration: underline 1px;
   text-underline-offset: .2em;
   padding-inline: .12em;
   margin-inline: -.12em;
