@@ -2,9 +2,6 @@
 import { Image } from 'astro:assets';
 import '../styles/global.css';
 import accessibility from '../assets/research/accessibility-redrawn.webp';
-import intelligence from '../assets/research/artificial-intelligence-interpretive.webp';
-import reality from '../assets/research/extended-reality-redrawn.webp';
-import health from '../assets/research/mental-health-redrawn.webp';
 import Header from '../components/Header.astro';
 import Opening from '../components/Opening.astro';
 import Layout from '../layouts/Layout.astro';
@@ -17,56 +14,44 @@ const themePages = import.meta.env.DEV ? import.meta.env.BASE_URL.replace(/\/$/,
   <Header />
   <main>
     <Opening title="Research">
-      How can visualization help people understand themselves, connect with others, and make sense of the world around them? I study how to make data more accessible, expressive, and meaningful.
+      My research explores how visualization can make data more accessible, expressive, and meaningful in everyday life.
     </Opening>
 
-    <section aria-labelledby="accessibility">
-      <div class="theme-copy">
-        <h2 id="accessibility">Data Accessibility</h2>
-        <p>This work began in 2018 with a collaboration with <a href="https://stateofthestates.ku.edu/">the State of the States in IDD</a>. We work with people with intellectual and developmental disabilities to design more inclusive visualizations. Their lived experiences help shape <strong>cognitively accessible visualization</strong>, a research area that asks how more people can understand and use data.</p>
-        <a class="more" href={themePages + '/accessibility'}>Explore data accessibility <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="picture">
-        <Image src={accessibility} widths={[400, 800, 1200]} sizes="(max-width: 860px) 85vw, 25rem" loading="eager"
-          alt="Cognitively Accessible Visualizations. VIS is illustrated with light bulbs and a brain, surrounded by the words empathetic, therapeutic, multi-sensory, and culturally relevant." />
-      </div>
-    </section>
+    <div class="research-story">
+      <section class="ongoing" aria-labelledby="accessibility">
+        <div>
+          <h2 id="accessibility">From Cognitive Accessibility to Lived Data</h2>
+          <p>My current research grew out of a question about <a href={themePages + '/accessibility'}>data accessibility</a>: how can more people make sense of data? Working with the State of the States in IDD and people with intellectual and developmental disabilities broadened that question. I became interested in how people use data to reflect on their experiences and express what matters to them.</p>
+          <p>That work led to the <a href="https://www.lived-data.org/research">Lived Data Collective</a>. We explore how visualization can support different ways of thinking, feeling, and expressing oneself through data.</p>
+        </div>
+        <div class="picture">
+          <Image src={accessibility} widths={[400, 800, 1200]} sizes="(max-width: 820px) 85vw, 20rem"
+            alt="Cognitively Accessible Visualizations. VIS is illustrated with light bulbs and a brain, surrounded by the words empathetic, therapeutic, multi-sensory, and culturally relevant." />
+        </div>
+      </section>
 
-    <section aria-labelledby="reality">
-      <div class="theme-copy">
-        <h2 id="reality">Extended Reality</h2>
-        <p>We study how extended reality (XR) can bring data into the spaces where people encounter it. Our work explores how people can interact with data in the field and in everyday settings, using movement and multiple senses.</p>
-        <a class="more" href={themePages + '/extended-reality'}>Explore extended reality <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="picture">
-        <Image src={reality} widths={[400, 800, 1200]} sizes="(max-width: 860px) 85vw, 25rem"
-          alt="Puzzle pieces fill an open head. Sound waves, braille, a dotted flower, and network diagrams float above it, with building blocks alongside." />
-      </div>
-    </section>
-
-    <section aria-labelledby="health">
-      <div class="theme-copy">
-        <h2 id="health">Mental Health</h2>
-        <p>We design and study visualizations that help people reflect on their emotions, routines, and well-being. Working with practitioners and individuals, we explore how data can support self-understanding, care, and connection.</p>
-        <a class="more" href={themePages + '/health'}>Explore mental health <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="picture">
-        <Image src={health} widths={[400, 800, 1200]} sizes="(max-width: 860px) 85vw, 25rem"
-          alt="Two smiling hearts lean together, and hands cup a smaller heart beside the word DATA." />
-      </div>
-    </section>
-
-    <section aria-labelledby="intelligence">
-      <div class="theme-copy">
-        <h2 id="intelligence">Artificial Intelligence</h2>
-        <p>We study how machine learning can support visual design and how visualization can help people understand AI systems. Our work also explores how visual tools can support AI literacy and make the social and ethical dimensions of AI easier to examine.</p>
-        <a class="more" href={themePages + '/artificial-intelligence'}>Explore artificial intelligence <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="picture">
-        <Image src={intelligence} widths={[400, 800, 1200]} sizes="(max-width: 860px) 85vw, 25rem"
-          alt="Loose ink lines weave into a pattern crossed by a looping pale blue thread." />
-      </div>
-    </section>
+      <section class="related" aria-labelledby="related-work">
+        <h2 id="related-work">Research Themes</h2>
+        <ul>
+          <li>
+            <h3><a href={themePages + '/accessibility'}>Cognitive Accessibility and Lived Data</a></h3>
+            <p>My ongoing work explores how visualization can support people with diverse cognitive and affective needs.</p>
+          </li>
+          <li>
+            <h3><a href={themePages + '/extended-reality'}>Extended Reality</a></h3>
+            <p>I’ve explored how immersive tools can bring data into the places where people encounter it.</p>
+          </li>
+          <li>
+            <h3><a href={themePages + '/health'}>Mental Health</a></h3>
+            <p>I’ve explored how visualization can support reflection on emotions, daily routines, and well-being.</p>
+          </li>
+          <li>
+            <h3><a href={themePages + '/artificial-intelligence'}>Artificial Intelligence</a></h3>
+            <p>My collaborations have explored how AI can support visual design and how visualization can help people understand AI.</p>
+          </li>
+        </ul>
+      </section>
+    </div>
   </main>
 </Layout>
 
@@ -74,68 +59,75 @@ const themePages = import.meta.env.DEV ? import.meta.env.BASE_URL.replace(/\/$/,
   main {
     max-width: 86rem;
     margin-inline: auto;
-    padding: clamp(1.5rem, 4vh, 2.5rem) var(--gutter) 6rem;
-    --gap: 0rem;
+    padding: clamp(1.5rem, 4vh, 2.5rem) var(--gutter) 5rem;
+    --gap: 1.75rem;
   }
 
-  h2 {
+  .research-story {
+    max-width: 58rem;
+    margin-inline: auto;
+  }
+
+  .ongoing {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.25rem, 5vw, 3.5rem);
+  }
+
+  h2, h3 {
     margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(1.3rem, 1.85vw, 1.6rem);
-    letter-spacing: -.025em;
     line-height: 1.2;
+    letter-spacing: -.02em;
   }
 
-  section {
-    display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(1.5rem, 5vw, 5rem);
-    padding-block: clamp(1.6rem, 4vw, 3rem);
-    border-top: 1px solid var(--lead);
-  }
+  h2 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); }
+  h3 { font-size: 1.15rem; }
 
-  section:last-child { border-bottom: 1px solid var(--lead); }
-
-  .theme-copy { text-align: left; }
-
-  .theme-copy p {
-    max-width: 60ch;
+  p {
     margin: .8rem 0 0;
-    font-size: 1rem;
-    line-height: 1.55;
+    line-height: 1.58;
     text-wrap: pretty;
   }
 
-  .more {
-    display: inline-block;
-    margin-top: 1rem;
-    color: var(--link-blue);
-    font-weight: 650;
-    text-underline-offset: .2em;
-  }
-
-  .more span { margin-inline-start: .2em; }
-
   .picture {
     width: 100%;
-    max-width: 25rem;
+    max-width: 20rem;
     justify-self: center;
-    aspect-ratio: 3 / 2;
-    /* White image pixels take on the paper color while the linework stays visible. */
-    mix-blend-mode: multiply;
   }
 
   .picture :global(img) {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center;
+    height: auto;
+    mix-blend-mode: multiply;
   }
 
-  @media (max-width: 680px) {
-    main { padding-bottom: 4rem; }
-    section { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .related {
+    margin-top: clamp(1.75rem, 4vw, 2.75rem);
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--lead);
+  }
+
+  ul {
+    list-style: none;
+    margin: 1.15rem 0 0;
+    padding: 0;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    gap: .25rem 1.5rem;
+    padding-block: .6rem;
+  }
+
+  li p { margin: 0; }
+  h3 a { color: var(--link-blue); text-underline-offset: .2em; }
+
+  @media (max-width: 820px) {
+    .ongoing, li { grid-template-columns: minmax(0, 1fr); }
+    .picture { justify-self: start; }
   }
 </style>
