@@ -1,15 +1,11 @@
 ---
+import { themeNames } from '../data/theme-names';
 const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
 // Temporary links to the existing website until these pages are migrated.
 // The theme pages are a local preview for now, at the same addresses.
 const themePages = import.meta.env.DEV ? home.slice(0, -1) : 'https://www.kekewu.me';
-const projects = [
-  { label: 'Data Accessibility', href: '/accessibility' },
-  { label: 'Extended Reality', href: '/extended-reality' },
-  { label: 'Mental Health', href: '/health' },
-  { label: 'Artificial Intelligence', href: '/artificial-intelligence' },
-];
+const projects = Object.entries(themeNames).map(([slug, label]) => ({ label, href: `/${slug}` }));
 ---
 
 <header class="site-header">
@@ -31,7 +27,7 @@ const projects = [
         </ul>
       </details>
 
-      <a href="https://www.lived-data.org/" aria-label="Lab: Lived Data Collective">Lab</a>
+      <a href={`${home}teaching/`} aria-current={Astro.url.pathname.replace(/\/?$/, '/') === `${home}teaching/` ? 'page' : undefined}>Teaching</a>
       <a href={`${home}gallery/`} aria-current={Astro.url.pathname.startsWith(`${home}gallery`) ? 'page' : undefined}>Gallery</a>
     </nav>
   </div>
@@ -51,10 +47,6 @@ const projects = [
 </script>
 
 <style>
-  .site-header {
-    background: var(--background, #fff);
-  }
-
   .header-inner {
     min-height: 5.5rem;
     padding: 18px var(--gutter);
@@ -103,10 +95,12 @@ const projects = [
     white-space: nowrap;
     padding-inline: .2em;
     margin-inline: -.2em;
+    padding-bottom: .3em;
+    margin-bottom: -.3em;
   }
 
   nav > a, summary, li span {
-    --nav-marker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath fill='%237DA6D1' d='M1.500 4C30 1.500 62 3.800 98 2.400C136 1 168 3.400 198.500 1.800C200 8 197.500 14 199 20.500C162 23.500 128 20.600 92 22.200C58 23.600 28 21 .8 22.600C2.500 16 0 10 1.500 4Z'/%3E%3C/svg%3E");
+    --nav-marker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath fill='%23668CB5' d='M1.500 4C30 1.500 62 3.800 98 2.400C136 1 168 3.400 198.500 1.800C200 8 197.500 14 199 20.500C162 23.500 128 20.600 92 22.200C58 23.600 28 21 .8 22.600C2.500 16 0 10 1.500 4Z'/%3E%3C/svg%3E");
     background: var(--nav-marker) 0 100% / 0 .32em no-repeat;
     transition: background-size 160ms cubic-bezier(.2, .8, .4, 1);
   }
@@ -167,9 +161,9 @@ const projects = [
     margin: 0;
     padding: 8px;
     list-style: none;
-    background: var(--background, #fff);
-    border: 1px solid #e5e5e5;
-    box-shadow: 0 8px 24px #2020200c;
+    background: var(--paper-surface);
+    border: 1px solid var(--paper-border);
+    box-shadow: var(--paper-shadow);
   }
 
   li a {

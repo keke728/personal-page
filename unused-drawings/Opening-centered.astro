@@ -1,0 +1,36 @@
+---
+// The title and introduction at the top of the Research, Projects and Gallery pages.
+interface Props { title: string }
+const { title } = Astro.props;
+---
+
+<div>
+  <h1>{title}</h1>
+  <p><slot /></p>
+</div>
+
+<style>
+  div {
+    text-align: center;
+    margin-bottom: calc(4.5rem - var(--gap, 4.5rem));  /* the same distance to the content, whatever the page's own gap */
+  }
+
+  h1 {
+    margin: 0;
+    font: 700 clamp(2rem, 3.2vw, 2.5rem)/1.1 var(--font-display);
+    letter-spacing: -.02em;
+  }
+
+  p {
+    margin: .8rem auto 0;
+    max-width: 54em;  /* two even lines */
+    text-wrap: balance;
+    font-size: max(16px, 1.05rem);
+    line-height: 1.55;
+  }
+
+  @media (max-width: 860px) {
+    h1 { font-size: clamp(1.9rem, 8.5vw, 2.6rem); }
+    p { font-size: 1.05rem; }
+  }
+</style>

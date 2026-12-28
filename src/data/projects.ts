@@ -1,6 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import behavior from '../assets/projects/behavior-change.webp';
-import characters from '../assets/projects/data-characters.webp';
+import characters from '../assets/projects/data-characters-faces.webp';
 import color from '../assets/research/artificial-intelligence.webp';
 import everywhere from '../assets/projects/data-everywhere.webp';
 import feel from '../assets/projects/made-to-feel.webp';
@@ -11,6 +11,7 @@ import ivy from '../assets/projects/happy-ivy.webp';
 import reveals from '../assets/projects/reveals.webp';
 import stories from '../assets/projects/our-stories.webp';
 import understanding from '../assets/projects/understanding.webp';
+import { themeNames } from './theme-names';
 
 export interface Project {
   name: string;       // short name, used as the heading
@@ -18,11 +19,13 @@ export interface Project {
   authors?: string;
   venue?: string;
   award?: string;
+  short: string;      // one sentence for the card, shortened from text
   text: string;       // from kekewu.me or lived-data.org
   picture: ImageMetadata;
   alt: string;
   links: [label: string, href: string][];
   dark?: boolean;     // the picture has a black background
+  zoom?: string;      // a closer view of the picture inside its frame
 }
 
 // Titles, authors, venues and awards follow the CV.
@@ -32,9 +35,12 @@ export const projects = {
     title: 'Designing Data Characters for the Emotional Self',
     authors: 'D. Abarcar-Calugay, I. Amador, K. Wu',
     venue: 'IEEE VIS 2026, Poster',
+    short: 'Customizable data characters that can help people represent and reflect on how they feel.',
     text: 'A poster exploring how customizable data characters can help people represent and reflect on affective experiences.',
     picture: characters,
-    alt: 'A journal app that thanks someone for sharing their day, with a cheerful data character raising its arms beside the results.',
+    dark: true,
+    zoom: 'translate(2.4%, 0) scale(1.13)',
+    alt: 'Two gray data characters on pale blue: a worried face up close, and a smiling figure raising one fist.',
     links: [['Paper', 'https://arxiv.org/pdf/2608.28780']],
   },
   feel: {
@@ -43,8 +49,10 @@ export const projects = {
     authors: 'Y. Bai, Z. Wang, K. Wu, F. Yang',
     venue: 'IEEE VIS 2026',
     award: 'Best Short Paper Award',
+    short: 'How 15 visualization practitioners design with emotion, and the ethical questions they encounter.',
     text: 'Interviews with 15 visualization practitioners explore how designers work with emotion, the strategies they use, and the ethical questions they encounter.',
     picture: feel,
+    zoom: 'translate(-.9%, -3.8%) scale(1.24)',
     alt: 'A person looking sadly at a chart of red bars that hang down like drips.',
     links: [['Paper', 'https://arxiv.org/pdf/2607.01593']],
   },
@@ -53,6 +61,7 @@ export const projects = {
     title: 'A Scoping Review of Immersive Personal Visualisation',
     authors: 'T. Davidson, Z. Dai, Y. Yang, E. Wall, K. Wu',
     venue: 'IEEE VIS 2026',
+    short: 'A review of how immersive visualization could reshape the way people understand and live with personal data.',
     text: 'A scoping review mapping immersive personal visualisation and its potential to reshape how people access, understand, and live with personal data.',
     picture: immersive,
     dark: true,
@@ -63,6 +72,7 @@ export const projects = {
     name: 'What Cognitive Accessibility Reveals about Data Visualization',
     authors: 'K. Wu, J.H. Feng, J. Lazar',
     venue: 'AccessViz 2026, Position Paper',
+    short: 'Cognitive accessibility as a critical lens for reconsidering visualization theory and practice.',
     text: 'A paper that positions cognitive accessibility as a critical lens for reconsidering visualization theory and practice.',
     picture: reveals,
     dark: true,
@@ -74,6 +84,7 @@ export const projects = {
     title: 'Co-designing Data Visualizations with People with Intellectual and Developmental Disabilities',
     authors: 'K. Wu, G. Quadri, Z. Wang, D. Osei-Tutu, E. Petersen, V. Koushik, D. A. Szafir',
     venue: 'ACM ASSETS 2024',
+    short: '20 co-designers with IDD reimagine how visualizations could look and feel.',
     text: 'In this study, we invited 20 individuals with IDD as co-designers to reimagine how visualizations could look and feel. The findings point to a paradigm shift, emphasizing the potential of narrative, embodied, and affective approaches to data accessibility.',
     picture: stories,
     alt: 'Three people imagining their own data: a creative selfie, a daily schedule and a color challenge.',
@@ -84,6 +95,7 @@ export const projects = {
     title: 'Uncovering Everyday Data Experiences for People with Intellectual and Developmental Disabilities',
     authors: 'K. Wu, M. Tran, E. Petersen, V. Koushik, D. A. Szafir',
     venue: 'ACM CHI 2023',
+    short: 'Interviews with 15 people from the IDD community about data in their lives, and what they need from visualizations.',
     text: 'We interviewed 15 individuals from the IDD community to understand their experiences with data and their needs from visualizations. We reimagined the role of visualization not just as a tool for understanding data, but as a means of supporting self-advocacy, therapeutic expression, and autonomy.',
     picture: everywhere,
     alt: 'A clinician and a person talking about everyday data: photos and videos, a nutrition log and a list of values.',
@@ -95,6 +107,7 @@ export const projects = {
     authors: 'K. Wu, E. Petersen, T. Ahmad, D. Burlinson, E.S. Tanis, D. A. Szafir',
     venue: 'ACM CHI 2021',
     award: 'Best Paper Award',
+    short: 'Four preliminary guidelines for more cognitively accessible visualizations.',
     text: 'We conducted a web-based mixed-methods study examining three visualization design variables in the context of financial self-advocacy, and proposed four preliminary guidelines for more cognitively accessible visualizations.',
     picture: understanding,
     alt: 'Two of the four guidelines: avoid pie charts, and use familiar metaphors.',
@@ -109,6 +122,7 @@ export const projects = {
     title: 'A Mobile Design for Depression',
     authors: 'K. Wu, P. Herzfeld',
     venue: 'Computing and Mental Health at CHI 2017, Poster',
+    short: 'A panda companion for people with depression, with mood tracking and calming activities.',
     text: 'Through a mobile app featuring a virtual panda companion, users can track moods, engage in lighthearted interactions, and access calming activities like music, jokes, and games.',
     picture: hap,
     alt: 'Three phone screens with a panda that asks how you are feeling, a mood calendar and a choice of activities.',
@@ -117,6 +131,7 @@ export const projects = {
   ivy: {
     name: 'Happy Ivy',
     title: 'A Visual Self-Tracking App for Bipolar Disorder',
+    short: 'A self-tracking app for bipolar disorder, where a plant grows as tasks are completed.',
     text: 'Framed through a gentle plant-growing metaphor, the app uses visual feedback to encourage task completion and promote stability in everyday life.',
     picture: ivy,
     alt: 'Three phone screens in soft watercolor, where a plant grows as tasks are completed.',
@@ -127,6 +142,7 @@ export const projects = {
     title: 'for Responsible Data Science',
     authors: 'Z. Dong, K. Wu, L. Battle, E. Wall',
     venue: 'ACM CHI 2026',
+    short: 'How motivational stories and a fairness toolkit support responsible practices among data scientists.',
     text: 'A study with 12 data scientists evaluates how motivational stories and a fairness toolkit support responsible practices and fairer machine learning models.',
     picture: behavior,
     alt: 'A motivational story and a fairness toolkit, each with an arrow to a hand holding a shield: responsible behavior.',
@@ -137,6 +153,7 @@ export const projects = {
     title: 'Automating the Construction of Designer Quality Color Ramps',
     authors: 'S. Smart, K. Wu, D. A. Szafir',
     venue: 'IEEE VIS 2019',
+    short: 'A model that learns from 222 expert-crafted color ramps to build new ones from a single color.',
     text: 'By analyzing a dataset of 222 expert-crafted color ramps, we trained a machine learning model to capture common patterns and design strategies. The system generates high-quality sequential and diverging color scales from a single seed color.',
     picture: color,
     alt: 'Four maps of the United States in green, red, blue and yellow, each above the color ramp it uses.',
@@ -146,6 +163,7 @@ export const projects = {
     name: 'Designing for Mobile and Immersive Visual Analytics in the Field',
     authors: 'M. Whitlock, K. Wu, D. A. Szafir',
     venue: 'IEEE VIS 2019',
+    short: 'An open-source prototype that brings mobile and immersive tools to people working with data in the field.',
     text: 'Through expert interviews and a design probe combining mobile, cloud, and immersive technologies, we identified key challenges and design opportunities for situated data analysis. The result is FieldView, an open-source prototype that transforms how field workers collect, interpret, and act on data in real-world contexts.',
     picture: field,
     alt: 'A tablet, a phone and a headset sharing the same data through the cloud.',
@@ -157,43 +175,32 @@ export interface Theme {
   slug: string;       // the same address as on kekewu.me
   name: string;
   intro: string;      // a sentence from the Research page
-  answer: string;     // how the theme answers the question the four share. Written by Claude, for Keke to edit.
   projects: Project[]; // current work first
-  also?: { title: string; venue: string; href: string };
 }
 
 export const themes: Theme[] = [
   {
     slug: 'accessibility',
-    name: 'Visualization x Data Accessibility',
-    intro: 'We work with individuals with intellectual and developmental disabilities—such as Down syndrome, autism, and cerebral palsy—to design more inclusive visualizations.',
-    answer: 'Here, it begins with the many ways people think.',
+    name: themeNames.accessibility,
+    intro: 'We work with individuals with intellectual and developmental disabilities—such as Down syndrome, autism, and cerebral palsy—to design more inclusive visualizations. What began with making charts easier to understand now asks how data can hold people’s own stories.',
     projects: [projects.reveals, projects.stories, projects.everywhere, projects.understanding],
-    also: {
-      title: 'Beyond Vision Impairments: Redefining the Scope of Accessible Data Representations',
-      venue: 'IEEE VIS 2024',
-      href: 'https://ieeexplore.ieee.org/document/10411059',
-    },
   },
   {
     slug: 'extended-reality',
-    name: 'Visualization x Extended Reality',
-    intro: 'Our work explores how XR can enrich personal and collective engagement with data, whether in the field, in everyday life, or in deeply reflective contexts.',
-    answer: 'Here, it begins with the places people live and work in.',
+    name: themeNames['extended-reality'],
+    intro: 'Our work explores how immersive visualization can enrich personal and collective engagement with data, whether in the field, in everyday life, or in deeply reflective contexts.',
     projects: [projects.immersive, projects.field],
   },
   {
     slug: 'health',
-    name: 'Visualization x Mental Health',
-    intro: 'Our work explores how visualization might foster self-understanding, metacognition, and emotional reflection, especially in the context of mental health.',
-    answer: 'Here, it begins with what people feel.',
+    name: themeNames.health,
+    intro: 'Our work explores expressive and playful ways to engage with data, from characters and companions that help people reflect on their feelings to how designers bring emotion into visualization.',
     projects: [projects.characters, projects.feel, projects.ivy, projects.hap],
   },
   {
     slug: 'artificial-intelligence',
-    name: 'Visualization x Artificial Intelligence',
+    name: themeNames['artificial-intelligence'],
     intro: 'Through human-centered visual design, we aim to advance more inclusive, responsible, and value-driven uses of AI.',
-    answer: 'Here, it begins with keeping people at the center of what machines learn.',
     projects: [projects.behavior, projects.color],
   },
 ];

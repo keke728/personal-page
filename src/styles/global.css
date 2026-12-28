@@ -15,7 +15,11 @@
 }
 
 :root {
-  --background: #FAF8F3;
+  --background: #FAF9F7;
+  --paper-surface: #FDFCFA;
+  --paper-border: #EAE7E1;
+  --paper-shadow: 0 2px 6px #332b2010, 0 12px 30px #332b200c;
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .18 0 0 0 0 .14 0 0 0 0 .10 .065 0 0 0 0'/%3E%3C/filter%3E%3Cpath d='M0 0h180v180H0z' filter='url(%23grain)'/%3E%3C/svg%3E");
   --text: #20334B;
   --accent: #20334B;        /* all type, icon lines, the CV button */
   --quiet: #536276;         /* news dates and small notes */
@@ -49,7 +53,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--background);
+  background: var(--paper-grain) repeat var(--background);
   color: var(--text);
   font-family: var(--font-primary);
   line-height: 1.65;
@@ -66,4 +70,7 @@ main p a {
   text-underline-offset: .2em;
 }
 
-main p a:focus-visible { outline: 2px dashed var(--accent); outline-offset: 3px; }
+:is(a, button, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}

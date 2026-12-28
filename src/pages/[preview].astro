@@ -11,7 +11,13 @@ export const getStaticPaths = () => (import.meta.env.DEV ? themes.map(theme => (
 
 interface Props { theme: Theme }
 const { theme } = Astro.props;
-const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+// One icon per kind of link, in the line style of the profile icons on the landing page.
+const icons: Record<string, string> = {
+  Paper: 'M13.5 2.5H6.5C5.4 2.5 4.5 3.4 4.5 4.5V19.5C4.5 20.6 5.4 21.5 6.5 21.5H17.5C18.6 21.5 19.5 20.6 19.5 19.5V8.5ZM13.5 2.5V8.5H19.5M8.5 13H15.5M8.5 17H13',
+  Talk: 'M5.5 4.5H18.5C20.2 4.5 21.5 5.8 21.5 7.5V16.5C21.5 18.2 20.2 19.5 18.5 19.5H5.5C3.8 19.5 2.5 18.2 2.5 16.5V7.5C2.5 5.8 3.8 4.5 5.5 4.5ZM10 8.8V15.2L15.4 12Z',
+  'Project page': 'M2.5 12A9.5 9.5 0 1 0 21.5 12A9.5 9.5 0 1 0 2.5 12ZM2.5 12H21.5M12 2.5C8.2 6.2 8.2 17.8 12 21.5C15.8 17.8 15.8 6.2 12 2.5',
+};
 ---
 
 <Layout title={`${theme.name} | Keke Wu`} description={theme.intro}>
@@ -20,94 +26,126 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     <Opening title={theme.name}>{theme.intro}</Opening>
 
     <ul class="projects">
-      {theme.projects.map(({ name, text, picture, alt, dark, venue, award, links }) => (
+      {theme.projects.map(({ name, short, picture, alt, dark, zoom, venue, award, links }) => (
         <li>
           <div class:list={['picture', { dark }]}>
-            <Image src={picture} alt={alt} widths={[400, 800, 1200]} sizes="(max-width: 860px) 85vw, 36rem" />
+            <Image src={picture} alt={alt} widths={[320, 640, 960]} sizes="12rem" style={zoom && `transform: ${zoom}`} />
           </div>
-          <h2>{name}</h2>
-          <p>{text}</p>
+          <div class="about">
+            <h2>{name}</h2>
+            <p>{short}</p>
+          </div>
           <div class="details">
-            <span>{[venue, award].filter(Boolean).join(', ')}</span>
-            {links.map(([label, href]) => <a href={href} aria-label={`${label}: ${name}`}>{label}</a>)}
+            {venue && <span>{venue}</span>}
+            {award && (
+              <span class="award">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path class="shape" d="M8.4 5.2h9.2v5.6a4.6 4.6 0 0 1-9.2 0Z" />
+                  <path d="M7 3.6h10v6a5 5 0 0 1-10 0ZM7 5.4H3.8c0 3 1.2 4.7 3.5 5M17 5.4h3.2c0 3-1.2 4.7-3.5 5M12 14.8v4.4M8.2 20.4h7.6" />
+                </svg>
+                {award}
+              </span>
+            )}
+            {links.length > 0 && <div class="links">{links.map(([label, href]) => (
+              <a href={href} aria-label={`${label}: ${name}`}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[label]} /></svg>
+                <span class="word" aria-hidden="true">{label}</span>
+              </a>
+            ))}</div>}
           </div>
         </li>
       ))}
     </ul>
 
-    {theme.also && <p class="also">Also: <a href={theme.also.href}>{theme.also.title}</a>, {theme.also.venue}</p>}
-
-    <nav aria-label="Other research themes">
-      <p><span class="draft">How can data make room for the ways people think, feel and live? {theme.answer}</span></p>
-      <ul>
-        {themes.filter(other => other !== theme).map(({ slug, name }) => <li><a href={`${home}${slug}/`}>{name}</a></li>)}
-      </ul>
-    </nav>
   </main>
 </Layout>
 
 <style>
-  /* Dotted: Claude's wording, for Keke to edit. */
-  .draft { text-decoration: underline dotted #b9b9b9 2px; text-underline-offset: .28em; }
-
   main {
-    padding: clamp(1.5rem, 4vh, 2.5rem) var(--gutter) 8rem;
-    --gap: 0rem;
+    padding: clamp(1.5rem, 4vh, 2.5rem) var(--gutter) 5rem;
+    --gap: 1.75rem;
   }
 
-  ul { margin: 0; padding: 0; list-style: none; }
-
+  /* One sheet, read from top to bottom, newest work first. */
   .projects {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2.5rem;
     max-width: 68rem;
-    margin-inline: auto;
+    margin: 1rem auto 0;
+    padding: 0 2rem;
+    list-style: none;
+    border: 1px solid var(--paper-border);
+    border-radius: .4rem;
+    background: var(--paper-surface);
+    box-shadow: var(--paper-shadow);
   }
 
   .projects li {
-    display: flex;
-    flex-direction: column;
-    padding: 1.5rem 1.5rem 1.75rem;
-    border-radius: 20px;
-    background: var(--background);
-    box-shadow: 0 1px 3px #1616160f, 0 14px 44px #16161614;
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr) 12.5rem;
+    align-items: center;
+    gap: 1.75rem;
+    padding: 1.1rem 0;
   }
 
+  .projects li + li { border-top: 1px solid var(--paper-border); }
+
   /* One frame for every picture. The whole picture fits inside. */
-  .picture { aspect-ratio: 3 / 2; padding: 6%; border: 1px solid #e8e8e8; border-radius: 10px; overflow: hidden; }
+  .picture { aspect-ratio: 3 / 2; padding: 3%; border: 1px solid var(--paper-border); border-radius: .25rem; background: white; overflow: hidden; }
   .picture.dark { padding: 0; border-color: black; background: black; }
   .picture :global(img) { display: block; width: 100%; height: 100%; object-fit: contain; }
 
   h2 {
-    margin: 1.5rem 0 0;
-    font: 700 1.4rem/1.2 var(--font-display);
+    margin: 0;
+    font: 700 1.3rem/1.2 var(--font-display);
     letter-spacing: -.02em;
     text-wrap: balance;
   }
 
-  .projects p { margin: .6rem 0 1.25rem; font-size: max(16px, 1rem); line-height: 1.55; }
+  .about p { margin: .35rem 0 0; line-height: 1.5; text-wrap: pretty; }
 
-  .details {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .25rem 1.1rem;
-    margin-top: auto;
-    font-size: max(14px, .9rem);
+  .details { font-size: max(14px, .9rem); line-height: 1.55; }
+  .details span { display: block; color: var(--quiet); }
+  .details .award { display: flex; align-items: center; gap: .4rem; color: var(--text); }
+  .award svg { flex: none; width: 1.35em; height: 1.35em; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .award .shape { fill: #F6C84E; stroke: none; }  /* the only gold on these pages, kept for awards */
+
+  .links { display: flex; gap: .6rem; margin-top: .4rem; }
+  .links a {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 1.65rem;
+    height: 1.65rem;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    color: var(--accent);
+    text-decoration: none;
   }
+  .links a::after { content: ''; position: absolute; inset: calc(-.3rem - 1.5px); }  /* a larger, invisible area that is easy to tap */
+  .links svg { width: .95rem; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+  .links a:is(:hover, :focus-visible) { background: var(--accent); color: white; }
+  .links a:focus-visible { outline: 2px dashed var(--accent); outline-offset: 3px; }
 
-  .details span { margin-right: auto; color: var(--quiet); }
-
-  .also { margin: 3rem auto 0; max-width: 68rem; text-align: center; text-wrap: balance; font-size: max(16px, 1rem); line-height: 1.55; }
-
-  nav { margin-top: 5rem; text-align: center; font-size: max(16px, 1rem); line-height: 1.55; }
-  nav p { margin: 0 0 1.25rem; text-wrap: balance; }
-  nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 2.25rem; }
+  /* The word shows above its icon while pointing at it or reaching it by keyboard. */
+  .links .word {
+    position: absolute;
+    bottom: calc(100% + .35rem);
+    left: 50%;
+    z-index: 1;
+    padding: .15rem .55rem;
+    border-radius: .3rem;
+    background: var(--accent);
+    color: white;
+    font-size: 14px;
+    line-height: 1.4;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    visibility: hidden;
+  }
+  .links a:is(:hover, :focus-visible) .word { visibility: visible; }
 
   @media (max-width: 860px) {
-    main { padding-bottom: 5rem; }
-    .projects { grid-template-columns: minmax(0, 1fr); gap: 2rem; max-width: 600px; }
-    .projects li { padding: 20px 20px 28px; }
-    nav ul { flex-direction: column; }
+    .projects { padding: 0 1.1rem; }
+    .projects li { grid-template-columns: 5.5rem minmax(0, 1fr); align-items: start; gap: .5rem 1rem; }
+    .details { grid-column: 2; }
   }
 </style>
