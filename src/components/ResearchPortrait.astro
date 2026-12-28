@@ -101,7 +101,7 @@ const crop = `${paper}M-20 -20H120V62H-20Z`;
     justify-self: end;
     margin-right: 1.4rem;  /* keeps "Visualization" inside the page edge */
     width: calc(100% - 1.4rem);
-    max-width: 32rem;
+    max-width: 34rem;
     container-type: inline-size;
   }
 
@@ -236,6 +236,13 @@ const crop = `${paper}M-20 -20H120V62H-20Z`;
   .profile svg { width: 1.15rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
   .profile:is(:hover, :focus-visible) { background: var(--accent); border-color: var(--accent); color: white; }
   .profile:focus-visible { outline: 2px dashed var(--accent); outline-offset: 3px; }
+
+  /* Beside the text: the group hangs a little below the top of "Hello!" and the row of links ends level with "Work with me!". */
+  @media (min-width: 1101px) {
+    .portrait { align-self: stretch; display: flex; flex-direction: column; }
+    .scene { margin-top: calc(.56 * max(33cqw, 9.75rem) - 4.5cqw + 1.9rem); }
+    .links { margin-top: auto; padding-top: .2rem; }
+  }
 
   @media (max-width: 860px) {
     .portrait { justify-self: center; width: 100%; max-width: 430px; margin: 4.5rem 0 0; }

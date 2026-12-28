@@ -20,7 +20,7 @@ import ResearchPortrait from './ResearchPortrait.astro';
           <path pathLength="1" style="--start: 1460ms; --duration: 50ms" d="M153 55l-.5 1" />
       </svg>
     </h1>
-    <p class="lead">I’m a researcher<br/>and storyteller,</p>
+    <p class="lead">I’m a researcher, storyteller,</p>
     <p>
       and an assistant professor in the <a href="https://info.umd.edu/directory/keke-wu/">College of Information</a> at the University of
       Maryland, College Park, affiliated with <a href="https://hcil.umd.edu/">HCIL</a>, <a href="https://aim.umd.edu/">AIM</a>, <a href="https://mida.umd.edu/">MIDA</a>, and <a href="https://www.cs.umd.edu/people/kekewu">Computer Science</a>.
@@ -48,16 +48,16 @@ import ResearchPortrait from './ResearchPortrait.astro';
     margin-inline: auto;
     padding: clamp(20px, 3vh, 32px) var(--gutter) clamp(24px, 14vh - 60px, 120px);
     display: grid;
-    grid-template-columns: minmax(0, 1fr) calc(max(42%, 24rem) + 1.4rem);
+    grid-template-columns: minmax(0, 1fr) calc(max(44%, 24rem) + 1.4rem);
     align-content: center;
     align-items: center;
-    gap: clamp(36px, 6vw, 88px);
+    gap: clamp(32px, 4.6vw, 66px);
   }
 
   .intro { container-type: inline-size; }
 
   h1 {
-    margin: 0 0 clamp(.9rem, min(2.4vw, 3vh), 32px);
+    margin: 0 0 clamp(.9rem, min(2.4vw, 2.8vh), 28px);
     width: clamp(7rem, min(14vw, 20vh), 10.6rem);
     color: var(--accent);
     transform: rotate(-5deg);
@@ -83,13 +83,15 @@ import ResearchPortrait from './ResearchPortrait.astro';
     margin: 0;
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(2.1rem, min(4.4vw, 7.2vh), 3.6rem);
+    font-size: clamp(1.7rem, min(3.3vw, 5.4vh), 2.6rem);
     line-height: 1.06;
+    text-align: left;
+    text-wrap: balance;  /* one line beside the photo, two even ones on a phone */
     letter-spacing: -.02em;
   }
 
   p {
-    margin: clamp(.75rem, 2.3vh, 1.35rem) 0 0;
+    margin: clamp(.75rem, 2.6vh, 1.5rem) 0 0;
     font-size: max(16px, 2.84cqi);  /* about 35em to a line, where the justified lines break evenly without hyphens */
     line-height: 1.5;
     letter-spacing: -.012em;  /* imperceptible; lets the justified lines break evenly at this size */
@@ -98,7 +100,7 @@ import ResearchPortrait from './ResearchPortrait.astro';
   }
 
   /* Continues the headline's sentence, so it sits a little closer */
-  .lead + p { margin-top: clamp(.6rem, 1.7vh, 1rem); }
+  .lead + p { margin-top: clamp(.7rem, 2vh, 1.15rem); }
 
   /* A stroke low behind the letters, so they stay clear. No underline, so it never looks like a link. */
   mark {
@@ -119,11 +121,11 @@ import ResearchPortrait from './ResearchPortrait.astro';
   /* Short laptop windows: tighter, so the buttons stay on the first screen */
   @media (min-width: 861px) and (max-height: 790px) {
     section { padding-block: 14px 20px; }
-    h1 { width: clamp(6.5rem, 17vh, 9rem); margin-bottom: .75rem; }
-    .lead { font-size: clamp(2.1rem, min(4.4vw, 6.4vh), 3.6rem); }
-    p { margin-top: .7rem; }
+    h1 { width: clamp(6.5rem, 17vh, 9rem); margin-bottom: 1rem; }
+    .lead { font-size: clamp(1.7rem, min(3.3vw, 4.9vh), 2.6rem); }
+    p { margin-top: .95rem; }
     .lead { margin-top: 0; }
-    .lead + p { margin-top: .55rem; }
+    .lead + p { margin-top: .7rem; }
   }
 
   @media (max-width: 860px) {
@@ -135,7 +137,7 @@ import ResearchPortrait from './ResearchPortrait.astro';
     }
 
     h1 { width: 115px; margin-bottom: 1.25rem; }
-    .lead { font-size: clamp(1.9rem, 8.5vw, 2.6rem); }
+    .lead { font-size: clamp(1.55rem, 6.7vw, 2rem); }
     p { font-size: 1.05rem; text-align: left; }
   }
 </style>
