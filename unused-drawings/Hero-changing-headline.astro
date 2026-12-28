@@ -1,0 +1,249 @@
+---
+import ResearchPortrait from './ResearchPortrait.astro';
+
+// The headline changes between these. Add or reorder them here.
+const roles = ['researcher', 'storyteller', 'designer', 'developer', 'artist'];
+const an = (role: string) => /^[aeiou]/.test(role);
+const everyRole = new Intl.ListFormat('en').format(roles);
+---
+
+<section aria-labelledby="intro">
+  <div class="intro">
+    <h1 id="intro" aria-label="Hello! I’m Keke Wu.">
+      <svg viewBox="0 0 177 69" aria-hidden="true" fill="none" stroke="currentColor"
+        stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+          <path pathLength="1" style="--start: 0ms; --duration: 140ms" d="M15 12Q10 35 7 59" />
+          <path pathLength="1" style="--start: 140ms; --duration: 140ms" d="M48 8Q38 40 37 58" />
+          <path pathLength="1" style="--start: 280ms; --duration: 130ms" d="M4 39Q24 33 49 32" />
+          <path pathLength="1" style="--start: 410ms; --duration: 620ms"
+            d="M54 45C77 42 77 25 65 29C51 33 46 58 61 57Q73 57 83 42
+            C101 13 96 1 90 9C83 17 73 74 96 51Q114 30 114 12
+            C114 -1 104 9 101 36Q97 69 121 46" />
+          <path pathLength="1" style="--start: 1030ms; --duration: 200ms" d="M135 29C124 24 113 51 125 55C139 60 151 27 133 30" />
+          <path pathLength="1" style="--start: 1270ms; --duration: 110ms" d="M164 12L156 40" />
+          <path pathLength="1" style="--start: 1460ms; --duration: 50ms" d="M153 55l-.5 1" />
+      </svg>
+    </h1>
+    <div class="lead">
+      <p class="spoken">I’m a {everyRole}.</p>
+      <p class="still" aria-hidden="true">I’m a researcher<br/>and storyteller.</p>
+      <button class="changing" type="button" aria-label="Pause the changing headline">
+        <span aria-hidden="true">I’m a<span class="n">n</span></span>
+        <span class="roles" aria-hidden="true">
+          {roles.map((role, i) => <span class:list={['role', { now: i === 0 }]} data-an={an(role) || undefined}>{role}.</span>)}
+        </span>
+      </button>
+    </div>
+    <p>
+      I’m an assistant professor in the <a href="https://info.umd.edu/directory/keke-wu/">College of Information</a> at the University of
+      Maryland, College Park, where I direct the <a href="https://www.lived-data.org/">Lived Data Collective</a>.
+    </p>
+    <p>
+      My research explores how visualization can augment human capabilities by expanding the ways people think, reflect,
+      create, and express themselves through data. I develop new visual representations and interactive systems that
+      support diverse cognitive and affective needs, making data more accessible, expressive, and meaningful.
+    </p>
+    <p>
+      With a background in computer science, cinematic arts, and creative technology &amp; design, I approach visualization
+      as both a technical and creative practice, bringing together computing, storytelling, and aesthetics to bridge data
+      and lived experience.
+    </p>
+    <p class="affiliations">
+      Affiliated with <a href="https://hcil.umd.edu/">HCIL</a>, <a href="https://aim.umd.edu/">AIM</a>, <a href="https://mida.umd.edu/">MIDA</a>, and <a href="https://www.cs.umd.edu/people/kekewu">Computer Science</a>.
+    </p>
+  </div>
+  <ResearchPortrait />
+</section>
+
+<script>
+  // Goes through the roles twice, then rests on "storyteller". A click or key press pauses it, or plays it again.
+  const REST = 2400;
+  const ROUNDS = 2;
+  const FINAL = 'storyteller.';
+
+  const button = document.querySelector<HTMLButtonElement>('.changing')!;
+  const n = button.querySelector('.n')!;
+  const words = [...button.querySelectorAll<HTMLElement>('.role')];
+  let current = 0;
+  let changes = 0;
+  let playing = true;
+  let pointedAt = false;
+  let timer = 0;
+
+  function setPlaying(value: boolean) {
+    playing = value;
+    button.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} the changing headline`);
+    clearTimeout(timer);
+    if (playing) timer = window.setTimeout(next, REST);
+  }
+
+  function next() {
+    timer = window.setTimeout(next, REST);
+    if (pointedAt || document.hidden) return;
+    words.forEach((word) => word.classList.remove('before'));
+    words[current].classList.replace('now', 'before');
+    current = (current + 1) % words.length;
+    words[current].classList.add('now');
+    n.classList.toggle('shown', words[current].hasAttribute('data-an'));
+    changes += 1;
+    if (changes >= ROUNDS * words.length && words[current].textContent === FINAL) setPlaying(false);
+  }
+
+  button.addEventListener('click', () => {
+    pointedAt = false;
+    if (!playing) changes = 0;
+    setPlaying(!playing);
+    if (playing) { clearTimeout(timer); next(); }
+  });
+  button.addEventListener('pointerenter', (event) => { pointedAt = event.pointerType === 'mouse'; });
+  button.addEventListener('pointerleave', () => { pointedAt = false; });
+
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    timer = window.setTimeout(next, 1500 + REST);  // after "Hello!" is written
+  }
+</script>
+
+<style>
+  /* Fills the window below the header, so the news starts after scrolling. */
+  section {
+    --header: 5.5rem;
+    min-height: calc(100vh - var(--header));
+    min-height: calc(100svh - var(--header));
+    margin-inline: auto;
+    padding: clamp(20px, 3vh, 32px) var(--gutter) clamp(24px, 14vh - 60px, 120px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) calc(max(42%, 24rem) + 1.4rem);
+    align-content: center;
+    align-items: center;
+    gap: clamp(36px, 6vw, 88px);
+  }
+
+  .intro { container-type: inline-size; }
+
+  h1 {
+    margin: 0 0 clamp(.9rem, min(2.4vw, 3vh), 32px);
+    width: clamp(7rem, min(14vw, 20vh), 10.6rem);
+    color: var(--accent);
+    transform: rotate(-5deg);
+  }
+
+  svg { display: block; width: 100%; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    h1 path {
+      stroke-dasharray: 1 1;
+      animation: write var(--duration) linear var(--start) backwards;
+    }
+  }
+
+  @keyframes write {
+    from { stroke-dashoffset: 1; opacity: 0; }
+    1% { opacity: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  .lead {
+    color: var(--accent);
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.1rem, min(4.4vw, 7.2vh), 3.6rem);
+    line-height: 1.06;
+    letter-spacing: -.02em;
+  }
+
+  .lead p {
+    margin: 0;
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    text-align: left;
+  }
+
+  .lead .spoken {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .changing { display: none; }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .still { display: none; }
+
+    .changing {
+      display: block;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .changing:focus-visible { outline: 2px dashed var(--accent); outline-offset: 6px; }
+
+    .changing > span { display: block; }
+
+    /* All the words share one place, so nothing around them moves. */
+    .changing .roles { display: grid; }
+
+    .role {
+      grid-area: 1 / 1;
+      opacity: 0;
+      transform: translateY(.3em);
+    }
+
+    .role.now {
+      opacity: 1;
+      transform: none;
+      transition: opacity 420ms ease-out 200ms, transform 520ms cubic-bezier(.2, .8, .3, 1) 200ms;
+    }
+
+    .role.before {
+      transform: translateY(-.25em);
+      transition: opacity 260ms ease-in, transform 260ms ease-in;
+    }
+
+    .n { opacity: 0; transition: opacity 260ms; }
+    .n.shown { opacity: 1; transition: opacity 420ms ease-out 200ms; }
+  }
+
+  p {
+    margin: clamp(.75rem, 2.3vh, 1.35rem) 0 0;
+    font-size: max(16px, 2.95cqi);  /* about 34em to a line, where the justified lines break evenly without hyphens */
+    line-height: 1.55;
+    text-align: justify;
+    text-wrap: wrap;
+  }
+
+  .affiliations {
+    text-align: left;
+    font-size: max(16px, .94rem);
+  }
+
+  /* Narrow column: justified lines would open wide gaps */
+  @media (max-width: 1100px) {
+    p { text-align: left; }
+  }
+
+  @media (max-width: 860px) {
+    section {
+      max-width: 600px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.75rem;
+      padding-block: 2rem;
+    }
+
+    h1 { width: 115px; margin-bottom: 1.25rem; }
+    .lead { font-size: clamp(1.9rem, 8.5vw, 2.6rem); }
+    p { font-size: 1.05rem; text-align: left; }
+    .affiliations { font-size: 1rem; }
+  }
+</style>

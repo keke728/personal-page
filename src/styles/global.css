@@ -18,11 +18,11 @@
   --background: #FFFFFF;
   --text: #161616;
   --accent: #161616;        /* all type, icon lines, the CV button */
-  --quiet: #5F5F5F;         /* dates and the affiliations line */
+  --quiet: #707070;         /* the affiliations line and news dates */
   --accent-light: #F3F3F1;  /* menu highlight */
-  --lead: #F6C84E;          /* the shape behind the photo and the dot by the name; --marker keeps a softer yellow */
-  /* A marker stroke in a softer yellow, with uneven edges. */
-  --marker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath fill='%23FAE6A0' d='M1.500 4C30 1.500 62 3.800 98 2.400C136 1 168 3.400 198.500 1.800C200 8 197.500 14 199 20.500C162 23.500 128 20.600 92 22.200C58 23.600 28 21 .8 22.600C2.500 16 0 10 1.500 4Z'/%3E%3C/svg%3E");
+  --lead: #F6C84E;          /* the shape behind the photo and the dot by the name; --marker below uses the same yellow */
+  /* A marker stroke with uneven edges, for the key phrases and for links that are pointed at. */
+  --marker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath fill='%23F6C84E' d='M1.500 4C30 1.500 62 3.800 98 2.400C136 1 168 3.400 198.500 1.800C200 8 197.500 14 199 20.500C162 23.500 128 20.600 92 22.200C58 23.600 28 21 .8 22.600C2.500 16 0 10 1.500 4Z'/%3E%3C/svg%3E");
 
   /* The dots in the icons. */
   --cognition: #CDB4F0;
@@ -31,7 +31,6 @@
   --accessibility: #A9E2CA;
 
   --gutter: max(20px, 5vw, (100vw - 74rem) / 2);  /* shared left and right edges; spare width goes outside */
-  --body: clamp(1.05rem, min(1.3vw, 2.4vh), 1.1rem);  /* the intro */
   --font-primary: 'Karla', Arial, sans-serif;
   --font-display: 'Gabarito', 'Karla', Arial, sans-serif;
 }
@@ -59,7 +58,7 @@ a {
 
 /* Links in running text: always underlined. A yellow marker sweeps across them when they are pointed at. */
 main p a {
-  color: var(--accent);
+  color: inherit;
   text-decoration: underline 1px;
   text-underline-offset: .2em;
   padding-inline: .12em;
@@ -68,7 +67,7 @@ main p a {
   transition: background-size 160ms cubic-bezier(.2, .8, .4, 1);
 }
 
-main p a:is(:hover, :focus-visible) { background-size: 100% 1.3em; }
+main p a:is(:hover, :focus-visible) { color: var(--text); background-size: 100% 1.3em; }
 
 @media (prefers-reduced-motion: reduce) {
   main p a { transition: none; }

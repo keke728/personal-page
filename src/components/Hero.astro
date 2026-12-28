@@ -3,7 +3,7 @@ import ResearchPortrait from './ResearchPortrait.astro';
 ---
 
 <section aria-labelledby="intro">
-  <div>
+  <div class="intro">
     <h1 id="intro" aria-label="Hello! I’m Keke Wu.">
       <svg viewBox="0 0 177 69" aria-hidden="true" fill="none" stroke="currentColor"
         stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
@@ -25,12 +25,15 @@ import ResearchPortrait from './ResearchPortrait.astro';
       Maryland, College Park, where I direct the <a href="https://www.lived-data.org/">Lived Data Collective</a>.
     </p>
     <p>
-      With a background in computer science, cinematic arts, and creative technology and design, I bring together
-      computing, storytelling, and aesthetics to explore new ways of bridging data and lived experience.
+      My research explores how visualization can <mark>augment human capabilities</mark> by
+      expanding the ways people think, reflect, create, and express themselves through data. I develop
+      new visual representations and interactive systems that support diverse cognitive and affective needs, making
+      data more accessible, expressive, and meaningful.
     </p>
     <p>
-      I believe visualization can be more than a way to communicate data. It can expand our capacity to
-      understand, feel, reflect, and make meaning of the world and our own lives.
+      With a background in computer science, cinematic arts, and creative technology &amp; design, I approach visualization
+      as both a technical and creative practice, bringing together computing, storytelling, and aesthetics
+      to <mark>bridge data and lived experience</mark>.
     </p>
     <p class="affiliations">
       Affiliated with <a href="https://hcil.umd.edu/">HCIL</a>, <a href="https://aim.umd.edu/">AIM</a>, <a href="https://mida.umd.edu/">MIDA</a>, and <a href="https://www.cs.umd.edu/people/kekewu">Computer Science</a>.
@@ -53,6 +56,8 @@ import ResearchPortrait from './ResearchPortrait.astro';
     align-items: center;
     gap: clamp(36px, 6vw, 88px);
   }
+
+  .intro { container-type: inline-size; }
 
   h1 {
     margin: 0 0 clamp(.9rem, min(2.4vw, 3vh), 32px);
@@ -88,19 +93,30 @@ import ResearchPortrait from './ResearchPortrait.astro';
 
   p {
     margin: clamp(.75rem, 2.3vh, 1.35rem) 0 0;
-    font-size: var(--body);
+    font-size: max(16px, 2.95cqi);  /* about 34em to a line, where the justified lines break evenly without hyphens */
     line-height: 1.55;
-    max-width: 34em;
     text-align: justify;
     text-wrap: wrap;
-    hyphens: auto;
-    hyphenate-limit-chars: 9 3 3;
+  }
+
+  /* A stroke low behind the letters, so they stay clear. No underline, so it never looks like a link. */
+  mark {
+    font-weight: 650;
+    color: inherit;
+    background: var(--marker) 0 100% / 100% .42em no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
   .affiliations {
     text-align: left;
-    font-size: 1rem;
+    font-size: max(16px, .94rem);
     color: var(--quiet);
+  }
+
+  /* Narrow column: justified lines would open wide gaps */
+  @media (max-width: 1100px) {
+    p { text-align: left; }
   }
 
   @media (max-width: 860px) {
@@ -113,6 +129,7 @@ import ResearchPortrait from './ResearchPortrait.astro';
 
     h1 { width: 115px; margin-bottom: 1.25rem; }
     .lead { font-size: clamp(1.9rem, 8.5vw, 2.6rem); }
-    p { text-align: left; hyphens: manual; }
+    p { font-size: 1.05rem; text-align: left; }
+    .affiliations { font-size: 1rem; }
   }
 </style>
