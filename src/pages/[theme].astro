@@ -1,0 +1,170 @@
+---
+// One page per research theme, such as /accessibility/.
+import '../styles/global.css';
+import { Image } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Opening from '../components/Opening.astro';
+import { themes, type Theme } from '../data/projects';
+import Layout from '../layouts/Layout.astro';
+
+export const getStaticPaths = () => themes.map(theme => ({ params: { theme: theme.slug }, props: { theme } }));
+
+interface Props { theme: Theme }
+const { theme } = Astro.props;
+
+// One icon per kind of link, in the line style of the profile icons on the landing page.
+const icons: Record<string, string> = {
+  Paper: 'M13.5 2.5H6.5C5.4 2.5 4.5 3.4 4.5 4.5V19.5C4.5 20.6 5.4 21.5 6.5 21.5H17.5C18.6 21.5 19.5 20.6 19.5 19.5V8.5ZM13.5 2.5V8.5H19.5M8.5 13H15.5M8.5 17H13',
+  Talk: 'M5.5 4.5H18.5C20.2 4.5 21.5 5.8 21.5 7.5V16.5C21.5 18.2 20.2 19.5 18.5 19.5H5.5C3.8 19.5 2.5 18.2 2.5 16.5V7.5C2.5 5.8 3.8 4.5 5.5 4.5ZM10 8.8V15.2L15.4 12Z',
+  'Project page': 'M2.5 12A9.5 9.5 0 1 0 21.5 12A9.5 9.5 0 1 0 2.5 12ZM2.5 12H21.5M12 2.5C8.2 6.2 8.2 17.8 12 21.5C15.8 17.8 15.8 6.2 12 2.5',
+};
+---
+
+<Layout title={`${theme.name} | Keke Wu`} description={theme.intro}>
+  <Header />
+  <main>
+    <Opening title={theme.name}>{theme.intro}</Opening>
+
+    <ul class="projects">
+      {theme.projects.map(({ name, title, short, picture, alt, dark, zoom, venue, award, links }) => (
+        <li>
+          <div class:list={['picture', { dark }]}>
+            <Image src={picture} alt={alt} widths={[320, 640, 960]} sizes="(max-width: 560px) 90vw, 17rem" style={zoom && `transform: ${zoom}`} />
+          </div>
+          <div class="about">
+            <h2>{name}{title && (/^[a-z]/.test(title) ? ' ' : ': ') + title}</h2>
+            <p>{short}</p>
+            <div class="details">
+              {venue && <span>{venue}</span>}
+              {award && (
+                <span class="award">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path class="shape" transform="translate(1.7 1.5)" d="M7 3.2H17V9A5 5 0 0 1 7 9Z" />
+                    <path d="M12.4 3.2H7V9A5 5 0 0 0 17 9V3.2M7 5.4H3.4C3.4 8.4 4.7 10.2 7.2 10.6M17 5.4H20.6C20.6 8.4 19.3 10.2 16.8 10.6M12 14V17.4M7.8 20.8H16.2" />
+                  </svg>
+                  {award}
+                </span>
+              )}
+            </div>
+          </div>
+          <div class="links">{links.map(([label, href]) => (
+            <a href={href} aria-label={`${label}: ${name}`}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[label]} /></svg>
+              <span class="word" aria-hidden="true">{label}</span>
+            </a>
+          ))}</div>
+        </li>
+      ))}
+    </ul>
+
+    <p class="more">See all publications on <a href="https://scholar.google.com/citations?user=DhMthlMAAAAJ&amp;hl=en">my Google Scholar</a> and <a href="https://www.lived-data.org/publications.html">my lab’s site</a>.</p>
+  </main>
+</Layout>
+
+<style>
+  main {
+    padding: clamp(1.5rem, 4vh, 2.5rem) var(--gutter) 5rem;
+    --gap: 1.75rem;
+  }
+
+  /* One card per project, read from top to bottom, newest work first. */
+  .projects {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 68rem;
+    margin: 1rem auto 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* The same lines in every card: picture, then text, then links. */
+  .projects li {
+    display: grid;
+    grid-template-columns: 12.5rem minmax(0, 1fr) 6.2rem;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.35rem 1.75rem 1.35rem 1.35rem;
+    border: 1px solid var(--paper-border);
+    border-radius: .4rem;
+    background: var(--paper-surface);
+    box-shadow: 0 1px 3px #332b200d;
+  }
+
+  /* One frame for every picture. The whole picture fits inside. */
+  .picture { aspect-ratio: 3 / 2; padding: 3%; border: 1px solid var(--paper-border); border-radius: .25rem; background: white; overflow: hidden; }
+  .picture.dark { padding: 0; border-color: black; background: black; }
+  .picture :global(img) { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+  h2 {
+    margin: 0;
+    font-family: inherit;  /* the text font: Gabarito feels dense in long titles at this size */
+    color: var(--paper-title);
+    font-size: 1.12rem;
+    font-weight: 650;
+    line-height: 1.38;
+    letter-spacing: 0;
+    text-wrap: balance;
+  }
+
+  /* Three levels: dark title, softer sentence, small grey venue */
+  .about p { margin: .4rem 0 0; color: var(--soft); font-size: max(15px, .92rem); line-height: 1.5; text-wrap: pretty; }
+
+  .details { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem 1.1rem; margin-top: .75rem; font-size: max(14px, .84rem); line-height: 1.55; }
+  .details span { color: var(--quiet); }
+  .details .award { display: flex; align-items: center; gap: .4rem; color: var(--text); }
+  .award svg { flex: none; width: 1.65em; height: 1.65em; fill: none; stroke: var(--accent); stroke-width: 1.65; overflow: visible; stroke-linecap: round; stroke-linejoin: round; }
+  .award .shape { fill: var(--award); stroke: none; }  /* drawn like the theme icons, but gold so awards stand out */
+
+  .links { display: flex; gap: .6rem; }
+  .links a {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 1.65rem;
+    height: 1.65rem;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .links a::after { content: ''; position: absolute; inset: calc(-.3rem - 1.5px); }  /* a larger, invisible area that is easy to tap */
+  .links svg { width: .95rem; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+  .links a:is(:hover, :focus-visible) { background: var(--accent); color: white; }
+  .links a:focus-visible { outline: 2px dashed var(--accent); outline-offset: 3px; }
+
+  /* The word shows above its icon while pointing at it or reaching it by keyboard. */
+  .links .word {
+    position: absolute;
+    bottom: calc(100% + .35rem);
+    left: 50%;
+    z-index: 1;
+    padding: .15rem .55rem;
+    border-radius: .3rem;
+    background: var(--accent);
+    color: white;
+    font-size: 14px;
+    line-height: 1.4;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    visibility: hidden;
+  }
+  .links a:is(:hover, :focus-visible) .word { visibility: visible; }
+
+  .more { margin: 1.75rem 0 0; text-align: center; color: var(--quiet); }
+  .more a { color: var(--link-blue); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+
+  @media (max-width: 860px) {
+    .projects li { grid-template-columns: 11rem minmax(0, 1fr); gap: .75rem 1.5rem; padding: 1.1rem; }
+    .picture { grid-row: span 2; }
+    .about { align-self: end; }
+    .links { grid-column: 2; align-self: start; }
+  }
+
+  /* On phones each picture sits above its text. */
+  @media (max-width: 560px) {
+    .projects li { grid-template-columns: minmax(0, 1fr); }
+    .picture { grid-row: auto; }
+    .links { grid-column: auto; }
+    .links:empty { display: none; }
+  }
+</style>
