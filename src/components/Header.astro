@@ -31,66 +31,6 @@ const projects = Object.entries(themeNames).map(([slug, label]) => ({ label, hre
 </header>
 
 <script>
-  // The circle by the name is one drop of water: it flows along with the pointer, stretches as it moves, and returns to its place.
-  const name = document.querySelector<HTMLElement>('.wordmark')!;
-  const circle = name.querySelector<SVGSVGElement>('.wordmark-circle')!;
-  const drop = circle.querySelector('path')!;
-  const still = drop.getAttribute('d')!;
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const center = { x: 31, y: 64 };
-  const outline = Array.from({ length: 90 }, (_, i) => {
-    const point = drop.getPointAtLength(drop.getTotalLength() * i / 90);
-    return { x: point.x - center.x, y: point.y - center.y };
-  });
-  const goal = { x: 0, y: 0 }, place = { x: 0, y: 0 }, speed = { x: 0, y: 0 };
-  const stretch = { x: 0, y: 0 }, wobble = { x: 0, y: 0 };
-  let last = 0;
-
-  const move = (now: number) => {
-    const step = Math.min((now - last) / 1000, .02);
-    last = now;
-    const pace = Math.max(Math.hypot(speed.x, speed.y), 1);
-    const aim = Math.min(pace / 1100, .5) / pace;
-    for (const axis of ['x', 'y'] as const) {
-      speed[axis] += (85 * (goal[axis] - place[axis]) - 13 * speed[axis]) * step;
-      place[axis] += speed[axis] * step;
-      wobble[axis] += (240 * (speed[axis] * aim - stretch[axis]) - 11 * wobble[axis]) * step;
-      stretch[axis] += wobble[axis] * step;
-    }
-
-    // Longer the way it flows and thinner across, with a round front and a narrower tail, so the amount of water stays the same.
-    const amount = Math.hypot(stretch.x, stretch.y);
-    const [ux, uy] = amount ? [stretch.x / amount, stretch.y / amount] : [1, 0];
-    drop.setAttribute('d', 'M' + outline.map(({ x, y }) => {
-      const along = x * ux + y * uy;
-      const a = along * (1 + amount);
-      const b = (y * ux - x * uy) / (1 + amount) * (1 + amount * along / 75);
-      return `${(center.x + place.x + a * ux - b * uy).toFixed(2)} ${(center.y + place.y + a * uy + b * ux).toFixed(2)}`;
-    }).join('L') + 'Z');
-
-    const resting = Math.hypot(speed.x, speed.y) < 1 && Math.hypot(goal.x - place.x, goal.y - place.y) < .3 && amount < .004;
-    if (!resting) return requestAnimationFrame(move);
-    last = 0;
-    if (!goal.x && !goal.y) drop.setAttribute('d', still);
-  };
-  const flow = () => {
-    if (last || calm.matches) return;
-    last = performance.now();
-    requestAnimationFrame(move);
-  };
-
-  name.addEventListener('pointermove', event => {
-    const box = name.getBoundingClientRect(), home = circle.getBoundingClientRect();
-    const y = Math.max(box.top + box.height * .3, Math.min(box.top + box.height * .75, event.clientY));
-    goal.x = (event.clientX - home.left) / home.width * 100 - center.x;
-    goal.y = (y - home.top) / home.height * 100 - center.y;
-    flow();
-  });
-  name.addEventListener('pointerleave', () => { goal.x = goal.y = 0; flow(); });
-  name.addEventListener('focus', () => {
-    if (name.matches(':focus-visible')) { speed.x -= 900; flow(); }
-  });
-
   // The Projects menu closes with Escape or a click anywhere else.
   const menu = document.querySelector<HTMLDetailsElement>('.projects-menu')!;
   document.addEventListener('click', event => {
