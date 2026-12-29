@@ -1,0 +1,32 @@
+---
+// The title of a card as its link, with a small arrow that hints at the click. The rest of the card is plain text that can be selected and copied.
+interface Props {
+  href: string;
+}
+const { href } = Astro.props;
+
+// The arrow stays with the last word, so it never wraps to a line of its own.
+const title = (await Astro.slots.render('default')).trim();
+const last = title.lastIndexOf(' ') + 1;
+---
+
+<a href={href}><Fragment set:html={title.slice(0, last)} /><span><Fragment set:html={title.slice(last)} /><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" /><path d="M5.6 10H14.2M10.7 6.4L14.3 10L10.7 13.6" /></svg></span></a>
+
+<style>
+  a { text-decoration: none; }
+  span { white-space: nowrap; }
+
+  svg {
+    width: .95em;
+    margin-left: .42em;
+    vertical-align: -.13em;
+    fill: var(--accent);
+  }
+  path {
+    fill: none;
+    stroke: var(--paper-surface);
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>

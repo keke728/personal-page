@@ -8,7 +8,7 @@ const projects = Object.entries(themeNames).map(([slug, label]) => ({ label, hre
 <header>
   <div class="header-inner">
     <a class="wordmark" href={home} aria-label="Keke Wu — Home">
-      Keke Wu<svg class="wordmark-circle" viewBox="0 0 100 100" aria-hidden="true"><path d="M92.3 41.1C94.7 48.8 94 58.2 92.3 66.3C90.5 74.4 86.6 82.5 81.8 89.5C77 96.6 70.6 103.7 63.2 108.6C55.8 113.4 46.2 117.5 37.4 118.8C28.7 120 18.7 118.7 10.6 116.2C2.4 113.6 -5.1 108.8 -11.3 103.5C-17.4 98.2 -23.1 91.6 -26.4 84.3C-29.7 76.9 -32.1 67.8 -31.1 59.5C-30.1 51.3 -25.9 41.9 -20.5 35C-15.1 28.2 -6.4 22.6 1.5 18.5C9.4 14.5 18.3 12.1 26.9 10.7C35.5 9.3 44.8 8.5 53.3 10.1C61.8 11.6 71.5 14.8 78 19.9C84.5 25.1 89.9 33.3 92.3 41.1Z" /></svg>
+      Keke Wu<svg class="wordmark-dot" viewBox="0 0 20 20" aria-hidden="true"><path d="M19.4 12.8C18.6 15.1 16.7 17.1 14.4 18.3C12.2 19.5 9.3 20.2 6.8 19.5C4.3 18.8 1.7 16.7 0.6 14.4C-0.5 12.2 -0.3 9.3 0.5 6.9C1.2 4.5 2.7 2.1 4.9 1C7.1 -0.2 10.2 -0.3 12.7 0.5C15.2 1.2 17.8 3 19 5.2C20.2 7.4 20.2 10.5 19.4 12.8Z" /></svg>
     </a>
 
     <nav aria-label="Main navigation">
@@ -54,8 +54,6 @@ const projects = Object.entries(themeNames).map(([slug, label]) => ({ label, hre
   }
 
   .wordmark {
-    position: relative;
-    isolation: isolate;
     font-family: var(--font-display);
     font-size: 1.55rem;
     font-weight: 700;
@@ -66,14 +64,11 @@ const projects = Object.entries(themeNames).map(([slug, label]) => ({ label, hre
     white-space: nowrap;
   }
 
-  /* A painted, slightly tilted round that joins the two words, a little below the line. */
-  .wordmark-circle {
-    position: absolute;
-    z-index: -1;
-    top: .25em;
-    left: 1.89em;
-    width: .75em;
-    height: .75em;
+  /* The dot after the name: the pale circle behind the portrait, in small. */
+  .wordmark-dot {
+    width: .42em;
+    height: .42em;
+    margin-left: .08em;
     overflow: visible;
     fill: var(--lead);
   }

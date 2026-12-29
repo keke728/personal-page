@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import '../styles/global.css';
 import accessibility from '../assets/research/accessibility-site-navy.webp';
+import CardLink from '../components/CardLink.astro';
 import Header from '../components/Header.astro';
 import Opening from '../components/Opening.astro';
 import ThemeIcon from '../components/ThemeIcon.astro';
@@ -17,16 +18,20 @@ import { themeLink, themeNames } from '../data/theme-names';
     </Opening>
 
     <div class="research-story">
-      <section class="ongoing" aria-labelledby="accessibility">
-        <div class="story">
-          <h2 id="accessibility">Cognitively Accessible Visualizations</h2>
-          <p>Data is everywhere, but not always accessible to everyone. Conventional visualizations often assume a standard set of cognitive abilities, overlooking the diversity of human cognition.</p>
-          <p>Since our initial collaboration with the <a href="https://stateofthestates.ku.edu/">State of the States in IDD</a> in 2018, we have worked alongside people with intellectual and developmental disabilities to explore more inclusive and meaningful ways of engaging with data.</p>
-          <p>Our work has helped establish <a href={themeLink('accessibility')}>cognitive accessibility</a> as a growing area of inquiry in data visualization and continues to reimagine what visualization can be when designed for cognitive diversity.</p>
+      <section class="ongoing paper-card" aria-labelledby="accessibility">
+        <div>
+          <h2 id="accessibility"><CardLink href={themeLink('accessibility')}>Cognitively Accessible Visualizations</CardLink></h2>
+          <div class="story-text">
+            <p>Data is everywhere, but not always accessible to everyone. Conventional visualizations often assume a standard set of cognitive abilities, overlooking the diversity of human cognition.</p>
+            <p>Since our initial collaboration with the <a href="https://stateofthestates.ku.edu/">State of the States in IDD</a> in 2018, we have worked alongside people with intellectual and developmental disabilities to explore more inclusive and meaningful ways of engaging with data.</p>
+            <p>Our work has helped establish <a href={themeLink('accessibility')}>cognitive accessibility</a> as a growing area of inquiry in data visualization and continues to reimagine what visualization can be when designed for cognitive diversity.</p>
+          </div>
         </div>
         <figure class="picture">
-          <Image src={accessibility} widths={[400, 800, 1200]} sizes="(max-width: 820px) 85vw, 36rem"
-            alt="Cognitively Accessible Visualizations. VIS is illustrated with light bulbs and a brain, surrounded by the words empathetic, therapeutic, multi-sensory, and culturally relevant." />
+          <a href={themeLink('accessibility')} tabindex="-1">
+            <Image src={accessibility} widths={[400, 800, 1200]} sizes="(max-width: 820px) 85vw, 36rem"
+              alt="Cognitively Accessible Visualizations. VIS is illustrated with light bulbs and a brain, surrounded by the words empathetic, therapeutic, multi-sensory, and culturally relevant." />
+          </a>
           <figcaption>Since 2018</figcaption>
         </figure>
       </section>
@@ -35,30 +40,30 @@ import { themeLink, themeNames } from '../data/theme-names';
         <h2 id="related-work">Research Themes</h2>
         <div class="theme-sections">
           <section class="theme paper-card" aria-labelledby="theme-accessibility">
-            <ThemeIcon name="accessibility" />
+            <a class="icon" href={themeLink('accessibility')} tabindex="-1" aria-hidden="true"><ThemeIcon name="accessibility" /></a>
             <div>
-              <h3 id="theme-accessibility"><a href={themeLink('accessibility')}>{themeNames.accessibility}</a></h3>
+              <h3 id="theme-accessibility"><CardLink href={themeLink('accessibility')}>{themeNames.accessibility}</CardLink></h3>
               <p>Designing with people with diverse cognitive and affective needs, so more of us can read and tell stories with data.</p>
             </div>
           </section>
           <section class="theme paper-card" aria-labelledby="theme-xr">
-            <ThemeIcon name="reality" />
+            <a class="icon" href={themeLink('xr')} tabindex="-1" aria-hidden="true"><ThemeIcon name="reality" /></a>
             <div>
-              <h3 id="theme-xr"><a href={themeLink('xr')}>{themeNames.xr}</a></h3>
+              <h3 id="theme-xr"><CardLink href={themeLink('xr')}>{themeNames.xr}</CardLink></h3>
               <p>Bringing data into the places and moments that matter to us, through immersive and embodied experiences.</p>
             </div>
           </section>
           <section class="theme paper-card" aria-labelledby="theme-health">
-            <ThemeIcon name="health" />
+            <a class="icon" href={themeLink('affect')} tabindex="-1" aria-hidden="true"><ThemeIcon name="health" /></a>
             <div>
-              <h3 id="theme-health"><a href={themeLink('affect')}>{themeNames.affect}</a></h3>
+              <h3 id="theme-health"><CardLink href={themeLink('affect')}>{themeNames.affect}</CardLink></h3>
               <p>Studying how emotion shapes visualization, and creating expressive, playful data that invites people to reflect.</p>
             </div>
           </section>
           <section class="theme paper-card" aria-labelledby="theme-ai">
-            <ThemeIcon name="intelligence" />
+            <a class="icon" href={themeLink('ai')} tabindex="-1" aria-hidden="true"><ThemeIcon name="intelligence" /></a>
             <div>
-              <h3 id="theme-ai"><a href={themeLink('ai')}>{themeNames.ai}</a></h3>
+              <h3 id="theme-ai"><CardLink href={themeLink('ai')}>{themeNames.ai}</CardLink></h3>
               <p>Exploring how AI might support design, expression, and creativity, and how people can build it more responsibly.</p>
             </div>
           </section>
@@ -82,9 +87,6 @@ import { themeLink, themeNames } from '../data/theme-names';
     align-items: center;
     gap: 2rem;
     padding: var(--inset);
-    border: 1px solid var(--paper-border);
-    border-radius: .4rem;
-    background: var(--paper-surface);
     box-shadow: var(--paper-shadow);
   }
 
@@ -104,6 +106,8 @@ import { themeLink, themeNames } from '../data/theme-names';
     margin: 0;
     width: 100%;
   }
+
+  .picture a { display: block; }
 
   .picture :global(img) {
     display: block;
@@ -127,8 +131,8 @@ import { themeLink, themeNames } from '../data/theme-names';
       grid-template-columns: minmax(548px, 1fr) minmax(0, calc(50% - var(--space) / 2 - var(--inset)));  /* the picture still lines up with the cards below */
       column-gap: 2.5rem;
     }
-    .story { container-type: inline-size; }
-    .story p { font-size: max(15.5px, 2.82cqi); }
+    .story-text { container-type: inline-size; }
+    .story-text p { font-size: max(15.5px, 2.82cqi); }
   }
 
   .related > h2 { text-align: center; }
@@ -152,6 +156,7 @@ import { themeLink, themeNames } from '../data/theme-names';
     padding: var(--inset);
   }
 
+  .icon { align-self: start; }
   .theme p { margin: .4rem 0 0; }
 
   @media (max-width: 820px) {

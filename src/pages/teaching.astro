@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import CardLink from '../components/CardLink.astro';
 import CourseIcon from '../components/CourseIcon.astro';
 import Header from '../components/Header.astro';
 import Opening from '../components/Opening.astro';
@@ -54,7 +55,7 @@ const groups: { name: string; courses: Course[] }[] = [
         title: 'Design Research Methods for Interactive Systems',
         url: 'https://keke728.github.io/INST808/',
         icon: 'question',
-        text: 'Using design as a form of inquiry, from first question to finished study.',
+        text: 'Using design as a form of inquiry, from curiosity to knowledge.',
       },
     ],
   },
@@ -65,8 +66,8 @@ const groups: { name: string; courses: Course[] }[] = [
   <Header />
   <main class="page">
     <Opening title="Teaching">
-      I believe in learning through making, and encourage students to connect ideas with lived experiences,
-      explore new possibilities, and develop their own voices.
+      I believe in learning by doing and thinking through making. I encourage students to connect ideas with
+      everyday experiences, explore new possibilities, and develop their own voices.
     </Opening>
     {groups.map(({ name, courses }) => (
       <section>
@@ -74,9 +75,9 @@ const groups: { name: string; courses: Course[] }[] = [
         <ul class="courses">
           {courses.map(({ code, title, url, icon, text }) => (
             <li class="paper-card">
-              <CourseIcon name={icon} />
+              {url ? <a class="icon" href={url} tabindex="-1" aria-hidden="true"><CourseIcon name={icon} /></a> : <CourseIcon name={icon} />}
               <span class="code">{code}</span>
-              <h3>{url ? <a href={url}>{title}</a> : title}</h3>
+              <h3>{url ? <CardLink href={url}>{title}</CardLink> : title}</h3>
               <p>{text}</p>
             </li>
           ))}
@@ -102,6 +103,11 @@ const groups: { name: string; courses: Course[] }[] = [
   li {
     flex: 0 0 calc((100% - 3rem) / 3);
     padding: 1.75rem 2rem;
+  }
+
+  .icon {
+    display: block;
+    width: fit-content;
   }
 
   .code {

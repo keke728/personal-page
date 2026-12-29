@@ -83,7 +83,7 @@ h2 {
   --gap: 1.75rem;
 }
 
-/* The small cards on Research, Teaching and the theme pages. */
+/* The cards on Research, Teaching and the theme pages. */
 .paper-card {
   position: relative;
   border: 1px solid var(--paper-border);
@@ -91,13 +91,6 @@ h2 {
   background: var(--paper-surface);
   box-shadow: 0 1px 3px #332b200d;
 }
-
-/* Where a card's h3 is a link, the whole card is the link. */
-.paper-card h3 a { text-decoration: underline 1px; text-underline-offset: .2em; }
-.paper-card h3 a::after { content: ''; position: absolute; inset: 0; border-radius: .4rem; }
-.paper-card h3 a:focus-visible { outline: 0; }
-.paper-card h3 a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
-.paper-card:has(h3 a):hover { border-color: var(--lead); background: color-mix(in srgb, var(--lead) 16%, var(--paper-surface)); }
 
 /* The drawn icons: an even line with small gaps over a pale blue copy of the shape. */
 .drawn-icon {
