@@ -30,17 +30,20 @@ const form = 'https://forms.gle/tWovUj6MRvvCNfUXA';
 
   .cards {
     display: grid;
-    grid-template-columns: 1fr 1.06fr;
-    gap: .8rem;
+    grid-template-columns: auto auto;
+    gap: .65rem;
     margin-top: .7rem;
   }
 
   /* Same paper as the theme cards on the Research page. */
   .card {
+    --arrow: 1.5rem;
+    --arrow-inset: .65rem;
+    position: relative;
     display: flex;
     align-items: center;
-    gap: .8rem;
-    padding: .85rem .9rem;
+    gap: .6rem;
+    padding: .85rem calc(var(--arrow) + var(--arrow-inset) + .4rem) .85rem .7rem;
     background: var(--paper-surface);
     border: 1px solid var(--paper-border);
     border-radius: .4rem;
@@ -48,7 +51,7 @@ const form = 'https://forms.gle/tWovUj6MRvvCNfUXA';
   }
 
   .icon { flex: none; }
-  svg { width: 2.6rem; }
+  svg { width: 2.4rem; }
   .pencil { fill: var(--paper-surface); }
 
   strong {
@@ -56,7 +59,7 @@ const form = 'https://forms.gle/tWovUj6MRvvCNfUXA';
     font: 700 1.08rem/1.25 var(--font-display);
     white-space: nowrap;
   }
-  .words span { display: block; margin-top: .2rem; font-size: max(15px, .95rem); line-height: 1.4; }
+  .words span { display: block; margin-top: .2rem; font-size: max(15px, .9rem); line-height: 1.4; }
 
   @media (max-width: 600px) {
     .cards { grid-template-columns: 1fr; }

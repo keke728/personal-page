@@ -1,32 +1,40 @@
 ---
-// The title of a card as its link, with a small arrow that hints at the click. The rest of the card is plain text that can be selected and copied.
+// The title of a card as its link, with an arrow at the right side of the card. The rest of the card is plain text that can be selected and copied.
 interface Props {
   href: string;
 }
 const { href } = Astro.props;
-
-// The arrow stays with the last word, so it never wraps to a line of its own.
-const title = (await Astro.slots.render('default')).trim();
-const last = title.lastIndexOf(' ') + 1;
 ---
 
-<a href={href}><Fragment set:html={title.slice(0, last)} /><span><Fragment set:html={title.slice(last)} /><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" /><path d="M5.6 10H14.2M10.7 6.4L14.3 10L10.7 13.6" /></svg></span></a>
+<a href={href}><slot /><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" /><path d="M5.8 10H14M10.6 6.5L14.1 10L10.6 13.5" /></svg></a>
 
 <style>
   a { text-decoration: none; }
-  span { white-space: nowrap; }
 
+  /* Centered from top to bottom. The card sets --arrow and --arrow-inset, and leaves room for both. */
   svg {
-    width: .95em;
-    margin-left: .42em;
-    vertical-align: -.13em;
+    position: absolute;
+    inset: 0 var(--arrow-inset) 0 auto;
+    width: var(--arrow);
+    height: var(--arrow);
+    margin-block: auto;
     fill: var(--accent);
+    transition: transform .15s ease-out;
   }
   path {
     fill: none;
     stroke: var(--paper-surface);
-    stroke-width: 1.9;
+    stroke-width: 1.7;
     stroke-linecap: round;
     stroke-linejoin: round;
+    transition: transform .25s ease-out;
   }
+
+  /* The arrow glides forward on hover and the circle gives a little on a click, also from the card's picture. */
+  a:is(:hover, :focus-visible) path,
+  :global(:has(> a[tabindex="-1"]:hover, > .picture a:hover)) path { transform: translateX(1.8px); }
+  a:active svg,
+  :global(:has(> a[tabindex="-1"]:active, > .picture a:active)) svg { transform: scale(.86); }
+
+  @media (prefers-reduced-motion: reduce) { svg, path { transition: none; } }
 </style>

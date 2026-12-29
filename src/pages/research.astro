@@ -78,15 +78,18 @@ import { themeLink, themeNames } from '../data/theme-names';
   .research-story {
     --inset: 2rem;
     --space: 1.5rem;
+    --arrow: 2rem;
+    --arrow-inset: 1.15rem;
+    --arrow-room: calc(var(--arrow) + var(--arrow-inset) + .7rem);
     padding-top: 1.75rem;
   }
 
   .ongoing {
     display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
     align-items: center;
     gap: 2rem;
-    padding: var(--inset);
+    padding: var(--inset) var(--arrow-room) var(--inset) var(--inset);
     box-shadow: var(--paper-shadow);
   }
 
@@ -102,7 +105,9 @@ import { themeLink, themeNames } from '../data/theme-names';
     text-wrap: pretty;
   }
 
+  /* On the left, like the icons in the cards below. On phones it follows the text. */
   .picture {
+    order: -1;
     margin: 0;
     width: 100%;
   }
@@ -128,7 +133,7 @@ import { themeLink, themeNames } from '../data/theme-names';
   /* The text grows with its column, so the lines end almost evenly, at the same words in every window. */
   @media (min-width: 1020px) {
     .ongoing {
-      grid-template-columns: minmax(548px, 1fr) minmax(0, calc(50% - var(--space) / 2 - var(--inset)));  /* the picture still lines up with the cards below */
+      grid-template-columns: minmax(0, calc(50% - var(--space) / 2 - var(--inset))) minmax(548px, 1fr);
       column-gap: 2.5rem;
     }
     .story-text { container-type: inline-size; }
@@ -152,17 +157,21 @@ import { themeLink, themeNames } from '../data/theme-names';
   .theme {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    gap: 1.35rem;
-    padding: var(--inset);
+    gap: 1.1rem;
+    padding: var(--inset) var(--arrow-room) var(--inset) var(--inset);
   }
 
   .icon { align-self: start; }
-  .theme p { margin: .4rem 0 0; }
+  .theme p {
+    margin: .4rem 0 0;
+    font-size: .95rem;  /* two even lines beside the arrow */
+  }
 
   @media (max-width: 820px) {
-    .research-story { --inset: 1.25rem; --space: 1rem; }
+    .research-story { --inset: 1.25rem; --space: 1rem; --arrow: 1.75rem; --arrow-inset: .9rem; }
+    .theme p { font-size: 1rem; }
     .ongoing { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
-    .picture { max-width: 29rem; }
+    .picture { order: 0; max-width: 29rem; }
     .theme-sections { grid-template-columns: minmax(0, 1fr); }
     .theme { gap: 1.1rem; }
   }
