@@ -23,7 +23,7 @@ const icons: Record<string, string> = {
 <Layout title={`${theme.name} | Keke Wu`} description={theme.intro}>
   <Header />
   <main class="page">
-    <Opening title={theme.name}>{theme.intro}</Opening>
+    <Opening title={theme.name} />
 
     <ul class="projects">
       {theme.projects.map(({ name, title, short, picture, alt, dark, zoom, venue, award, links }) => (

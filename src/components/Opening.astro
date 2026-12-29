@@ -6,7 +6,7 @@ const { title } = Astro.props;
 
 <div>
   <h1>{title}</h1>
-  <p><slot /></p>
+  {Astro.slots.has('default') && <p><slot /></p>}
 </div>
 
 <style>

@@ -1,30 +1,30 @@
 ---
 // One small drawing per course, in the style of ThemeIcon: an even line with small gaps over a pale blue copy of the shape.
-interface Props { name: 'selfie' | 'sketch' | 'bloom' | 'question' | 'sport' }
+interface Props { name: 'chart' | 'sketch' | 'bloom' | 'question' | 'sport' }
 const { name } = Astro.props;
 
 // A flower that is also a chart: each petal has its own length.
-const petals = [27, 20, 25, 18, 23].map((length, i) => ({
-  turn: `translate(32 33) rotate(${i * 72})`,
-  shape: `M0 -6C-10 -11 -9 ${-length} 0 ${-length}C9 ${-length} 10 -11 0 -6Z`,
-  line: `M-3.2 -9.5C-9 -14 -8 ${-length} 0 ${-length}C8 ${-length} 9 -14 3.2 -9.5`,
+const petals = [30, 22, 28, 20, 26].map((length, i) => ({
+  turn: `translate(31 34) rotate(${i * 72})`,
+  shape: `M0 -6C-11 -11 -10 ${-length} 0 ${-length}C10 ${-length} 11 -11 0 -6Z`,
+  line: `M-3.6 -9.5C-10 -14 -9 ${-length} 0 ${-length}C9 ${-length} 10 -14 3.6 -9.5`,
 }));
 
 const icons = {
-  // A selfie made of data: a head above three bars, inside a camera frame.
-  selfie: {
-    shape: 'M14 7H50C54 7 57 10 57 14V50C57 54 54 57 50 57H14C10 57 7 54 7 50V14C7 10 10 7 14 7Z',
-    line: 'M20 7H14C10 7 7 10 7 14V20M44 7H50C54 7 57 10 57 14V20M57 44V50C57 54 54 57 50 57H44M20 57H14C10 57 7 54 7 50V44M36.5 15.8A7 7 0 1 1 29 15.2M21 46V39M32 46V34M43 46V41',
+  // A simple bar chart.
+  chart: {
+    shape: 'M3 55V41C3 38.5 4.5 37 7 37H14C16.5 37 18 38.5 18 41V55ZM24 55V20C24 17.5 25.5 16 28 16H35C37.5 16 39 17.5 39 20V55ZM45 55V31C45 28.5 46.5 27 49 27H56C58.5 27 60 28.5 60 31V55Z',
+    line: 'M3 55V41C3 38.5 4.5 37 7 37H14C16.5 37 18 38.5 18 41V55M24 55V20C24 17.5 25.5 16 28 16H35C37.5 16 39 17.5 39 20V55M45 55V31C45 28.5 46.5 27 49 27H56C58.5 27 60 28.5 60 31V55',
   },
   // A pencil and the loose line it leaves.
   sketch: {
-    shape: 'M24 32L46 10C48.5 7.500 51.500 7.500 54 10C56.500 12.500 56.500 15.500 54 18L32 40L21 43Z',
-    line: 'M29 27L46 10C48.500 7.500 51.500 7.500 54 10C56.500 12.500 56.500 15.500 54 18L32 40L21 43L24 32M41 15L49 23M12 41C3 46 7 53 15 51C23 49 27 50 25 54C23.500 58 31 58 36 54.500M43 53.500C47 51.500 51 51.500 55 53',
+    shape: 'M22.5 30.5L44.5 8.5C47.3 5.7 51.6 5.7 54.5 8.5C57.3 11.3 57.3 15.7 54.5 18.5L32.5 40.5L18.5 44.5Z',
+    line: 'M28.5 24.5L44.5 8.5C47.3 5.7 51.6 5.7 54.5 8.5C57.3 11.3 57.3 15.7 54.5 18.5L32.5 40.5L18.5 44.5L22.5 30.5M39 14L49 24M10.5 42C2.5 47 6 54 14 52C22 50 26 51 24.5 54.5C23 59 31 59 36 55.5M43.5 54.5C47.5 52.5 52 52.5 57 54',
   },
   // A ball whose bounces rise like the points of a chart.
   sport: {
-    shape: 'M39 16A9 9 0 0 0 57 16A9 9 0 0 0 39 16Z',
-    line: 'M51 7.400A9 9 0 1 1 44.500 8.300M6 44C8 36 13 36 15.500 45M20 45C22.500 28 30 27 33.500 45M38 45C38.500 39 40 34 42.500 30M6 56H36M44 56H58',
+    shape: 'M34 18A12 12 0 0 0 58 18A12 12 0 0 0 34 18ZM5 50C7.5 39 13.5 39 16.5 50ZM19.5 50C22.5 31 31 30 35 50Z',
+    line: 'M50.5 7A12 12 0 1 1 41.5 7M5 49C7.5 39 13 39 16 49M20.5 49C23 33 31 32 34.5 49M39 49C39.3 44 40.3 40 42 36.5M5 58H36M45 58H58',
   },
   // A question under a magnifying glass.
   question: {
@@ -45,7 +45,7 @@ const icon = name === 'bloom' ? undefined : icons[name];
     <Fragment>
       <g class="shape" transform="translate(4 3.5)">{petals.map(({ turn, shape }) => <path transform={turn} d={shape} />)}</g>
       {petals.map(({ turn, line }) => <path transform={turn} d={line} />)}
-      <path d="M32 33V33.100" stroke-width="7" />
+      <path d="M31 34V34.1" stroke-width="7" />
     </Fragment>
   )}
 </svg>

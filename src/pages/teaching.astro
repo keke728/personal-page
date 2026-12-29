@@ -9,7 +9,7 @@ interface Course {
   code: string;  // the course number and the term
   title: string;
   url?: string;  // an upcoming course has no website yet
-  icon: 'selfie' | 'sketch' | 'bloom' | 'question' | 'sport';
+  icon: 'chart' | 'sketch' | 'bloom' | 'question' | 'sport';
   text: string;  // a short recap of the course and the thinking behind it
 }
 
@@ -21,8 +21,8 @@ const groups: { name: string; courses: Course[] }[] = [
         code: 'INST 462, Spring 2026',
         title: 'Introduction to Data Visualization',
         url: 'https://keke728.github.io/INST462/',
-        icon: 'selfie',
-        text: 'Turning raw data into narratives that are accessible, impactful, and emotionally resonant.',
+        icon: 'chart',
+        text: 'Turning raw data into accessible, impactful and resonant visuals.',
       },
       {
         code: 'INST 760, Fall 2026',
@@ -65,8 +65,8 @@ const groups: { name: string; courses: Course[] }[] = [
   <Header />
   <main class="page">
     <Opening title="Teaching">
-      Across data visualization, design, and design research, my courses invite students to ask questions,
-      share unfinished ideas, and take creative risks.
+      I believe in learning through making, and encourage students to connect ideas with lived experiences,
+      explore new possibilities, and develop their own voices.
     </Opening>
     {groups.map(({ name, courses }) => (
       <section>

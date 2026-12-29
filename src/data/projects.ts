@@ -220,7 +220,7 @@ export const projects = {
 export interface Theme {
   slug: ThemeSlug;    // the page's address
   name: string;
-  intro: string;      // a sentence from the Research page
+  intro: string;      // not on the page, only the summary for search engines and link previews
   projects: Project[]; // current work first
 }
 
@@ -240,13 +240,13 @@ export const themes: Theme[] = [
   {
     slug: 'affect',
     name: themeNames.affect,
-    intro: 'Our work explores expressive and playful ways to engage with data, from characters and companions that help people reflect on their feelings to how designers bring emotion into visualization.',
+    intro: 'Our work explores expressive and playful ways to engage with data, from characters and companions designed to help people reflect on their feelings to how designers bring emotion into visualization.',
     projects: [projects.characters, projects.feel, projects.ivy, projects.hap],
   },
   {
     slug: 'ai',
     name: themeNames.ai,
-    intro: 'Through human-centered visual design, we aim to advance more inclusive, responsible, and value-driven uses of AI.',
+    intro: 'Our work looks at AI from two sides: how it can learn from designers to support creative work, and how the people who build it can do so more responsibly.',
     projects: [projects.behavior, projects.color],
   },
 ];
