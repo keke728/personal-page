@@ -26,14 +26,17 @@ const icons: Record<string, string> = {
     <Opening title={theme.name} />
 
     <ul class="projects">
-      {theme.projects.map(({ name, title, short, picture, alt, dark, zoom, venue, award, links }) => (
+      {theme.projects.map(({ name, title, authors, text, picture, alt, dark, zoom, venue, award, links }) => (
         <li class="paper-card">
           <div class:list={['picture', { dark }]}>
             <Image src={picture} alt={alt} widths={[320, 640, 960]} sizes="(max-width: 560px) 90vw, 17rem" style={zoom && `transform: ${zoom}`} />
           </div>
           <div class="about">
             <h2>{name}{title && (/^[a-z]/.test(title) ? ' ' : ': ') + title}</h2>
-            <p>{short}</p>
+            {authors && (
+              <p class="authors">{authors.split(', ').map((author, i) => <>{i > 0 && ', '}<span class:list={{ me: author === 'K. Wu' }}>{author.replaceAll(' ', '\u00a0')}</span></>)}</p>
+            )}
+            <p>{text}</p>
             <div class="details">
               {venue && <span>{venue}</span>}
               {award && (
@@ -99,6 +102,16 @@ const icons: Record<string, string> = {
   /* Three levels: dark title, softer sentence, small grey venue */
   .about p { margin: .4rem 0 0; color: var(--soft); font-size: max(15px, .92rem); line-height: 1.5; text-wrap: pretty; }
 
+  .about .authors { margin-top: .25rem; color: var(--quiet); font-size: max(14px, .84rem); }
+  /* Keke's own name, with the pale blue stroke of the landing page intro */
+  .authors .me {
+    padding: .025em .12em;
+    color: var(--text);
+    font-weight: 650;
+    background: linear-gradient(var(--lead), var(--lead)) 0 95% / 100% .42em no-repeat;
+    border-radius: .12em;
+  }
+
   .details { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem 1.1rem; margin-top: .75rem; font-size: max(14px, .84rem); line-height: 1.55; }
   .details span { color: var(--quiet); }
   .details .award { display: flex; align-items: center; gap: .4rem; color: var(--text); }
@@ -148,6 +161,8 @@ const icons: Record<string, string> = {
     .picture { grid-row: span 2; }
     .about { align-self: end; }
     .links { grid-column: 2; align-self: start; }
+    .about p { font-size: 1.03rem; }
+    .about .authors, .details { font-size: .95rem; }
   }
 
   /* On phones each picture sits above its text. */

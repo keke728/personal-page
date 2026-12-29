@@ -105,7 +105,7 @@ import { themeLink, themeNames } from '../data/theme-names';
     text-wrap: pretty;
   }
 
-  /* On the left, like the icons in the cards below. On phones it follows the text. */
+  /* On the left, like the icons in the cards below. On phones it sits above the text. */
   .picture {
     order: -1;
     margin: 0;
@@ -168,10 +168,12 @@ import { themeLink, themeNames } from '../data/theme-names';
   }
 
   @media (max-width: 820px) {
-    .research-story { --inset: 1.25rem; --space: 1rem; --arrow: 1.75rem; --arrow-inset: .9rem; }
-    .theme p { font-size: 1rem; }
-    .ongoing { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
-    .picture { order: 0; max-width: 29rem; }
+    .research-story { --inset: 1.25rem; --space: 1rem; --arrow: 1.75rem; --arrow-inset: 0rem; --arrow-room: var(--inset); padding-top: .5rem; }
+    /* The arrow sits beside the title, so the text can use the full width. */
+    .ongoing h2, h3 { position: relative; padding-right: calc(var(--arrow) + .5rem); }
+    .story-text, .theme p { font-size: 1.05rem; }
+    .ongoing { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+    .picture { max-width: 29rem; margin-inline: auto; }
     .theme-sections { grid-template-columns: minmax(0, 1fr); }
     .theme { gap: 1.1rem; }
   }

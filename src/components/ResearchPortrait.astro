@@ -181,24 +181,13 @@ const crop = `${paper}M-20 -20H120V62H-20Z`;
   .profile:is(:hover, :focus-visible) { background: var(--accent); border-color: var(--accent); color: white; }
   .profile:focus-visible { outline: 2px dashed var(--accent); outline-offset: 3px; }
 
+  /* On phones the same picture, smaller, opens the page. */
   @media (max-width: 860px) {
-    .portrait { justify-self: center; width: 100%; max-width: 430px; margin: .75rem 0 0; }
-  }
-
-  /* On phones the topics sit under the photo, two by two. */
-  @media (max-width: 520px) {
-    .scene {
-      aspect-ratio: auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem 1.25rem;
-      align-items: end;
-      justify-items: center;
-    }
-    .portrait { margin-top: 0; }
-    .figure { position: relative; inset: auto; grid-column: 1 / -1; width: 64%; justify-self: center; }
-    .topic { position: static; width: auto; }
-    .topic svg { width: calc(var(--wide) * 1.35); margin-left: 0; }
-    .links { margin-top: 2rem; }
+    .portrait { order: -1; justify-self: center; width: 100%; max-width: 25rem; margin: .5rem 0 0; }
+    .accessibility { left: 0; }
+    .visualization { left: 72.5cqw; }
+    .topic svg { margin-bottom: .35rem; }
+    .topic strong { font-size: clamp(.875rem, 4.5cqw, 1.15rem); }
+    .links { margin-top: 1rem; }
   }
 </style>

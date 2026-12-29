@@ -105,5 +105,6 @@ h2 {
 .drawn-icon .shape { fill: var(--lead); stroke: none; }
 
 @media (max-width: 860px) {
-  :root { --body: 1.05rem; }
+  :root { --body: 1.125rem; }
+  .page { padding-top: 1rem; }
 }

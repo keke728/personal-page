@@ -176,12 +176,24 @@ const projects = Object.entries(themeNames).map(([slug, label]) => ({ label, hre
       flex-direction: column;
       gap: 14px;
       min-height: auto;
+      padding-bottom: 14px;
     }
 
+    /* All five on one line, from edge to edge */
     nav {
       position: relative;
-      gap: 10px clamp(8px, 13vw - 31px, 20px);
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      gap: 0;
+      width: 100%;
+      max-width: 24rem;
+      font-size: clamp(12.5px, 4vw, 15.5px);
     }
+
+    /* A larger, invisible area that is easy to tap */
+    nav > a, summary { position: relative; }
+    nav > a::before, summary::before { content: ''; position: absolute; inset: -.5rem -.3rem; }
+    li a { padding-block: 10px; font-size: 1rem; }
 
     .projects-menu {
       position: static;
