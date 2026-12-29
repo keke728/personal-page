@@ -26,10 +26,10 @@ import ResearchPortrait from './ResearchPortrait.astro';
       Maryland, College Park, affiliated with <a href="https://hcil.umd.edu/">HCIL</a>, <a href="https://aim.umd.edu/">AIM</a>, <a href="https://mida.umd.edu/">MIDA</a>, and <a href="https://www.cs.umd.edu/people/kekewu">Computer Science</a>.
     </p>
     <p>
-      I direct the <a class="lab" href="https://www.lived-data.org/">Lived Data Collective</a>, where we explore how visualization can <strong class="vision">augment human capabilities and enrich human experiences</strong>.
+      I direct the <a class="lab" href="https://www.lived-data.org/">Lived Data Collective</a>, where we design and study visualizations that <mark>bridge data and lived experience</mark>. Our research explores cognitive accessibility, immersive experiences, and affective engagement with data.
     </p>
     <p>
-      With a background in computer science, cinematic arts, and creative technology &amp;&nbsp;design, I bring together computing, storytelling, and <span class="closing">aesthetics to <mark>bridge data and lived experience</mark>.</span>
+      With a background in computer science, cinematic arts, and creative technology &amp;&nbsp;design, I bring together computing, storytelling, and aesthetics to <mark>make data accessible, expressive, and meaningful</mark> in people’s lives.
     </p>
     <Recruiting />
   </div>
@@ -97,8 +97,8 @@ import ResearchPortrait from './ResearchPortrait.astro';
   /* Keep the appointment close to the opening headline. */
   .lead + p { margin-top: clamp(.9rem, 2.6vh, 1.4rem); }
 
-  /* A marker stroke in the pale blue of the circle, low at the foot of the letters in both phrases, including wrapped lines. */
-  mark, .vision {
+  /* A marker stroke in the pale blue of the circle, low at the foot of the letters, including wrapped lines. */
+  mark {
     color: inherit;
     font-weight: 750;
     padding: .025em .09em;
@@ -106,11 +106,6 @@ import ResearchPortrait from './ResearchPortrait.astro';
     border-radius: .12em;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
-  }
-
-  /* Beside the photo, the closing words stay together. */
-  @media (min-width: 1101px) {
-    .closing { white-space: nowrap; }
   }
 
   .lab { color: var(--link-blue); }
