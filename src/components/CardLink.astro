@@ -6,7 +6,7 @@ interface Props {
 const { href } = Astro.props;
 ---
 
-<a href={href}><slot /><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" /><path d="M5.8 10H14M10.6 6.5L14.1 10L10.6 13.5" /></svg></a>
+<a class="card-link" href={href}><slot /><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" /><path d="M5.8 10H14M10.6 6.5L14.1 10L10.6 13.5" /></svg></a>
 
 <style>
   a { text-decoration: none; }
@@ -18,6 +18,7 @@ const { href } = Astro.props;
     width: var(--arrow);
     height: var(--arrow);
     margin-block: auto;
+    overflow: visible;
     fill: var(--accent);
     transition: transform .15s ease-out;
   }
@@ -30,11 +31,45 @@ const { href } = Astro.props;
     transition: transform .25s ease-out;
   }
 
-  /* The arrow glides forward on hover and the circle gives a little on a click, also from the card's picture. */
-  a:is(:hover, :focus-visible) path,
-  :global(:has(> a[tabindex="-1"]:hover, > .picture a:hover)) path { transform: translateX(1.8px); }
+  /* The arrow glides forward only with the pointer on it. The circle gives a little on a click, also from the card's picture. */
+  svg:hover path { transform: translateX(1.8px); }
   a:active svg,
   :global(:has(> a[tabindex="-1"]:active, > .picture a:active)) svg { transform: scale(.86); }
+
+  /* The card lifts a little with the pointer anywhere on it, and stays up during a press, so text holds still while it is selected.
+     The card is its own layer and the added shadow fades in on top, so both move in step and the text stays sharp. */
+  :global(:is(.card, .paper-card):has(.card-link)) {
+    will-change: translate;
+    transition: translate .24s cubic-bezier(.3, .2, .3, 1);
+  }
+  :global(:is(.card, .paper-card):has(.card-link)::before) {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    box-shadow: 0 4px 14px #332b200d;
+    opacity: 0;
+    will-change: opacity;
+    pointer-events: none;
+    transition: opacity .24s cubic-bezier(.3, .2, .3, 1);
+  }
+
+  /* Keeps the pointer on the card at its lower edge, which has just moved up. */
+  :global(:is(.card, .paper-card):has(.card-link)::after) {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 3px;
+    pointer-events: none;
+  }
+  @media (hover: hover) {
+    :global(:is(.card, .paper-card):has(.card-link):is(:hover, :active)::before) { opacity: 1; }
+    :global(:is(.card, .paper-card):has(.card-link):hover::after) { pointer-events: auto; }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :global(:is(.card, .paper-card):has(.card-link):is(:hover, :active)) { translate: 0 -2px; }
+  }
 
   @media (prefers-reduced-motion: reduce) { svg, path { transition: none; } }
 </style>
