@@ -43,28 +43,28 @@ import { themeLink, themeNames } from '../data/theme-names';
             <a class="icon" href={themeLink('accessibility')} tabindex="-1" aria-hidden="true"><ThemeIcon name="accessibility" /></a>
             <div>
               <h3 id="theme-accessibility"><CardLink href={themeLink('accessibility')}>{themeNames.accessibility}</CardLink></h3>
-              <p>Designing with people with diverse cognitive and affective needs, so more of us can use and find meaning in data.</p>
+              <p>Designing with people with diverse cognitive abilities and needs, so more of us can use and find meaning in data.</p>
             </div>
           </section>
           <section class="theme paper-card lift" aria-labelledby="theme-xr">
             <a class="icon" href={themeLink('xr')} tabindex="-1" aria-hidden="true"><ThemeIcon name="reality" /></a>
             <div>
               <h3 id="theme-xr"><CardLink href={themeLink('xr')}>{themeNames.xr}</CardLink></h3>
-              <p>Bringing data into the places and moments that matter to us, through immersive and embodied experiences.</p>
+              <p>Reimagining how we engage with data through immersive, embodied, and situated interactions.</p>
             </div>
           </section>
           <section class="theme paper-card lift" aria-labelledby="theme-health">
             <a class="icon" href={themeLink('affect')} tabindex="-1" aria-hidden="true"><ThemeIcon name="health" /></a>
             <div>
               <h3 id="theme-health"><CardLink href={themeLink('affect')}>{themeNames.affect}</CardLink></h3>
-              <p>Studying how emotion shapes visualization, and creating expressive, playful data that invites people to reflect.</p>
+              <p>Helping people express, understand, and make meaning of their affective experiences through data.</p>
             </div>
           </section>
           <section class="theme paper-card lift" aria-labelledby="theme-ai">
             <a class="icon" href={themeLink('ai')} tabindex="-1" aria-hidden="true"><ThemeIcon name="intelligence" /></a>
             <div>
               <h3 id="theme-ai"><CardLink href={themeLink('ai')}>{themeNames.ai}</CardLink></h3>
-              <p>Exploring how AI can support design, expression, and understanding while being developed responsibly.</p>
+              <p>Exploring how AI can augment human creativity, reasoning, and agency through thoughtful and responsible design.</p>
             </div>
           </section>
         </div>
@@ -166,12 +166,15 @@ import { themeLink, themeNames } from '../data/theme-names';
     font-size: .95rem;
   }
 
-  /* The text grows with its column, so every description is two lines. Below this width the titles line up at the top. */
+  /* Titles line up at the top, and all four cards are as tall as the one with the longest text. */
+  .theme > div { align-self: start; }
+  @media (min-width: 821px) { .theme-sections { grid-auto-rows: 1fr; } }
+
+  /* The text grows with its column, so its lines break at the same words. */
   @media (min-width: 1400px) {
     .theme > div { container-type: inline-size; }
     .theme p { font-size: 3.6cqi; }
   }
-  @media (max-width: 1399px) { .theme > div { align-self: start; } }
 
   @media (max-width: 820px) {
     .research-story { --inset: 1.25rem; --space: 1rem; --arrow: 1.75rem; --arrow-inset: 0rem; --arrow-room: var(--inset); padding-top: .5rem; }

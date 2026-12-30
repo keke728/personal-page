@@ -2,7 +2,7 @@
 export const themeNames = {
   accessibility: 'Data Accessibility',
   xr: 'Immersive Visualization',
-  affect: 'Affective Visualization',
+  affect: 'Affective Analytics',
   ai: 'Human-Centered AI',
 };
 
