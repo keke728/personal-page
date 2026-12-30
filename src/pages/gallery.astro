@@ -28,10 +28,12 @@ import Layout from '../layouts/Layout.astro';
 </Layout>
 
 <style>
+  /* Narrower than the other pages, so the pictures stay modest. Food Art, Animation and the albums share these edges. */
   main {
+    --gutter: max(20px, 5vw, (100vw - 58rem) / 2);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 4.5rem;
+    gap: 4rem;
     padding: clamp(1.5rem, 4vh, 2.5rem) 0 8rem;
   }
 
@@ -41,7 +43,7 @@ import Layout from '../layouts/Layout.astro';
     padding: 0 var(--gutter);
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2.5rem;
+    gap: 2rem;
   }
 
   @media (max-width: 860px) {

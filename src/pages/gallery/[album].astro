@@ -1,0 +1,78 @@
+---
+// One page per photo album, such as /gallery/mountains/.
+import '../../styles/global.css';
+import GalleryPicture from '../../components/GalleryPicture.astro';
+import Header from '../../components/Header.astro';
+import Opening from '../../components/Opening.astro';
+import Viewer from '../../components/Viewer.astro';
+import { albums, photos } from '../../data/gallery';
+import Layout from '../../layouts/Layout.astro';
+
+export const getStaticPaths = () => albums.map((album, index) => ({
+  params: { album: album.slug },
+  props: { album, next: albums[(index + 1) % albums.length] },
+}));
+
+interface Props { album: (typeof albums)[number]; next: (typeof albums)[number] }
+const { album, next } = Astro.props;
+const gallery = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}gallery/`;
+---
+
+<Layout title={`${album.name} | Keke Wu`} description={`${album.name}: photographs by Keke Wu`}>
+  <Header />
+  <main class="page">
+    <Opening title={album.name} />
+    <div class="wall">
+      <ul data-set>
+        {photos.filter(photo => photo.album === album.slug).map((photo, index) => (
+          <li class:list={{ tall: photo.tall }}>
+            <GalleryPicture file={photo.file} alt={photo.alt} loading={index < 6 ? 'eager' : 'lazy'}
+              widths={[320, 480, 720, 960]} sizes="(max-width: 860px) 46vw, 30rem" />
+          </li>
+        ))}
+      </ul>
+    </div>
+    <nav aria-label="Albums">
+      <a href={gallery}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4.500M10.500 5.500L4 12L10.500 18.500" /></svg>Gallery
+      </a>
+      <a href={`${gallery}${next.slug}/`}>
+        {next.name}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H19.500M13.500 5.500L20 12L13.500 18.500" /></svg>
+      </a>
+    </nav>
+  </main>
+  <Viewer />
+</Layout>
+
+<style>
+  .wall { container-type: inline-size; margin-top: 2rem; }
+
+  /* Every row is as high as a landscape photo, even where only portrait photos meet. */
+  ul {
+    --columns: 3;
+    --space: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    grid-auto-rows: calc((100cqi - (var(--columns) - 1) * var(--space)) / var(--columns) * 9 / 16);
+    grid-auto-flow: dense;
+    gap: var(--space);
+  }
+
+  li :global(.picture) { height: 100%; }
+
+  /* A portrait photo is almost exactly as tall as three landscape ones. */
+  .tall { grid-row: span 3; }
+
+  nav { display: flex; justify-content: space-between; gap: 1.5rem; margin-top: 3rem; font-weight: 650; }
+  nav a { display: flex; align-items: center; gap: .5rem; padding-block: .5rem; text-decoration: none; }
+  svg { flex: none; width: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+  @media (max-width: 860px) {
+    .wall, nav { max-width: 600px; margin-inline: auto; }
+    .wall { margin-top: 1.25rem; }
+    ul { --columns: 2; --space: .6rem; }
+  }
+</style>
