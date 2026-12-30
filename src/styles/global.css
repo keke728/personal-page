@@ -32,6 +32,9 @@
   --lead: #C9D9EA;          /* the one pale blue: icon shapes, the circle behind the photo, the circle behind the name, controls */
   --link-blue: #005EB8;     /* text links */
   --award: #F6C84E;         /* the trophy */
+  /* The two speeds of every hover and click: --glide for what moves, --quick for color, the menu line and a press. */
+  --glide: .24s cubic-bezier(.3, .2, .3, 1);
+  --quick: .15s ease-out;
   --gutter: max(20px, 5vw, (100vw - 74rem) / 2);  /* shared left and right edges; spare width goes outside */
   --font-primary: 'Karla', Arial, sans-serif;
   --font-display: 'Gabarito', 'Karla', Arial, sans-serif;
@@ -90,6 +93,50 @@ h2 {
   border-radius: .4rem;
   background: var(--paper-surface);
   box-shadow: 0 1px 3px #332b200d;
+}
+
+/* Every card that lifts, on all pages. It rises a little with the pointer anywhere on it, and stays up during a press,
+   so text holds still while it is selected. The card is its own layer and the added shadow fades in behind it,
+   so both move in step and the text stays sharp. */
+.lift {
+  position: relative;
+  will-change: translate;
+  transition: translate var(--glide);
+}
+.lift::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 4px 14px #332b200d;
+  opacity: 0;
+  will-change: opacity;
+  pointer-events: none;
+  transition: opacity var(--glide);
+}
+/* Keeps the pointer on the card at its lower edge, which has just moved up. */
+.lift::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 3px;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .lift:is(:hover, :active)::before { opacity: 1; }
+  .lift:hover::after { pointer-events: auto; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lift:is(:hover, :active) { translate: 0 -2px; }
+}
+
+/* Every round button: the color fades, and the circle gives a little on a click, like the arrows on the cards. */
+.round-button { transition: color var(--quick), background-color var(--quick), border-color var(--quick), scale var(--quick); }
+.round-button:active { scale: .86; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --glide: 0s; --quick: 0s; }
 }
 
 /* The drawn icons: an even line with small gaps over a pale blue copy of the shape. */

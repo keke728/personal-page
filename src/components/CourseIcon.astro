@@ -11,20 +11,21 @@ const petals = [30, 22, 28, 20, 26].map((length, i) => ({
 }));
 
 const icons = {
-  // A simple bar chart.
+  // A pie chart with one piece pulled out.
   chart: {
-    shape: 'M3 55V41C3 38.5 4.5 37 7 37H14C16.5 37 18 38.5 18 41V55ZM24 55V20C24 17.5 25.5 16 28 16H35C37.5 16 39 17.5 39 20V55ZM45 55V31C45 28.5 46.5 27 49 27H56C58.5 27 60 28.5 60 31V55Z',
-    line: 'M3 55V41C3 38.5 4.5 37 7 37H14C16.5 37 18 38.5 18 41V55M24 55V20C24 17.5 25.5 16 28 16H35C37.5 16 39 17.5 39 20V55M45 55V31C45 28.5 46.5 27 49 27H56C58.5 27 60 28.5 60 31V55',
+    shape: 'M29 35V13A22 22 0 1 0 51 35ZM36 28V6A22 22 0 0 1 58 28Z',
+    line: 'M12.6 49.7A22 22 0 0 1 29 13V35H51A22 22 0 0 1 18 54M36 28V6A22 22 0 0 1 58 28Z',
   },
   // A pencil and the loose line it leaves.
   sketch: {
     shape: 'M22.5 30.5L44.5 8.5C47.3 5.7 51.6 5.7 54.5 8.5C57.3 11.3 57.3 15.7 54.5 18.5L32.5 40.5L18.5 44.5Z',
     line: 'M28.5 24.5L44.5 8.5C47.3 5.7 51.6 5.7 54.5 8.5C57.3 11.3 57.3 15.7 54.5 18.5L32.5 40.5L18.5 44.5L22.5 30.5M39 14L49 24M10.5 42C2.5 47 6 54 14 52C22 50 26 51 24.5 54.5C23 59 31 59 36 55.5M43.5 54.5C47.5 52.5 52 52.5 57 54',
   },
-  // A ball whose bounces rise like the points of a chart.
+  // A bouncing ball that is also a small pie chart.
   sport: {
-    shape: 'M34 18A12 12 0 0 0 58 18A12 12 0 0 0 34 18ZM5 50C7.5 39 13.5 39 16.5 50ZM19.5 50C22.5 31 31 30 35 50Z',
-    line: 'M50.5 7A12 12 0 1 1 41.5 7M5 49C7.5 39 13 39 16 49M20.5 49C23 33 31 32 34.5 49M39 49C39.3 44 40.3 40 42 36.5M5 58H36M45 58H58',
+    shape: 'M33 17A13 13 0 0 0 59 17A13 13 0 0 0 33 17ZM5 50C7.5 39 13.5 39 16.5 50ZM19.5 50C22.5 31 31 30 35 50Z',
+    line: 'M35 23.9A13 13 0 1 1 39.5 28.3M5 49C7.5 39 13 39 16 49M20.5 49C23 33 31 32 34.5 49M39 49C39.3 44 40.3 40 42 36.5M5 58H36M45 58H58',
+    piece: 'M46 17V4A13 13 0 0 1 59 17Z',
   },
   // A question under a magnifying glass.
   question: {
@@ -40,6 +41,7 @@ const icon = name === 'bloom' ? undefined : icons[name];
     <Fragment>
       <path class="shape" transform="translate(4 3.5)" d={icon.shape} />
       <path d={icon.line} />
+      {'piece' in icon && <path class="piece" d={icon.piece} />}
     </Fragment>
   ) : (
     <Fragment>
@@ -52,4 +54,5 @@ const icon = name === 'bloom' ? undefined : icons[name];
 
 <style>
   svg { width: 3.4rem; }
+  .piece { fill: var(--accent); }
 </style>

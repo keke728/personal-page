@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import CardLink from '../components/CardLink.astro';
 import CourseIcon from '../components/CourseIcon.astro';
 import Header from '../components/Header.astro';
 import Opening from '../components/Opening.astro';
@@ -74,10 +73,12 @@ const groups: { name: string; courses: Course[] }[] = [
         <h2>{name}</h2>
         <ul class="courses">
           {courses.map(({ code, title, url, icon, text }) => (
-            <li class="paper-card">
-              {url ? <a class="icon" href={url} tabindex="-1" aria-hidden="true"><CourseIcon name={icon} /></a> : <CourseIcon name={icon} />}
-              <span class="code">{code}</span>
-              <h3>{url ? <CardLink href={url}>{title}</CardLink> : title}</h3>
+            <li class="paper-card lift">
+              <CourseIcon name={icon} />
+              <div>
+                <span class="code"><b>{code.split(', ')[0]}</b>{' '}{code.split(', ')[1]}</span>
+                <h3>{url ? <a href={url}>{title}</a> : title}</h3>
+              </div>
               <p>{text}</p>
             </li>
           ))}
@@ -92,58 +93,87 @@ const groups: { name: string; courses: Course[] }[] = [
 
   /* Read across for a subject and down for a term: each column is one semester, in order. */
   .courses {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
     margin: 1.25rem 0 0;
     padding: 0;
     list-style: none;
   }
 
+  /* The icon beside the title, with the description below. Descriptions start level across a row. */
   li {
-    --arrow: 2rem;
-    --arrow-inset: 1.15rem;
-    flex: 0 0 calc((100% - 3rem) / 3);
-    --inset: 1.75rem;
-    --arrow-room: calc(var(--arrow) + var(--arrow-inset) + .5rem);
-    padding: 1.5rem var(--arrow-room) 1.5rem var(--inset);
+    --icon: 3rem;
+    display: grid;
+    grid-row: span 2;
+    grid-template: subgrid / var(--icon) minmax(0, 1fr);
+    align-items: center;
+    gap: .8rem 1rem;
+    padding: 1.25rem 1.35rem;
+    border: 0;
+    border-radius: 0;
+    background: #e7e7e5;
+    box-shadow: 0 1px 2px #1828411f, 0 4px 12px #18284114;
   }
+  li :global(.drawn-icon) { width: 100%; }
 
-  .icon {
-    display: block;
-    width: fit-content;
+  /* A course without a site yet has no blue or navy, until it gets its link. */
+  li:not(:has(a)) {
+    --accent: #595D64;
+    --text: #595D64;
+    --lead: #d8d8d6;
+    color: var(--text);
   }
+  li:not(:has(a)) h3 { color: inherit; }
+
+  /* The title's link covers the whole card. */
+  a { text-decoration: none; }
+  a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  a:focus-visible { outline: none; }
+  a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
 
   .code {
     display: block;
-    margin-top: .85rem;
-    color: var(--quiet);
     font-size: max(14px, .9rem);
   }
 
+  .code b {
+    margin-right: .3rem;
+    padding: .1rem .4rem;
+    background: var(--accent);
+    color: var(--paper-surface);
+    font-weight: 600;
+  }
+
   h3 {
-    margin: .15rem 0 0;
-    font: 700 1.2rem/1.25 var(--font-display);
+    margin: .3rem 0 0;
+    font: 700 1.15rem/1.25 var(--font-display);
     letter-spacing: -.02em;
     text-wrap: balance;
   }
 
   p {
-    margin: .5rem calc(var(--inset) - var(--arrow-room)) 0 0;  /* the full width of the card, below the arrow */
-    line-height: 1.55;
+    grid-column: 1 / -1;
+    align-self: start;
+    margin: 0;
+    line-height: 1.5;
     text-wrap: balance;
   }
 
-  @media (max-width: 1090px) {
-    li { flex-basis: calc((100% - 1.5rem) / 2); }
+  @media (max-width: 1270px) {
+    .courses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
   @media (max-width: 860px) {
-    p { font-size: 1.05rem; text-wrap: pretty; }
+    p { font-size: 1.05rem; }
   }
 
   @media (max-width: 720px) {
-    .courses { gap: 1rem; }
-    li { flex-basis: 100%; --arrow: 1.75rem; --arrow-inset: .9rem; --inset: 1.25rem; padding-block: 1.35rem; }
+    .courses { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    li { padding-inline: 1.25rem; }
   }
 </style>

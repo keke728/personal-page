@@ -12,7 +12,7 @@ const files = import.meta.glob<{ default: ImageMetadata }>('../assets/gallery/*.
   <h2 id="photography">Photography</h2>
   <ul>
     {albums.map(({ slug, name, cover }) => (
-      <li>
+      <li class="lift">
         <a href={`${home}gallery/${slug}/`}>
           <span class="cover">
             <Image src={files[`../assets/gallery/${cover}.jpg`].default} alt="" quality={80}
@@ -44,11 +44,10 @@ const files = import.meta.glob<{ default: ImageMetadata }>('../assets/gallery/*.
     position: relative;
     isolation: isolate;
     display: block;
-    transition: translate .24s cubic-bezier(.3, .2, .3, 1);
   }
 
+  li, .cover, a::before, a::after { border-radius: 3px; }
   .cover, a::before, a::after {
-    border-radius: 3px;
     background: var(--paper-surface);
     box-shadow: 0 0 0 1px var(--paper-border), 0 2px 5px #332b2014, 0 8px 18px #332b2014;
   }
@@ -82,11 +81,6 @@ const files = import.meta.glob<{ default: ImageMetadata }>('../assets/gallery/*.
     color: #fff;
     font-size: max(16px, 1rem);
     line-height: 1.4;
-  }
-
-  /* The album lifts a little, like the cards on the other pages. */
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    a:hover { translate: 0 -2px; }
   }
 
   a:focus-visible { outline: 2px dashed var(--accent); outline-offset: 8px; }

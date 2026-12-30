@@ -51,7 +51,7 @@ const icons: Record<string, string> = {
             </div>
           </div>
           <div class="links">{links.map(([label, href]) => (
-            <a href={href} aria-label={`${label}: ${name}`}>
+            <a class="round-button" href={href} aria-label={`${label}: ${name}`}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[label]} /></svg>
               <span class="word" aria-hidden="true">{label}</span>
             </a>
@@ -132,7 +132,8 @@ const icons: Record<string, string> = {
   }
   .links a::after { content: ''; position: absolute; inset: calc(-.3rem - 1.5px); }  /* a larger, invisible area that is easy to tap */
   .links svg { width: .95rem; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
-  .links a:is(:hover, :focus-visible) { background: var(--accent); color: white; }
+  .links a:focus-visible { background: var(--accent); color: white; }
+  @media (hover: hover) { .links a:hover { background: var(--accent); color: white; } }
   .links a:focus-visible { outline: 2px dashed var(--accent); outline-offset: 3px; }
 
   /* The word shows above its icon while pointing at it or reaching it by keyboard. */

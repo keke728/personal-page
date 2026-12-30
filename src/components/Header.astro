@@ -98,7 +98,7 @@ const projects = Object.entries(themeNames).map(([slug, label]) => ({ label, hre
   nav > a, summary, li span {
     --nav-marker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath fill='%23668CB5' d='M1.500 4C30 1.500 62 3.800 98 2.400C136 1 168 3.400 198.500 1.800C200 8 197.500 14 199 20.500C162 23.500 128 20.600 92 22.200C58 23.600 28 21 .8 22.600C2.500 16 0 10 1.500 4Z'/%3E%3C/svg%3E");
     background: var(--nav-marker) 0 100% / 0 .32em no-repeat;
-    transition: background-size 160ms cubic-bezier(.2, .8, .4, 1);
+    transition: background-size var(--quick);
   }
 
   /* A low blue stroke when pointed at or pressed, and it stays for the page you are on. */
@@ -107,10 +107,6 @@ const projects = Object.entries(themeNames).map(([slug, label]) => ({ label, hre
   .projects-menu:has([aria-current]) summary,
   li a:is(:hover, :focus-visible, :active, [aria-current]) span {
     background-size: 100% .32em;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    nav > a, summary, li span { transition: none; }
   }
 
   a:focus-visible, summary:focus-visible {
