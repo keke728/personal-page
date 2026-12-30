@@ -46,7 +46,9 @@ const files = import.meta.glob<{ default: ImageMetadata }>('../assets/gallery/*.
     display: block;
   }
 
-  li, .cover, a::before, a::after { border-radius: 3px; }
+  li, .cover, a::before, a::after { border-radius: var(--corner); }
+  /* The loose pages cover part of the lifted shadow, so an album needs a deeper one to look like the other cards. */
+  li { --lift-shadow: 0 7px 16px #18284114; }
   .cover, a::before, a::after {
     background: var(--paper-surface);
     box-shadow: 0 0 0 1px var(--paper-border), 0 2px 5px #332b2014, 0 8px 18px #332b2014;
@@ -69,15 +71,15 @@ const files = import.meta.glob<{ default: ImageMetadata }>('../assets/gallery/*.
   .cover { position: relative; display: block; aspect-ratio: 4 / 3; border: .5rem solid var(--paper-surface); }
   .cover :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-  /* White on a navy shade that fades up from the foot, like the dish names. */
+  /* White on a navy shade that fades up from the foot, like the dish names. It stays dark to half its height, for names on two lines. */
   .name {
     --navy: 24 40 65;
     position: absolute;
     inset: auto 0 0;
     padding: 3.75rem 1rem .7rem;
     background: linear-gradient(to top,
-      rgb(var(--navy) / .75), rgb(var(--navy) / .69) 20%, rgb(var(--navy) / .61) 37%, rgb(var(--navy) / .38) 55%,
-      rgb(var(--navy) / .17) 74%, rgb(var(--navy) / .05) 89%, rgb(var(--navy) / 0));
+      rgb(var(--navy) / .75), rgb(var(--navy) / .69) 20%, rgb(var(--navy) / .64) 50%, rgb(var(--navy) / .38) 65%,
+      rgb(var(--navy) / .17) 80%, rgb(var(--navy) / .05) 91%, rgb(var(--navy) / 0));
     color: #fff;
     font-size: max(16px, 1rem);
     line-height: 1.4;

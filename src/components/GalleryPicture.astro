@@ -30,7 +30,7 @@ const large = await getImage({ src: source, width: Math.min(source.width, 2048),
     display: block;
     position: relative;
     cursor: pointer;
-    border-radius: 2px;
+    border-radius: var(--corner);
   }
 
   .picture :global(img) {

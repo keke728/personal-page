@@ -18,6 +18,8 @@
   --background: #FAF9F7;
   --paper-surface: #FDFCFA;
   --paper-border: #EAE7E1;
+  --lift-shadow: 0 4px 14px #18284110;  /* what a card gains while it is lifted, equally visible on white and grey */
+  --corner: .4rem;          /* the one corner of every card, album cover and picture frame */
   --paper-shadow: 0 2px 6px #332b2010, 0 12px 30px #332b200c;
   --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .18 0 0 0 0 .14 0 0 0 0 .10 .065 0 0 0 0'/%3E%3C/filter%3E%3Cpath d='M0 0h180v180H0z' filter='url(%23grain)'/%3E%3C/svg%3E");
   --text: #182841;          /* the one navy: titles, text, icon lines */
@@ -90,7 +92,7 @@ h2 {
 .paper-card {
   position: relative;
   border: 1px solid var(--paper-border);
-  border-radius: .4rem;
+  border-radius: var(--corner);
   background: var(--paper-surface);
   box-shadow: 0 1px 3px #332b200d;
 }
@@ -109,7 +111,7 @@ h2 {
   inset: -1px;
   z-index: -1;
   border-radius: inherit;
-  box-shadow: 0 4px 14px #332b200d;
+  box-shadow: var(--lift-shadow);
   opacity: 0;
   will-change: opacity;
   pointer-events: none;
@@ -128,7 +130,7 @@ h2 {
   .lift:hover::after { pointer-events: auto; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .lift:is(:hover, :active) { translate: 0 -2px; }
+  .lift:is(:hover, :active) { translate: 0 -1px; }
 }
 
 /* Every round button: the color fades, and the circle gives a little on a click, like the arrows on the cards. */

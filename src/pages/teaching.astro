@@ -29,7 +29,7 @@ const groups: { name: string; courses: Course[] }[] = [
         title: 'Data Visualization',
         url: 'https://keke728.github.io/INST760/',
         icon: 'bloom',
-        text: 'Learning the foundations of visualization, then reimagining what it can be.',
+        text: 'Learning the foundations of visualization, then\u00a0reimagining what it can be.',
       },
       {
         code: 'INST 162, upcoming in Spring 2027',
@@ -107,21 +107,21 @@ const groups: { name: string; courses: Course[] }[] = [
     display: grid;
     grid-row: span 2;
     grid-template: subgrid / var(--icon) minmax(0, 1fr);
-    align-items: center;
-    gap: .8rem 1rem;
+    align-items: start;
+    gap: .6rem 1rem;
     padding: 1.25rem 1.35rem;
     border: 0;
-    border-radius: 0;
-    background: #e7e7e5;
+    background: #e2e1df;
     box-shadow: 0 1px 2px #1828411f, 0 4px 12px #18284114;
   }
   li :global(.drawn-icon) { width: 100%; }
+  li :global(.shape) { fill: var(--shape, #bbd2ea); }
 
   /* A course without a site yet has no blue or navy, until it gets its link. */
   li:not(:has(a)) {
-    --accent: #595D64;
-    --text: #595D64;
-    --lead: #d8d8d6;
+    --accent: #55585e;
+    --text: #55585e;
+    --shape: #cfcecc;
     color: var(--text);
   }
   li:not(:has(a)) h3 { color: inherit; }
@@ -161,7 +161,11 @@ const groups: { name: string; courses: Course[] }[] = [
     align-self: start;
     margin: 0;
     line-height: 1.5;
-    text-wrap: balance;
+  }
+
+  /* Every title has room for two lines, so all descriptions start at the same height. */
+  @media (min-width: 721px) {
+    h3 { min-height: 2.5em; }
   }
 
   @media (max-width: 1270px) {
@@ -169,7 +173,7 @@ const groups: { name: string; courses: Course[] }[] = [
   }
 
   @media (max-width: 860px) {
-    p { font-size: 1.05rem; }
+    p { font-size: 1.05rem; text-wrap: balance; }
   }
 
   @media (max-width: 720px) {

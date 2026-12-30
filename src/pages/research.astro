@@ -90,7 +90,6 @@ import { themeLink, themeNames } from '../data/theme-names';
     align-items: center;
     gap: 2rem;
     padding: var(--inset) var(--arrow-room) var(--inset) var(--inset);
-    box-shadow: var(--paper-shadow);
   }
 
   h3 {
@@ -146,7 +145,7 @@ import { themeLink, themeNames } from '../data/theme-names';
     margin-top: clamp(2.75rem, 6vw, 4.5rem);
   }
 
-  /* Four small cards, quieter than the one above, with a lighter shadow. */
+  /* Four small white cards, in the same style as the one above. */
   .theme-sections {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -157,15 +156,22 @@ import { themeLink, themeNames } from '../data/theme-names';
   .theme {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
     gap: 1.1rem;
-    padding: var(--inset) var(--arrow-room) var(--inset) var(--inset);
+    padding: 1.6rem var(--arrow-room) 1.6rem 1.4rem;
   }
 
-  .icon { align-self: start; }
   .theme p {
     margin: .4rem 0 0;
-    font-size: .95rem;  /* two even lines beside the arrow */
+    font-size: .95rem;
   }
+
+  /* The text grows with its column, so every description is two lines. Below this width the titles line up at the top. */
+  @media (min-width: 1400px) {
+    .theme > div { container-type: inline-size; }
+    .theme p { font-size: 3.6cqi; }
+  }
+  @media (max-width: 1399px) { .theme > div { align-self: start; } }
 
   @media (max-width: 820px) {
     .research-story { --inset: 1.25rem; --space: 1rem; --arrow: 1.75rem; --arrow-inset: 0rem; --arrow-room: var(--inset); padding-top: .5rem; }
